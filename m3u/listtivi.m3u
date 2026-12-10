@@ -319,11 +319,6 @@ https://freem3u.xyz/api/live/play.m3u8?vid=51
 https://freem3u.xyz/api/live/play.m3u8?vid=53
 #EXTINF:-1 tvg-id="DongThapTV.vn@SD" tvg-name="Đồng Tháp" group-title="🏙️ Địa phương",Đồng Tháp
 https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/4e9f55c1006ca24b2b535054a52187e8.png" group-title="🏙️ Địa phương"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al-Faisaly Harmah vs Al Khaleej (Nguyễn Huệ)",🟢 21:45 10/12 ⚽ Al-Faisaly Harmah vs Al Khaleej (Nguyễn Huệ)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-16.m3u8
 #EXTINF:-1 group-title="🎟️ Sự kiện" tvg-logo="https://img-zlr1.tv360.vn/image1/2025/09/17/17/175810574912/a5f8181388ab_640_360.png" tvg-id="" tvg-name="TV360 Promo",TV360 Promo
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0
 https://freem3u.xyz/api/live/play.m3u8?vid=9904
@@ -506,10 +501,6 @@ https://livevliatmcdw.seenow.vn/live/data8/SKSS5/Live_DASHDRM/SKSS5.mpd
 https://livevliatmcdw.seenow.vn/live/data8/SKSS6/Live_DASHDRM/SKSS6.mpd
 #EXTINF:-1 group-title="🎟️ Sự kiện" tvg-logo="https://vtvprime.vn/sideLogoBig.png" tvg-id="" tvg-name="VTVPrime 188",VTVPrime 188
 https://qipmgzougxliv.vcdn.cloud/app/stream/master.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/brann.png" group-title="🏆 Thể thao"  tvg-id="" tvg-name="00:45 11/12 ⚽ Brann vs Sporting Braga (blv-ngu) [hls]",00:45 11/12 ⚽ Brann vs Sporting Braga (blv-ngu) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/168fd080867baf21c901a7eafd92ad41.png!w80" group-title="🏆 Thể thao"  tvg-id="" tvg-name="09:00 11/12 ⚽ CLB Sporting San Jose vs Cartagines (BLV BÍ ĐAO) [flv]",09:00 11/12 ⚽ CLB Sporting San Jose vs Cartagines (BLV BÍ ĐAO) [flv]
 https://live05.wecile.app/live/99121525.flv
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/168fd080867baf21c901a7eafd92ad41.png!w80" group-title="🏆 Thể thao"  tvg-id="" tvg-name="09:00 11/12 ⚽ CLB Sporting San Jose vs Cartagines (BLV BÍ ĐAO) [hls 2]",09:00 11/12 ⚽ CLB Sporting San Jose vs Cartagines (BLV BÍ ĐAO) [hls 2]
@@ -588,14 +579,18 @@ https://dethich.pw/htvthethao/index.m3u8
 https://vmttv.dpdns.org/tv360/?id=htv-the-thao
 #EXTINF:-1 group-title="🏆 Thể thao" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/MONOMAX_Sports_2026.svg/500px-MONOMAX_Sports_2026.svg.png" tvg-id="" tvg-name="MONOMAX SPORT",MONOMAX SPORT
 http://3bb.engatetv.com:25461/hstn/line/14
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/brann.png" group-title="🏆 Thể thao"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Brann vs Sporting Braga (blv-ngu) [hls]",🟡 00:45 11/12 ⚽ Brann vs Sporting Braga (blv-ngu) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kdj2ryoh36zq1zp/image/small" group-title="🏆 Thể thao"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Brann vs Sporting Braga (TOM)",🟡 00:45 11/12 ⚽ Brann vs Sporting Braga (TOM)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live3979.zundrixmediapipeline.com/live/channel4.flv
 #EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/lol/team/3glrwwotw84drdy/image/small" group-title="🏆 Thể thao"  tvg-id="" tvg-name="🟢 21:00 10/12 🎮 WLGaming Esports vs Colossal Gaming (MARTY)",🟢 21:00 10/12 🎮 WLGaming Esports vs Colossal Gaming (MARTY)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
 https://live3979.zundrixmediapipeline.com/live/channel30.flv
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/basketball/team/y0or5gt4g31qwzv/image/small" group-title="🏆 Thể thao"  tvg-id="" tvg-name="🟢 22:00 10/12 🏀 GENCE BC vs Rilski Sportist (ALAN)",🟢 22:00 10/12 🏀 GENCE BC vs Rilski Sportist (ALAN)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel25.flv
 #EXTINF:-1 tvg-id="360phim4k" group-title="🎬 Phim" tvg-logo="https://img-zlr1.tv360.vn/image1/2026/07/30/10/1785382803894/362700e9107b_640_360.png" tvg-name="360 Phim 4K",360 Phim 4K
 https://vmttv.dpdns.org/tv360/?id=360-phim-4k
 #EXTINF:-1 tvg-id="360phimhoangu" group-title="🎬 Phim" tvg-logo="https://img-zlr1.tv360.vn/image1/2026/04/09/08/1775697736867/3854900b7263_640_360.png" tvg-name="360 Phim Hoa Ngữ",360 Phim Hoa Ngữ
@@ -852,646 +847,6 @@ https://freem3u.xyz/api/live/play.m3u8?vid=9852
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key={"keys":[{"kty":"oct","k":"NPGQjP4uBe4GAEbUDxSuyQ","kid":"CG0JpAv/OgCqbdTbr5wTsg"}],"type":"temporary"}
 https://s2129134.cdn.mytvnet.vn/pkg20/live_dzones/wtv.smil/manifest.mpd
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/21913_france-u17.jpg" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (BLV Khô Cá) [hls]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (BLV Khô Cá) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_062e5de010/index.m3u8?token=M6vDly-jvMUtRrO3xVQUwWJozWVPDQ0yVqDBWtZUbgM&expires=1852800615
-#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_144523_e304fc82.png" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Chuối Nhỏ) [FHD] [hls]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Chuối Nhỏ) [FHD] [hls]
-#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://gckc0525.edgemaxcdn.org/live/chuoinhohd/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8eb4b4c01bf3375828c5494c2f6e7685.png" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Gà Siêu Quỷ) [flv]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Gà Siêu Quỷ) [flv]
-https://live2.zktsva.app/live/304565.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8eb4b4c01bf3375828c5494c2f6e7685.png" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Gà Siêu Quỷ) [hls]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Gà Siêu Quỷ) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/304565.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/8eb4b4c01bf3375828c5494c2f6e7685.png" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Lưu Bang)",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Lưu Bang)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-7.m3u8
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/a918e2e8-479a-4a9d-8c26-a0a7b2612652" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (NGƯỜI NẶN) [flv]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (NGƯỜI NẶN) [flv]
-https://flv.lauthaitv.cc/live/fra-ita-wcu17.flv
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/a918e2e8-479a-4a9d-8c26-a0a7b2612652" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (NGƯỜI NẶN) [hls]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (NGƯỜI NẶN) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://hls.lauthaitv.cc/live/fra-ita-wcu17/index.m3u8
-#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/6sCXmyUH-lCjW2ZYm.png" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Teppy) [hls]",🟢 22:00 10/12 ⚽ France U17 vs Italy U17 (Teppy) [hls]
-#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wtyi0525.edgemaxcdn.org/live/x31-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/1l4rjnh6zpem7vx/image/small" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Pháp U17 vs Italy U17 (LÝ LONG) [geo]",🟢 22:00 10/12 ⚽ Pháp U17 vs Italy U17 (LÝ LONG) [geo]
-#EXTVLCOPT:http-referrer=https://phalang.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pull.digitalcdn.net/live/5539daefbbbe4c7f998e267f4d65873f/index.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/1l4rjnh6zpem7vx/image/small" group-title="🌍 Quốc tế"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Pháp U17 vs Italy U17 (TOM)",🟢 22:00 10/12 ⚽ Pháp U17 vs Italy U17 (TOM)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel4.flv
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/al-draih.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:30 11/12 ⚽ Al-Draih vs Al-Feiha (blvfin) [hls]",00:30 11/12 ⚽ Al-Draih vs Al-Feiha (blvfin) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/318q66ho8e1qo9j/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:30 11/12 ⚽ Diraiyah vs Al Fayha (TONI)",00:30 11/12 ⚽ Diraiyah vs Al Fayha (TONI)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel9.flv
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/anderlecht.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs Hoffenheim (daucaumu) [hls]",00:45 11/12 ⚽ Anderlecht vs Hoffenheim (daucaumu) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [flv]",00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [flv]
-https://live05.wecile.app/live/07808742.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls 2]",00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/07808742_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls]",00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/07808742.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/anderlecht-2555" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [flv]",00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM4MTg6YThsY2E2YTk4dWpna3Q2bXcydDZwYXRxOm1zbXFid2x5M3N3ZG85cHJ3NnIxZjM3dw.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/anderlecht-2555" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [hls]",00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM4MTg6YThsY2E2YTk4dWpna3Q2bXcydDZwYXRxOm1zbXFid2x5M3N3ZG85cHJ3NnIxZjM3dw/index.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kdj2ryoh3ozq1zp/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (ASTRA)",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (ASTRA)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel11.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [flv]",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [flv]
-https://live2.zktsva.app/live/300523.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [hls]",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/300523.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/314b79b01ab66f6cc42c405b64791498.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Nguyễn Đảm)",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Nguyễn Đảm)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-12.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (NHỊ CA)",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (NHỊ CA)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (SẾU ĐẦU ĐỎ)",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (SẾU ĐẦU ĐỎ)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (TRÀ ĐÁ)",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (TRÀ ĐÁ)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (VINFAST)",00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (VINFAST)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [flv]",00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [flv]
-https://live2.zktsva.app/live/307240.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [hls]",00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/307240.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/496cb62182e26577b1a33a99f81bfc85.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV CHIVAS)",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV CHIVAS)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [flv]",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [flv]
-https://live05.wecile.app/live/07428422.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls 2]",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/07428422_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls]",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/07428422.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/496cb62182e26577b1a33a99f81bfc85.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (CANDY)",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (CANDY)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [flv]",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [flv]
-https://live2.zktsva.app/live/796315.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [hls]",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/796315.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/e52b745126bbb6bdddc90b91b44413ae.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Huyền Diệp)",00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Huyền Diệp)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-4.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/448b88beb6cdaf0accf126b280b177d9.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Brann vs Braga (BLV STING) [flv]",00:45 11/12 ⚽ Brann vs Braga (BLV STING) [flv]
-https://live05.wecile.app/live/14707124.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/448b88beb6cdaf0accf126b280b177d9.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls 2]",00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/14707124_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/448b88beb6cdaf0accf126b280b177d9.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls]",00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/14707124.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [flv]",00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [flv]
-https://live05.wecile.app/live/99121525.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls 2]",00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/99121525_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls]",00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/99121525.m3u8
-#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/dzJvOb96-juuH5vx4.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Celje vs Olympiacos Piraeus (Nếp Cẩm) [hls]",00:45 11/12 ⚽ Celje vs Olympiacos Piraeus (Nếp Cẩm) [hls]
-#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wtyi0525.edgemaxcdn.org/live/x4-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [flv]",00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [flv]
-https://live05.wecile.app/live/75748097.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls 2]",00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/75748097_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls]",00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/75748097.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/3962_freiburg.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [flv]",00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [flv]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-https://live.khoga.space/live/livehub11.flv
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/3962_freiburg.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [hls]",00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_5e3f2549e4/index.m3u8?token=pCk_XLBJTDboKaC3LME17XPjU4pgaPXEOkc_CroCj0U&expires=1852800615
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/36bf5bf0c8fdf08c1270124808f060e1.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [flv]",00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [flv]
-https://live05.wecile.app/live/41943555.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/36bf5bf0c8fdf08c1270124808f060e1.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls 2]",00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/41943555_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/36bf5bf0c8fdf08c1270124808f060e1.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls]",00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/41943555.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/36bf5bf0c8fdf08c1270124808f060e1.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Getafe vs Inter Club d'Escaldes (Tôn Quyền)",00:45 11/12 ⚽ Getafe vs Inter Club d'Escaldes (Tôn Quyền)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-17.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/144_hapoel-beer-sheva.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [flv]",00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [flv]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-https://live.khoga.space/live/livehub13.flv
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/144_hapoel-beer-sheva.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [hls]",00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_b30ba5315c/index.m3u8?token=ZNaU8SPI--3-JASIZXv-JImAVGukJOEv6T9_GMWMfU0&expires=1852800615
-#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/MH6GxSQq-A3ON3kaq.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ H. Beer Sheva vs Juventus (Tít) [hls]",00:45 11/12 ⚽ H. Beer Sheva vs Juventus (Tít) [hls]
-#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wtyi0525.edgemaxcdn.org/live/x2-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/hapoel-beer-sheva-516" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [flv]",00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM4MTE6dWppY2ViaXFnN2Fmazdhendla3Q3azE3OmgyMGY4amRkbnl1bG1kaGc2MjhydDl6ZQ.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/hapoel-beer-sheva-516" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [hls]",00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM4MTE6dWppY2ViaXFnN2Fmazdhendla3Q3azE3OmgyMGY4amRkbnl1bG1kaGc2MjhydDl6ZQ/index.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (A BỆU)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (A BỆU)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV COCA)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV COCA)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV CÒ)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV CÒ)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV MESSI)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV MESSI)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/hapoel-beer-sheva.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (blv-beo) [hls]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (blv-beo) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (CACAO)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (CACAO)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_133052_eca70286.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Chuối Chao) [FHD] [hls]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Chuối Chao) [FHD] [hls]
-#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://gckc0525.edgemaxcdn.org/live/chuoichaohd/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [flv]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [flv]
-https://live2.zktsva.app/live/432017.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [hls]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/432017.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LOKA)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LOKA)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/p3glrw7h57xqdyj/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LÝ LẦY LỘI) [geo]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LÝ LẦY LỘI) [geo]
-#EXTVLCOPT:http-referrer=https://phalang.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pull.digitalcdn.net/live/9507d7d8e8f74751b5f5164a845433a4/index.m3u8
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/8dd03764-f6f0-4228-9b23-83d5d8d11dc3" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [flv]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [flv]
-https://flv.lauthaitv.cc/live/hapo-juv-c2.flv
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/8dd03764-f6f0-4228-9b23-83d5d8d11dc3" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [hls]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://hls.lauthaitv.cc/live/hapo-juv-c2/index.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/p3glrw7h57xqdyj/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NICK)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NICK)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel5.flv
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Triệu Hằng)",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Triệu Hằng)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-20.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [flv]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [flv]
-https://live05.wecile.app/live/02456966.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls 2]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/02456966_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls]",00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/02456966.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV BÉO)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV BÉO)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV CUỘI)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV CUỘI)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV HEHE)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV HEHE)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV LUCAS)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV LUCAS)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [flv]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [flv]
-https://live05.wecile.app/live/33982309.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls 2]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/33982309_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/33982309.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/jagiellonia-bialystok.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (blv-ngong) [hls]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (blv-ngong) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (CR Bưởi)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (CR Bưởi)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [flv]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [flv]
-https://live2.zktsva.app/live/294335.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [hls]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/294335.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (LÃO LÂM)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (LÃO LÂM)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6e6763d6-b37c-4a46-b9a1-9c7dff9c7dd3" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [flv]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [flv]
-https://flv.lauthaitv.cc/live/jagi-cry-c2.flv
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6e6763d6-b37c-4a46-b9a1-9c7dff9c7dd3" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [hls]",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://hls.lauthaitv.cc/live/jagi-cry-c2/index.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/b0fa01690e4a5c944c861b245b42d5b4.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Tào Duệ)",00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Tào Duệ)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-15.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/jagiellonia-biaystok-890" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [flv]",00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM5MzM6bHEzbHRwejVpcXZwcnF4Ym42cmVlc3Q2Ong3d2YwcDZjMnFkM2doN3Yxb3kwOHUxdQ.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/jagiellonia-biaystok-890" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [hls]",00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM5MzM6bHEzbHRwejVpcXZwcnF4Ym42cmVlc3Q2Ong3d2YwcDZjMnFkM2doN3Yxb3kwOHUxdQ/index.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/5770_jagiellonia-biaystok.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (BLV Khô Cóc) [hls]",00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (BLV Khô Cóc) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_22ba35ebaa/index.m3u8?token=rnGiAKd7Ef-B1Q39PpqAGJSIrNI8dj2Sz-3IRtLMfUs
-#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_125644_4bdf4123.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Chuối Tây) [FHD] [hls]",00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Chuối Tây) [FHD] [hls]
-#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://gckc0525.edgemaxcdn.org/live/chuoitayhd/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/za7ZvbPq-G09MInrR.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Kai) [hls]",00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Kai) [hls]
-#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wtyi0525.edgemaxcdn.org/live/x00-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/8y39mp1h8l6mojx/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (LÝ LẠNH LÙNG) [geo]",00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (LÝ LẠNH LÙNG) [geo]
-#EXTVLCOPT:http-referrer=https://phalang.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pull.digitalcdn.net/live/364f94a9fe7e41129ce784d10b064fd9/index.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/8y39mp1h8l6mojx/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (ROY)",00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (ROY)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel1.flv
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hyl1rz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs Celta (LÝ LÈO) [geo]",00:45 11/12 ⚽ Marseille vs Celta (LÝ LÈO) [geo]
-#EXTVLCOPT:http-referrer=https://phalang.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pull.digitalcdn.net/live/b1813d518a004ac6bc1fadb6bec59a67/index.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/marseille.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs Celta Vigo (blv-mason) [hls]",00:45 11/12 ⚽ Marseille vs Celta Vigo (blv-mason) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/t6Kb5X76-AcP8ZdxL.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs Celta Vigo (Bút Chì) [hls]",00:45 11/12 ⚽ Marseille vs Celta Vigo (Bút Chì) [hls]
-#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wtyi0525.edgemaxcdn.org/live/x22-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_125511_cf0f54fc.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs Celta Vigo (Chuối Lá) [FHD] [hls]",00:45 11/12 ⚽ Marseille vs Celta Vigo (Chuối Lá) [FHD] [hls]
-#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://gckc0525.edgemaxcdn.org/live/chuoilahd/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/83_olympique-marseille.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs Celta Vigo (Khầy Lương Khô) [hls]",00:45 11/12 ⚽ Marseille vs Celta Vigo (Khầy Lương Khô) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_f64016ed85/index.m3u8?token=2zFHBLZ7ZQ-fbhTLWfwNITX5zZlxj49JwHBeBRcyALM&expires=1852800615
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (BLV ALEX)",00:45 11/12 ⚽ Marseille vs RC Celta (BLV ALEX)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (BLV LONG)",00:45 11/12 ⚽ Marseille vs RC Celta (BLV LONG)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (BLV PEWPEW)",00:45 11/12 ⚽ Marseille vs RC Celta (BLV PEWPEW)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hyl1rz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (BRADY)",00:45 11/12 ⚽ Marseille vs RC Celta (BRADY)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel15.flv
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (CÔNG CHẤT)",00:45 11/12 ⚽ Marseille vs RC Celta (CÔNG CHẤT)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/bf38710e138f43618dac312e088195bd.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [flv]",00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [flv]
-https://live2.zktsva.app/live/303098.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/bf38710e138f43618dac312e088195bd.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [hls]",00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/303098.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/0dc4b45524350a50a4d3276a2525693f.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (Lê Lợi)",00:45 11/12 ⚽ Marseille vs RC Celta (Lê Lợi)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-6.m3u8
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6978dc78-6ce7-494d-a352-6c9b026ec61f" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [flv]",00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [flv]
-https://flv.lauthaitv.cc/live/marsei-celta-c2.flv
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6978dc78-6ce7-494d-a352-6c9b026ec61f" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [hls]",00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://hls.lauthaitv.cc/live/marsei-celta-c2/index.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CÁ)",00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CÁ)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Marseille vs RC Celta (XUÂN SON)",00:45 11/12 ⚽ Marseille vs RC Celta (XUÂN SON)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [flv]",00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [flv]
-https://live2.zktsva.app/live/301263.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [hls]",00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/301263.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a450173b3d636ba2c86d3d7c5bdc4026.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [flv]",00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [flv]
-https://live05.wecile.app/live/08552895.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a450173b3d636ba2c86d3d7c5bdc4026.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls 2]",00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/08552895_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a450173b3d636ba2c86d3d7c5bdc4026.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls]",00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/08552895.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [flv]",00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM5MzE6eXBqMzI4bjh1Yml0YmtnMXM2b3N4eGNqOnlnNmI2YTg1c29sYmdodnoxYjNxeDRudQ.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [hls]",00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM5MzE6eXBqMzI4bjh1Yml0YmtnMXM2b3N4eGNqOnlnNmI2YTg1c29sYmdodnoxYjNxeDRudQ/index.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [flv]",00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM5MzE6dGljMHIwY2xmNjhsaWxyajl3eDMyeXd6Omt4OHJtYnRnYXA0eW0xeDI4c2s3aTY4Mw.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [hls]",00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM5MzE6dGljMHIwY2xmNjhsaWxyajl3eDMyeXd6Omt4OHJtYnRnYXA0eW0xeDI4c2s3aTY4Mw/index.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [flv]",00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM5MzE6aGd5eDdwZGEwMmRlNWExZXZhMThvNnRnOmN0ZnV5MmpoaWNpZ2p2Z3Vqc2t5dmZ0YQ.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [hls]",00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM5MzE6aGd5eDdwZGEwMmRlNWExZXZhMThvNnRnOmN0ZnV5MmpoaWNpZ2p2Z3Vqc2t5dmZ0YQ/index.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hy41rz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia FC vs Celtic FC (FABIO)",00:45 11/12 ⚽ Omonia FC vs Celtic FC (FABIO)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live1.quickscoreboardz.com/live/channel2.flv?wsSecret=31def0ed1499f116c75e34b84349b370&wsABSTime=1796962965
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/omonia-nicosia-fc.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia Nicosia FC vs Celtic (blvhau) [hls]",00:45 11/12 ⚽ Omonia Nicosia FC vs Celtic (blvhau) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/omonia-nicosia-368" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [flv]",00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [flv]
-https://cdnflv.xbdbotv.live/live/MTk4NzM4MDg6ZjloaXUzaDRjanBxdHhoeGFvY3I1OGZkOm5nY3owN203czdlNGwwZmliODB4MjJ3aw.flv
-#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/omonia-nicosia-368" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [hls]",00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://cdnhls.xbdbotv.live/live/MTk4NzM4MDg6ZjloaXUzaDRjanBxdHhoeGFvY3I1OGZkOm5nY3owN203czdlNGwwZmliODB4MjJ3aw/index.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/21fdafedb4eed8612da51c6c236b3d63.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [flv]",00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [flv]
-https://live05.wecile.app/live/97885009.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/21fdafedb4eed8612da51c6c236b3d63.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls 2]",00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/97885009_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/21fdafedb4eed8612da51c6c236b3d63.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls]",00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/97885009.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/91_rennes.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Rennes vs Din. Zagreb (BLV Khô Cay) [hls]",00:45 11/12 ⚽ Rennes vs Din. Zagreb (BLV Khô Cay) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_753c90457f/index.m3u8?token=2DSSWeXAxyGpTCzUauOg-F4WPR6MfTkyCr51jCWcnQ0&expires=1852800615
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/v2y8m4zhyzvql07/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Rennes vs Dinamo Zagreb (MAX)",00:45 11/12 ⚽ Rennes vs Dinamo Zagreb (MAX)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live1.quickscoreboardz.com/live/channel6.flv?wsSecret=bfc5f490d65dabeb728655c7c434d971&wsABSTime=1796962935
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/riga-fc.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta (blvteo) [hls]",00:45 11/12 ⚽ Riga FC vs Atalanta (blvteo) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [flv]",00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [flv]
-https://live2.zktsva.app/live/289650.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [hls]",00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/289650.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/4664960ef2ddc47586ee26357eed6051.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta (REDBULL)",00:45 11/12 ⚽ Riga FC vs Atalanta (REDBULL)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/b7413988c01bdaac56c8118536bdd073.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta (Trần Hoàng)",00:45 11/12 ⚽ Riga FC vs Atalanta (Trần Hoàng)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-19.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [flv]",00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [flv]
-https://live05.wecile.app/live/18812304.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls 2]",00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/18812304_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls]",00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/18812304.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/3637e4083ad2b2c4b99c79209dd78dba.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV BẢY)",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV BẢY)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/6508946c9a5fe22a8784b905b25e8c79.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [flv]",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [flv]
-https://live05.wecile.app/live/88508431.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/6508946c9a5fe22a8784b905b25e8c79.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls 2]",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/88508431_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/6508946c9a5fe22a8784b905b25e8c79.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls]",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/88508431.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/sc-freiburg.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (blv-tri) [hls]",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (blv-tri) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/ada3b68a2041492b93106bce7e5ee986.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [flv]",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [flv]
-https://live2.zktsva.app/live/741294.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/ada3b68a2041492b93106bce7e5ee986.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [hls]",00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/741294.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (A PÁO)",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (A PÁO)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/rennes.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (blv-sup) [hls]",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (blv-sup) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (BOSS)",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (BOSS)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/d845beab75524154b179cfb4f70da4e5.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [flv]",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [flv]
-https://live2.zktsva.app/live/301238.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/d845beab75524154b179cfb4f70da4e5.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [hls]",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/301238.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/eab8f0e847742fd328bb581299bd99ca.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Lê Hoàn)",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Lê Hoàn)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-5.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (QUỐC KHÁNH)",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (QUỐC KHÁNH)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (TUẤN CÙI)",00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (TUẤN CÙI)
-#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/eab8f0e847742fd328bb581299bd99ca.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [flv]",00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [flv]
-https://live05.wecile.app/live/87547578.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/eab8f0e847742fd328bb581299bd99ca.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls 2]",00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/87547578_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/eab8f0e847742fd328bb581299bd99ca.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls]",00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/87547578.m3u8
-#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/9dc9c8f928d5cafdc90a747fe0439c2d.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Trabzonspor vs FK Jablonec (Trần Cảnh)",00:45 11/12 ⚽ Trabzonspor vs FK Jablonec (Trần Cảnh)
-#EXTVLCOPT:http-referrer=https://vsc365.com/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wncdnhls-global.losartang.org/live/vsc-channel-18.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/7689_trabzonspor.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 ⚽ Trabzonspor vs Jablonec (BLV Tam Mao) [hls]",00:45 11/12 ⚽ Trabzonspor vs Jablonec (BLV Tam Mao) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_65629930db/index.m3u8?token=daKfQOAqMEgkhrfCGDxiHdGWXsymB2dcncgmNkMoACY&expires=1852800615
-#EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-teams/ad2880c512e15870ba354e89f5809541.png" group-title="📦 Khác"  tvg-id="" tvg-name="00:45 11/12 🏀 Fenerbahce Ulker vs Efes Pilsen (blv-leo) [hls]",00:45 11/12 🏀 Fenerbahce Ulker vs Efes Pilsen (blv-leo) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://freem3u.xyz/static/no-signal/low.m3u8
 #EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/tennis/team/pxwrxjfo3e7myk0/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="01:30 11/12 🥎 Federico Cina vs Joel Josef Schwarzler (LUCAS)",01:30 11/12 🥎 Federico Cina vs Joel Josef Schwarzler (LUCAS)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
@@ -2332,6 +1687,10 @@ https://freem3u.xyz/static/no-signal/low.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/basketball/team/j1l4rjztpgzm7vx/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="10:00 11/12 🏀 Golden State Warriors vs Denver Nuggets (TOMMY)",10:00 11/12 🏀 Golden State Warriors vs Denver Nuggets (TOMMY)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live2.pro2cdnlive.com/live/channel29.flv
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/basketball/team/fa6f985041ec3f9729172380ae9cebf8.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="10:00 11/12 🏀 Los Angeles Lakers vs Utah Jazz (BLV ROCKSTAR) [flv]",10:00 11/12 🏀 Los Angeles Lakers vs Utah Jazz (BLV ROCKSTAR) [flv]
 https://live05.wecile.app/live/82054853.flv
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/basketball/team/fa6f985041ec3f9729172380ae9cebf8.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="10:00 11/12 🏀 Los Angeles Lakers vs Utah Jazz (BLV ROCKSTAR) [hls 2]",10:00 11/12 🏀 Los Angeles Lakers vs Utah Jazz (BLV ROCKSTAR) [hls 2]
@@ -2399,6 +1758,11 @@ https://wncdnhls-global.losartang.org/live/vsc-channel-10.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://pull.digitalcdn.net/live/5f2217ae5de34397bbf908e8dae4aede/index.m3u8
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/382_perth-glory.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="17:45 11/12 ⚽ Perth Glory vs Melbourne City (BLV Tam Mao) [hls]",17:45 11/12 ⚽ Perth Glory vs Melbourne City (BLV Tam Mao) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_65629930db/index.m3u8?token=daKfQOAqMEgkhrfCGDxiHdGWXsymB2dcncgmNkMoACY&expires=1852800615
 #EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/43f9c122bf617d349407a95d4f709a0d.png" group-title="📦 Khác"  tvg-id="" tvg-name="17:45 11/12 ⚽ Perth Glory vs Melbourne City (Lê Lợi)",17:45 11/12 ⚽ Perth Glory vs Melbourne City (Lê Lợi)
 #EXTVLCOPT:http-referrer=https://vsc365.com/
 #KODIPROP:inputstream=inputstream.adaptive
@@ -2439,11 +1803,21 @@ https://wncdnhls-global.losartang.org/live/vsc-channel-20.m3u8
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://wncdnhls-global.losartang.org/live/vsc-channel-17.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/y39mp1hjj8kmojx/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="21:50 11/12 ⚽ Al Kholood vs Al Hilal (LÝ LÀNG LÁ) [geo]",21:50 11/12 ⚽ Al Kholood vs Al Hilal (LÝ LÀNG LÁ) [geo]
+#EXTVLCOPT:http-referrer=https://phalang.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://pull.digitalcdn.net/live/3cc973ac1e97490292f05889718b34e7/index.m3u8
 #EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/f68cdd9a1511a39c64d451766c30c3bf.png" group-title="📦 Khác"  tvg-id="" tvg-name="21:50 11/12 ⚽ Al Kholood vs Al Hilal (Lưu Bang)",21:50 11/12 ⚽ Al Kholood vs Al Hilal (Lưu Bang)
 #EXTVLCOPT:http-referrer=https://vsc365.com/
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://wncdnhls-global.losartang.org/live/vsc-channel-7.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/8yomo4h2z17q0j6/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="23:00 11/12 ⚽ Al Wehdat vs Al-Salt (LÝ LÈO) [geo]",23:00 11/12 ⚽ Al Wehdat vs Al-Salt (LÝ LÈO) [geo]
+#EXTVLCOPT:http-referrer=https://phalang.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://pull.digitalcdn.net/live/8624b9fa1c7d4056935cdb533a362b1a/index.m3u8
 #EXTINF:-1 tvg-id="360anime" group-title="📦 Khác" tvg-logo="https://img-zlr1.tv360.vn/image1/2026/04/13/13/1776063223569/462daff06d9d_640_360.png" tvg-name="360 Anime",360 Anime
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0
 https://vmttv.dpdns.org/tv360/?id=360-anime
@@ -2535,7 +1909,7 @@ http://onair.cdn.tvchosun.com/origin1/_definst_/tvchosun_s1/playlist.m3u8
 #EXTINF:-1 group-title="📦 Khác" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/8/83/TVN_Logo.png" tvg-id="" tvg-name="TVN",TVN
 #EXTVLCOPT:http-referrer=http://broadcast.tvchosun.com/onair/on2.cstv
 http://onair2.cdn.tvchosun.com/origin2/_definst_/tvchosun_s3/playlist.m3u8
-#EXTINF:-1 group-title="📦 Khác"  tvg-id="" tvg-name="Updated 10/12 23:23",Updated 10/12 23:23
+#EXTINF:-1 group-title="📦 Khác"  tvg-id="" tvg-name="Updated 11/12 00:23",Updated 11/12 00:23
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://freem3u.xyz/static/no-signal/low.m3u8
@@ -2543,139 +1917,640 @@ https://freem3u.xyz/static/no-signal/low.m3u8
 https://freem3u.xyz/api/live/play.m3u8?vid=9951
 #EXTINF:-1 tvg-id="youtv" group-title="📦 Khác" tvg-logo="https://img-ali1.tv360.vn/image1/2020_09_23/1600823396313/7b474bf7bbce_640_360.png" tvg-name="YouTV",YouTV
 https://freem3u.xyz/api/live/play.m3u8?vid=31
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/22c54f9ee0e7b6553534299ee0eb778b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Al Jolan SC vs Karbalaa (BLV AQUA) [flv]",🟢 21:30 10/12 ⚽ Al Jolan SC vs Karbalaa (BLV AQUA) [flv]
-https://live05.wecile.app/live/18812304.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/22c54f9ee0e7b6553534299ee0eb778b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Al Jolan SC vs Karbalaa (BLV AQUA) [hls 2]",🟢 21:30 10/12 ⚽ Al Jolan SC vs Karbalaa (BLV AQUA) [hls 2]
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/anderlecht.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs Hoffenheim (daucaumu) [hls]",🟡 00:45 11/12 ⚽ Anderlecht vs Hoffenheim (daucaumu) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/18812304_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/22c54f9ee0e7b6553534299ee0eb778b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Al Jolan SC vs Karbalaa (BLV AQUA) [hls]",🟢 21:30 10/12 ⚽ Al Jolan SC vs Karbalaa (BLV AQUA) [hls]
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/anderlecht-2555" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [flv]",🟡 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM4MTg6YThsY2E2YTk4dWpna3Q2bXcydDZwYXRxOm1zbXFid2x5M3N3ZG85cHJ3NnIxZjM3dw.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/anderlecht-2555" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [hls]",🟡 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (Lẩu Ếch) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/18812304.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/50b4f0f8fd9dcf8f5251c5394e276626.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Cebrayil (Gà Siêu Mõm) [flv]",🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Cebrayil (Gà Siêu Mõm) [flv]
+https://cdnhls.xbdbotv.live/live/MTk4NzM4MTg6YThsY2E2YTk4dWpna3Q2bXcydDZwYXRxOm1zbXFid2x5M3N3ZG85cHJ3NnIxZjM3dw/index.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kdj2ryoh3ozq1zp/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (ASTRA)",🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (ASTRA)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live3979.zundrixmediapipeline.com/live/channel11.flv
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/314b79b01ab66f6cc42c405b64791498.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Nguyễn Đảm)",🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Nguyễn Đảm)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-12.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (NHỊ CA)",🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (NHỊ CA)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (SẾU ĐẦU ĐỎ)",🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (SẾU ĐẦU ĐỎ)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (TRÀ ĐÁ)",🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (TRÀ ĐÁ)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/f9c5c2a00a0b8117b4ec6c3cbc38da56.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (VINFAST)",🟡 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (VINFAST)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/318q66hvz5oqo9j/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Ararat Armenia vs NEC Nijmegen (RIO)",🟡 00:45 11/12 ⚽ Ararat Armenia vs NEC Nijmegen (RIO)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel16.flv?wsSecret=6188034eddf388c9411af488f2d2da2f&wsABSTime=1796966568
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/496cb62182e26577b1a33a99f81bfc85.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV CHIVAS)",🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV CHIVAS)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/496cb62182e26577b1a33a99f81bfc85.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (CANDY)",🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (CANDY)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/e52b745126bbb6bdddc90b91b44413ae.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Huyền Diệp)",🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Huyền Diệp)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-4.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hv3zrz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (KEN)",🟡 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (KEN)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel18.flv?wsSecret=26da08d5148c641900596fa07dd8a1ef&wsABSTime=1796966580
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/448b88beb6cdaf0accf126b280b177d9.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Brann vs Braga (BLV STING) [flv]",🟡 00:45 11/12 ⚽ Brann vs Braga (BLV STING) [flv]
+https://live05.wecile.app/live/14707124.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/448b88beb6cdaf0accf126b280b177d9.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls 2]",🟡 00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/14707124_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/448b88beb6cdaf0accf126b280b177d9.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls]",🟡 00:45 11/12 ⚽ Brann vs Braga (BLV STING) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/14707124.m3u8
+#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/dzJvOb96-juuH5vx4.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Celje vs Olympiacos Piraeus (Nếp Cẩm) [hls]",🟡 00:45 11/12 ⚽ Celje vs Olympiacos Piraeus (Nếp Cẩm) [hls]
+#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wtyi0525.edgemaxcdn.org/live/x4-hd-1111/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_125700_73b521ee.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Celje vs Olympiakos Piraeus (Trốc Tru) [FHD] [hls]",🟡 00:45 11/12 ⚽ Celje vs Olympiakos Piraeus (Trốc Tru) [FHD] [hls]
+#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://gckc0525.edgemaxcdn.org/live/troctruhd/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/4wyrn4he915q86p/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ FC Saburtalo vs Crvena Zvezda (NEMO)",🟡 00:45 11/12 ⚽ FC Saburtalo vs Crvena Zvezda (NEMO)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel17.flv?wsSecret=02df519ec08f4d5c459e01bc28bc046f&wsABSTime=1796966594
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/3962_freiburg.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [flv]",🟡 00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [flv]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+https://live.khoga.space/live/livehub11.flv
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/3962_freiburg.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [hls]",🟡 00:45 11/12 ⚽ Freiburg vs Panathinaikos (BLV Xôi Gấc) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_5e3f2549e4/index.m3u8?token=pCk_XLBJTDboKaC3LME17XPjU4pgaPXEOkc_CroCj0U&expires=1852800615
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/36bf5bf0c8fdf08c1270124808f060e1.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Getafe vs Inter Club d'Escaldes (Tôn Quyền)",🟡 00:45 11/12 ⚽ Getafe vs Inter Club d'Escaldes (Tôn Quyền)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-17.m3u8
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/144_hapoel-beer-sheva.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [flv]",🟡 00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [flv]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+https://live.khoga.space/live/livehub13.flv
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/144_hapoel-beer-sheva.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [hls]",🟡 00:45 11/12 ⚽ H. Beer Sheva vs Juventus (BLV Khô Mật) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_b30ba5315c/index.m3u8?token=ZNaU8SPI--3-JASIZXv-JImAVGukJOEv6T9_GMWMfU0&expires=1852800615
+#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/MH6GxSQq-A3ON3kaq.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ H. Beer Sheva vs Juventus (Tít) [hls]",🟡 00:45 11/12 ⚽ H. Beer Sheva vs Juventus (Tít) [hls]
+#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wtyi0525.edgemaxcdn.org/live/x2-hd-1111/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/hapoel-beer-sheva-516" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [flv]",🟡 00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM4MTE6dWppY2ViaXFnN2Fmazdhendla3Q3azE3OmgyMGY4amRkbnl1bG1kaGc2MjhydDl6ZQ.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/hapoel-beer-sheva-516" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [hls]",🟡 00:45 11/12 ⚽ Hapoel Be'er Sheva vs Juventus (NEM NƯỚNG) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://cdnhls.xbdbotv.live/live/MTk4NzM4MTE6dWppY2ViaXFnN2Fmazdhendla3Q3azE3OmgyMGY4amRkbnl1bG1kaGc2MjhydDl6ZQ/index.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (A BỆU)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (A BỆU)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV COCA)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV COCA)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV CÒ)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV CÒ)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV MESSI)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (BLV MESSI)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/hapoel-beer-sheva.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (blv-beo) [hls]",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (blv-beo) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (CACAO)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (CACAO)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/08004f31f56dd9757feabae499010c9d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LOKA)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LOKA)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/8dd03764-f6f0-4228-9b23-83d5d8d11dc3" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [flv]",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [flv]
+https://flv.lauthaitv.cc/live/hapo-juv-c2.flv
+#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/8dd03764-f6f0-4228-9b23-83d5d8d11dc3" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [hls]",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NGƯỜI RÂM) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://hls.lauthaitv.cc/live/hapo-juv-c2/index.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/p3glrw7h57xqdyj/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NICK)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (NICK)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live3979.zundrixmediapipeline.com/live/channel5.flv
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Triệu Hằng)",🟡 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Triệu Hằng)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-20.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV BÉO)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV BÉO)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV CUỘI)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV CUỘI)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV HEHE)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV HEHE)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV LUCAS)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV LUCAS)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/jagiellonia-bialystok.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (blv-ngong) [hls]",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (blv-ngong) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (CR Bưởi)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (CR Bưởi)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/d8387b20405c76a664a3802f25ed6ec6.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (LÃO LÂM)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (LÃO LÂM)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/b0fa01690e4a5c944c861b245b42d5b4.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Tào Duệ)",🟡 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Tào Duệ)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-15.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/jagiellonia-biaystok-890" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [flv]",🟡 00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM5MzM6bHEzbHRwejVpcXZwcnF4Ym42cmVlc3Q2Ong3d2YwcDZjMnFkM2doN3Yxb3kwOHUxdQ.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/jagiellonia-biaystok-890" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [hls]",🟡 00:45 11/12 ⚽ Jagiellonia Białystok vs Crystal Palace (333) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://cdnhls.xbdbotv.live/live/MTk4NzM5MzM6bHEzbHRwejVpcXZwcnF4Ym42cmVlc3Q2Ong3d2YwcDZjMnFkM2doN3Yxb3kwOHUxdQ/index.m3u8
+#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_125644_4bdf4123.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Chuối Tây) [FHD] [hls]",🟡 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Chuối Tây) [FHD] [hls]
+#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://gckc0525.edgemaxcdn.org/live/chuoitayhd/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/za7ZvbPq-G09MInrR.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Kai) [hls]",🟡 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (Kai) [hls]
+#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wtyi0525.edgemaxcdn.org/live/x00-hd-1111/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/8y39mp1h8l6mojx/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (ROY)",🟡 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (ROY)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live3979.zundrixmediapipeline.com/live/channel1.flv
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/marseille.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (blv-mason) [hls]",🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (blv-mason) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/t6Kb5X76-AcP8ZdxL.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (Bút Chì) [hls]",🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (Bút Chì) [hls]
+#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wtyi0525.edgemaxcdn.org/live/x22-hd-1111/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_125511_cf0f54fc.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (Chuối Lá) [FHD] [hls]",🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (Chuối Lá) [FHD] [hls]
+#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://gckc0525.edgemaxcdn.org/live/chuoilahd/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/83_olympique-marseille.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (Khầy Lương Khô) [hls]",🟡 00:45 11/12 ⚽ Marseille vs Celta Vigo (Khầy Lương Khô) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_f64016ed85/index.m3u8?token=2zFHBLZ7ZQ-fbhTLWfwNITX5zZlxj49JwHBeBRcyALM&expires=1852800615
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BLV ALEX)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BLV ALEX)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BLV LONG)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BLV LONG)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BLV PEWPEW)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BLV PEWPEW)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hyl1rz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BRADY)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (BRADY)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live3979.zundrixmediapipeline.com/live/channel15.flv
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (CÔNG CHẤT)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (CÔNG CHẤT)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/0dc4b45524350a50a4d3276a2525693f.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (Lê Lợi)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (Lê Lợi)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-6.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CÁ)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CÁ)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/0109ebdd3e903df9e656eb7f49faf97e.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Marseille vs RC Celta (XUÂN SON)",🟡 00:45 11/12 ⚽ Marseille vs RC Celta (XUÂN SON)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/p4jwq2ghdlwm0ve/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ NK Publikum Celje vs Olympiakos (JOHAN)",🟡 00:45 11/12 ⚽ NK Publikum Celje vs Olympiakos (JOHAN)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel12.flv?wsSecret=747364a90e79003e1c703ef62ac494a7&wsABSTime=1796966575
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a450173b3d636ba2c86d3d7c5bdc4026.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [flv]",🟡 00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [flv]
+https://live05.wecile.app/live/08552895.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a450173b3d636ba2c86d3d7c5bdc4026.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls 2]",🟡 00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/08552895_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a450173b3d636ba2c86d3d7c5bdc4026.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls]",🟡 00:45 11/12 ⚽ Olympique de Marseille vs Celta Vigo (BLV C2) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/08552895.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [flv]",🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM5MzE6eXBqMzI4bjh1Yml0YmtnMXM2b3N4eGNqOnlnNmI2YTg1c29sYmdodnoxYjNxeDRudQ.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [hls]",🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (SAPPHIRE) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://cdnhls.xbdbotv.live/live/MTk4NzM5MzE6eXBqMzI4bjh1Yml0YmtnMXM2b3N4eGNqOnlnNmI2YTg1c29sYmdodnoxYjNxeDRudQ/index.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [flv]",🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM5MzE6dGljMHIwY2xmNjhsaWxyajl3eDMyeXd6Omt4OHJtYnRnYXA0eW0xeDI4c2s3aTY4Mw.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [hls]",🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (TÔM CHIÊN) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://cdnhls.xbdbotv.live/live/MTk4NzM5MzE6dGljMHIwY2xmNjhsaWxyajl3eDMyeXd6Omt4OHJtYnRnYXA0eW0xeDI4c2s3aTY4Mw/index.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [flv]",🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM5MzE6aGd5eDdwZGEwMmRlNWExZXZhMThvNnRnOmN0ZnV5MmpoaWNpZ2p2Z3Vqc2t5dmZ0YQ.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/olympique-marseille-44" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [hls]",🟡 00:45 11/12 ⚽ Olympique Marseille vs Celta Vigo (Vịt Nướng) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://cdnhls.xbdbotv.live/live/MTk4NzM5MzE6aGd5eDdwZGEwMmRlNWExZXZhMThvNnRnOmN0ZnV5MmpoaWNpZ2p2Z3Vqc2t5dmZ0YQ/index.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hy41rz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Omonia FC vs Celtic FC (FABIO)",🟡 00:45 11/12 ⚽ Omonia FC vs Celtic FC (FABIO)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel2.flv?wsSecret=98ffdf2a099c22a21d3f45a8e15cda2b&wsABSTime=1796966562
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/omonia-nicosia-fc.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Omonia Nicosia FC vs Celtic (blvhau) [hls]",🟡 00:45 11/12 ⚽ Omonia Nicosia FC vs Celtic (blvhau) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/omonia-nicosia-368" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [flv]",🟡 00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [flv]
+https://cdnflv.xbdbotv.live/live/MTk4NzM4MDg6ZjloaXUzaDRjanBxdHhoeGFvY3I1OGZkOm5nY3owN203czdlNGwwZmliODB4MjJ3aw.flv
+#EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/omonia-nicosia-368" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [hls]",🟡 00:45 11/12 ⚽ Omonia Nicosia vs Celtic (HÀU NƯỚNG) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://cdnhls.xbdbotv.live/live/MTk4NzM4MDg6ZjloaXUzaDRjanBxdHhoeGFvY3I1OGZkOm5nY3owN203czdlNGwwZmliODB4MjJ3aw/index.m3u8
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/91_rennes.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Rennes vs Din. Zagreb (BLV Khô Cay) [hls]",🟡 00:45 11/12 ⚽ Rennes vs Din. Zagreb (BLV Khô Cay) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_753c90457f/index.m3u8?token=2DSSWeXAxyGpTCzUauOg-F4WPR6MfTkyCr51jCWcnQ0&expires=1852800615
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/v2y8m4zhyzvql07/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Rennes vs Dinamo Zagreb (MAX)",🟡 00:45 11/12 ⚽ Rennes vs Dinamo Zagreb (MAX)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel6.flv?wsSecret=0ebbadb52ff3d5a3cef1733516295327&wsABSTime=1796966534
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/riga-fc.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (blvteo) [hls]",🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (blvteo) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/4664960ef2ddc47586ee26357eed6051.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (REDBULL)",🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (REDBULL)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/b7413988c01bdaac56c8118536bdd073.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (Trần Hoàng)",🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (Trần Hoàng)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-19.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/k82rekh96w7repz/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (XMEN)",🟡 00:45 11/12 ⚽ Riga FC vs Atalanta (XMEN)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live1.quickscoreboardz.com/live/channel13.flv?wsSecret=f201299c86b623a8a4570afdba2ca44f&wsABSTime=1796966586
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/3637e4083ad2b2c4b99c79209dd78dba.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV BẢY)",🟡 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV BẢY)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/sc-freiburg.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (blv-tri) [hls]",🟡 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (blv-tri) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/l965mkyh924r1ge/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (HIRO)",🟡 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (HIRO)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live3979.zundrixmediapipeline.com/live/channel14.flv
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (A PÁO)",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (A PÁO)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/rennes.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (blv-sup) [hls]",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (blv-sup) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (BOSS)",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (BOSS)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/d845beab75524154b179cfb4f70da4e5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [flv]",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [flv]
+https://live2.zktsva.app/live/301238.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/d845beab75524154b179cfb4f70da4e5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [hls]",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Gà Siêu Ngố) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/301238.m3u8
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/eab8f0e847742fd328bb581299bd99ca.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Lê Hoàn)",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (Lê Hoàn)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-5.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (QUỐC KHÁNH)",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (QUỐC KHÁNH)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://sta.vnres.co/file/common/20261207/5d703a33cc20d21334b5ea90f759bcb5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (TUẤN CÙI)",🟡 00:45 11/12 ⚽ Stade Rennais FC vs Dinamo Zagreb (TUẤN CÙI)
+#EXTVLCOPT:http-referrer=https://sutbong-tv.net/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://global-cdn.cdnx.tech/football/team/9dc9c8f928d5cafdc90a747fe0439c2d.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Trabzonspor vs FK Jablonec (Trần Cảnh)",🟡 00:45 11/12 ⚽ Trabzonspor vs FK Jablonec (Trần Cảnh)
+#EXTVLCOPT:http-referrer=https://vsc365.com/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://wncdnhls-global.losartang.org/live/vsc-channel-18.m3u8
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/7689_trabzonspor.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 ⚽ Trabzonspor vs Jablonec (BLV Tam Mao) [hls]",🟡 00:45 11/12 ⚽ Trabzonspor vs Jablonec (BLV Tam Mao) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_65629930db/index.m3u8?token=daKfQOAqMEgkhrfCGDxiHdGWXsymB2dcncgmNkMoACY&expires=1852800615
+#EXTINF:-1 tvg-logo="https://cdn.keobongvip.digital/images/basketball-teams/ad2880c512e15870ba354e89f5809541.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟡 00:45 11/12 🏀 Fenerbahce Ulker vs Efes Pilsen (blv-leo) [hls]",🟡 00:45 11/12 🏀 Fenerbahce Ulker vs Efes Pilsen (blv-leo) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://freem3u.xyz/static/no-signal/low.m3u8
+#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/al-draih.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:30 11/12 ⚽ Al-Draih vs Al-Feiha (Fin) [hls]",🟢 00:30 11/12 ⚽ Al-Draih vs Al-Feiha (Fin) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://pzhgifbkllliv.vcdn.cloud/1796907484_hd/1796907484_hd@720p.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/318q66ho8e1qo9j/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:30 11/12 ⚽ Diraiyah vs Al Fayha (TONI)",🟢 00:30 11/12 ⚽ Diraiyah vs Al Fayha (TONI)
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
+#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
+https://live2.pro2cdnlive.com/live/channel9.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [flv]",🟢 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [flv]
+https://live05.wecile.app/live/07808742.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls 2]",🟢 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/07808742_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls]",🟢 00:45 11/12 ⚽ Anderlecht vs TSG 1899 Hoffenheim (BLV SAMURAI) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/07808742.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [flv]",🟢 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [flv]
 https://live2.zktsva.app/live/300523.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/50b4f0f8fd9dcf8f5251c5394e276626.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Cebrayil (Gà Siêu Mõm) [hls]",🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Cebrayil (Gà Siêu Mõm) [hls]
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/314b79b01ab66f6cc42c405b64791498.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [hls]",🟢 00:45 11/12 ⚽ Anderlecht vs TSG Hoffenheim (Gà Siêu Mõm) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://live2.zktsva.app/live/300523.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/50b4f0f8fd9dcf8f5251c5394e276626.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Gabriel FC (BLV MOUNTAIN DEW) [flv]",🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Gabriel FC (BLV MOUNTAIN DEW) [flv]
-https://live05.wecile.app/live/87547578.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/50b4f0f8fd9dcf8f5251c5394e276626.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Gabriel FC (BLV MOUNTAIN DEW) [hls 2]",🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Gabriel FC (BLV MOUNTAIN DEW) [hls 2]
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [flv]",🟢 00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [flv]
+https://live2.zktsva.app/live/307240.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [hls]",🟢 00:45 11/12 ⚽ Ararat-Armenia FC vs NEC Nijmegen (Gà Siêu Tốc) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/87547578_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/50b4f0f8fd9dcf8f5251c5394e276626.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Gabriel FC (BLV MOUNTAIN DEW) [hls]",🟢 21:30 10/12 ⚽ Qarabag Khankendi vs Gabriel FC (BLV MOUNTAIN DEW) [hls]
+https://live2.zktsva.app/live/307240.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [flv]",🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [flv]
+https://live05.wecile.app/live/07428422.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls 2]",🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls 2]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/87547578.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/4e9f55c1006ca24b2b535054a52187e8.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly Harmah vs Al Khaleej (BLV KHÔNG ĐỘ) [flv]",🟢 21:45 10/12 ⚽ Al Faisaly Harmah vs Al Khaleej (BLV KHÔNG ĐỘ) [flv]
+https://live05.yefpwmc.app/live/07428422_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls]",🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (BLV HỔ VẰN) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/07428422.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [flv]",🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [flv]
+https://live2.zktsva.app/live/796315.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/e52b745126bbb6bdddc90b91b44413ae.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [hls]",🟢 00:45 11/12 ⚽ AZ Alkmaar vs Sturm Graz (Gà Siêu Tồ) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/796315.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [flv]",🟢 00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [flv]
+https://live05.wecile.app/live/99121525.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls 2]",🟢 00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/99121525_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls]",🟢 00:45 11/12 ⚽ Celje vs Câu lạc bộ bóng đá Olympiakos (BLV BÍ ĐAO) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/99121525.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [flv]",🟢 00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [flv]
+https://live05.wecile.app/live/75748097.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls 2]",🟢 00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/75748097_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/445b142144eafa15449f92563fd1b978.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls]",🟢 00:45 11/12 ⚽ FC Ararat-Armenia vs CLB NEC Nijmegen (BLV SPRITE) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/75748097.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/36bf5bf0c8fdf08c1270124808f060e1.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [flv]",🟢 00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [flv]
 https://live05.wecile.app/live/41943555.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/4e9f55c1006ca24b2b535054a52187e8.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly Harmah vs Al Khaleej (BLV KHÔNG ĐỘ) [hls 2]",🟢 21:45 10/12 ⚽ Al Faisaly Harmah vs Al Khaleej (BLV KHÔNG ĐỘ) [hls 2]
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/36bf5bf0c8fdf08c1270124808f060e1.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls 2]",🟢 00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls 2]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://live05.yefpwmc.app/live/41943555_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/4e9f55c1006ca24b2b535054a52187e8.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly Harmah vs Al Khaleej (BLV KHÔNG ĐỘ) [hls]",🟢 21:45 10/12 ⚽ Al Faisaly Harmah vs Al Khaleej (BLV KHÔNG ĐỘ) [hls]
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/36bf5bf0c8fdf08c1270124808f060e1.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls]",🟢 00:45 11/12 ⚽ Getafe CF vs Inter Escaldes (BLV KHÔNG ĐỘ) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://live05.wecile.app/live/41943555.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/4e9f55c1006ca24b2b535054a52187e8.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (Gà Siêu Bệu) [flv]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (Gà Siêu Bệu) [flv]
+#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_133052_eca70286.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Chuối Chao) [FHD] [hls]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Chuối Chao) [FHD] [hls]
+#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://gckc0525.edgemaxcdn.org/live/chuoichaohd/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [flv]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [flv]
+https://live2.zktsva.app/live/432017.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [hls]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (Gà Ô Long) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/432017.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/p3glrw7h57xqdyj/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LÝ LẦY LỘI) [geo]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus (LÝ LẦY LỘI) [geo]
+#EXTVLCOPT:http-referrer=https://phalang.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://pull.digitalcdn.net/live/9507d7d8e8f74751b5f5164a845433a4/index.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [flv]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [flv]
+https://live05.wecile.app/live/02456966.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls 2]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/02456966_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ec7fbdf73ede9a83738f1382bcc1353.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls]",🟢 00:45 11/12 ⚽ Hapoel Beer Sheva vs Juventus F.C. (BLV SODA) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/02456966.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [flv]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [flv]
+https://live05.wecile.app/live/33982309.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls 2]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/33982309_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (BLV REVIVE) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/33982309.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [flv]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [flv]
+https://live2.zktsva.app/live/294335.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b0fa01690e4a5c944c861b245b42d5b4.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [hls]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (Gà Siêu Gáy) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/294335.m3u8
+#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6e6763d6-b37c-4a46-b9a1-9c7dff9c7dd3" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [flv]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [flv]
+https://flv.lauthaitv.cc/live/jagi-cry-c2.flv
+#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6e6763d6-b37c-4a46-b9a1-9c7dff9c7dd3" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [hls]",🟢 00:45 11/12 ⚽ Jagiellonia Bialystok vs Crystal Palace (NGƯỜI CÁO) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://hls.lauthaitv.cc/live/jagi-cry-c2/index.m3u8
+#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/5770_jagiellonia-biaystok.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (BLV Khô Cóc) [hls]",🟢 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (BLV Khô Cóc) [hls]
+#EXTVLCOPT:http-referrer=https://khoga1.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://livecdn321.cdnfastter.xyz/live/live_22ba35ebaa/index.m3u8?token=rnGiAKd7Ef-B1Q39PpqAGJSIrNI8dj2Sz-3IRtLMfUs
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/8y39mp1h8l6mojx/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (LÝ LẠNH LÙNG) [geo]",🟢 00:45 11/12 ⚽ Jagiellonia vs Crystal Palace (LÝ LẠNH LÙNG) [geo]
+#EXTVLCOPT:http-referrer=https://phalang.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://pull.digitalcdn.net/live/364f94a9fe7e41129ce784d10b064fd9/index.m3u8
+#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/kjw2r09hyl1rz84/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Marseille vs Celta (LÝ LÈO) [geo]",🟢 00:45 11/12 ⚽ Marseille vs Celta (LÝ LÈO) [geo]
+#EXTVLCOPT:http-referrer=https://phalang.live/
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://pull.digitalcdn.net/live/b1813d518a004ac6bc1fadb6bec59a67/index.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/bf38710e138f43618dac312e088195bd.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [flv]",🟢 00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [flv]
+https://live2.zktsva.app/live/303098.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/bf38710e138f43618dac312e088195bd.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [hls]",🟢 00:45 11/12 ⚽ Marseille vs RC Celta (Gà Siêu Péo) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/303098.m3u8
+#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6978dc78-6ce7-494d-a352-6c9b026ec61f" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [flv]",🟢 00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [flv]
+https://flv.lauthaitv.cc/live/marsei-celta-c2.flv
+#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/6978dc78-6ce7-494d-a352-6c9b026ec61f" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [hls]",🟢 00:45 11/12 ⚽ Marseille vs RC Celta (NGƯỜI CAT) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://hls.lauthaitv.cc/live/marsei-celta-c2/index.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [flv]",🟢 00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [flv]
+https://live2.zktsva.app/live/301263.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/a893553fb0ef04426d914ac3eb07433b.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [hls]",🟢 00:45 11/12 ⚽ NK Publikum Celje vs Olympiacos Piraeus (Gà Siêu Nhí) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/301263.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/21fdafedb4eed8612da51c6c236b3d63.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [flv]",🟢 00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [flv]
+https://live05.wecile.app/live/97885009.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/21fdafedb4eed8612da51c6c236b3d63.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls 2]",🟢 00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/97885009_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/21fdafedb4eed8612da51c6c236b3d63.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls]",🟢 00:45 11/12 ⚽ Omonia vs Celtic (BLV WARRIOR) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/97885009.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [flv]",🟢 00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [flv]
 https://live2.zktsva.app/live/289650.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/4e9f55c1006ca24b2b535054a52187e8.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (Gà Siêu Bệu) [hls]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (Gà Siêu Bệu) [hls]
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [hls]",🟢 00:45 11/12 ⚽ Riga FC vs Atalanta (Gà Siêu Bệu) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://live2.zktsva.app/live/289650.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [flv]",🟢 00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [flv]
+https://live05.wecile.app/live/18812304.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls 2]",🟢 00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/18812304_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/b7413988c01bdaac56c8118536bdd073.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls]",🟢 00:45 11/12 ⚽ Riga FC vs Atalanta B.C. (BLV AQUA) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/18812304.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/6508946c9a5fe22a8784b905b25e8c79.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [flv]",🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [flv]
+https://live05.wecile.app/live/88508431.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/6508946c9a5fe22a8784b905b25e8c79.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls 2]",🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/88508431_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/6508946c9a5fe22a8784b905b25e8c79.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls]",🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (BLV RỒNG ĐỎ) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/88508431.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/ada3b68a2041492b93106bce7e5ee986.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [flv]",🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [flv]
+https://live2.zktsva.app/live/741294.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/ada3b68a2041492b93106bce7e5ee986.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [hls]",🟢 00:45 11/12 ⚽ SC Freiburg vs Panathinaikos (Gà Siêu Kiêu) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live2.zktsva.app/live/741294.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/eab8f0e847742fd328bb581299bd99ca.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [flv]",🟢 00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [flv]
+https://live05.wecile.app/live/87547578.flv
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/eab8f0e847742fd328bb581299bd99ca.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls 2]",🟢 00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls 2]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.yefpwmc.app/live/87547578_tsc.m3u8
+#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/eab8f0e847742fd328bb581299bd99ca.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls]",🟢 00:45 11/12 ⚽ Stade Rennais vs Câu lạc bộ bóng đá Dinamo Zagreb (BLV MOUNTAIN DEW) [hls]
+#KODIPROP:inputstream=inputstream.adaptive
+#KODIPROP:inputstream.adaptive.manifest_type=hls
+https://live05.wecile.app/live/87547578.m3u8
 #EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/al-faisaly-6883" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (HÀU NƯỚNG) [flv]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (HÀU NƯỚNG) [flv]
 https://cdnflv.xbdbotv.live/live/MTk3Nzg4MDk6ZjloaXUzaDRjanBxdHhoeGFvY3I1OGZkOm9hMGtla3Z1N3Bjbm1mNnRtNXVocGNxYg.flv
 #EXTINF:-1 tvg-logo="https://d1c0s7hi3ugzoc.cloudfront.net/teams/al-faisaly-6883" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (HÀU NƯỚNG) [hls]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (HÀU NƯỚNG) [hls]
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://cdnhls.xbdbotv.live/live/MTk3Nzg4MDk6ZjloaXUzaDRjanBxdHhoeGFvY3I1OGZkOm9hMGtla3Z1N3Bjbm1mNnRtNXVocGNxYg/index.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/gx7lm7phyzpm2wd/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (LÝ LẠNH LÙNG) [geo]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (LÝ LẠNH LÙNG) [geo]
-#EXTVLCOPT:http-referrer=https://phalang.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pull.digitalcdn.net/live/ed69e4127f8e49d58eac220b3bc99e5d/index.m3u8
-#EXTINF:-1 tvg-logo="https://static.flashscore.com/res/image/data/2PZFTMQq-t0G26lU5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (Nobita) [hls]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (Nobita) [hls]
-#EXTVLCOPT:http-referrer=https://sk.mediastation.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://wtyi0525.edgemaxcdn.org/live/x3-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/gx7lm7phyzpm2wd/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (XMEN)",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej (XMEN)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel13.flv
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/e939ae7c-aa02-42f6-939d-2e03f5d51197" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej Club (NGƯỜI BẠC) [flv]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej Club (NGƯỜI BẠC) [flv]
-https://flv.lauthaitv.cc/live/faisa-khalee-ksapro.flv
-#EXTINF:-1 tvg-logo="https://s8tvkc.top/wp-json/s8-image/e939ae7c-aa02-42f6-939d-2e03f5d51197" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej Club (NGƯỜI BẠC) [hls]",🟢 21:45 10/12 ⚽ Al Faisaly vs Al Khaleej Club (NGƯỜI BẠC) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://hls.lauthaitv.cc/live/faisa-khalee-ksapro/index.m3u8
-#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_134008_ab62e860.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al-Faisaly FC vs Al Khaleej Saihat (Trốc Tru) [FHD] [hls]",🟢 21:45 10/12 ⚽ Al-Faisaly FC vs Al Khaleej Saihat (Trốc Tru) [FHD] [hls]
-#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://gckc0525.edgemaxcdn.org/live/troctruhd/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/al-faisaly-harmah.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al-Faisaly Harmah vs Al Khaleej Club (Fin) [hls]",🟢 21:45 10/12 ⚽ Al-Faisaly Harmah vs Al Khaleej Club (Fin) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pzhgifbkllliv.vcdn.cloud/1796829694_hd/1796829694_hd@720p.m3u8
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/6333_al-faisaly.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al-Faisaly vs Al Khaleej (BLV Khô Mật) [flv]",🟢 21:45 10/12 ⚽ Al-Faisaly vs Al Khaleej (BLV Khô Mật) [flv]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-https://live.khoga.space/live/livehub13.flv
-#EXTINF:-1 tvg-logo="https://apiv3.apifootball.com/badges/6333_al-faisaly.jpg" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 21:45 10/12 ⚽ Al-Faisaly vs Al Khaleej (BLV Khô Mật) [hls]",🟢 21:45 10/12 ⚽ Al-Faisaly vs Al Khaleej (BLV Khô Mật) [hls]
-#EXTVLCOPT:http-referrer=https://khoga1.live/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://livecdn321.cdnfastter.xyz/live/live_b30ba5315c/index.m3u8?token=ZNaU8SPI--3-JASIZXv-JImAVGukJOEv6T9_GMWMfU0&expires=1852800615
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/2y8m4zh344lql07/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 09/12 ⚽ Petrojet vs Pyramids FC (ZANE)",🟢 22:00 09/12 ⚽ Petrojet vs Pyramids FC (ZANE)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel22.flv
-#EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/football/team/6ypq3nh0e0zmd7o/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BEE)",🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BEE)
-#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
-#EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live3979.zundrixmediapipeline.com/live/channel8.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ae657d992b70843447d0e50108cbf37.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BLV SPRITE) [flv]",🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BLV SPRITE) [flv]
-https://live05.wecile.app/live/75748097.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ae657d992b70843447d0e50108cbf37.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BLV SPRITE) [hls 2]",🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BLV SPRITE) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/75748097_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8ae657d992b70843447d0e50108cbf37.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BLV SPRITE) [hls]",🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (BLV SPRITE) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/75748097.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/37ba92a7284f471683e5089a19da39a5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (Gà Siêu Tốc) [flv]",🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (Gà Siêu Tốc) [flv]
-https://live2.zktsva.app/live/307240.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/37ba92a7284f471683e5089a19da39a5.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (Gà Siêu Tốc) [hls]",🟢 22:00 10/12 ⚽ Asyut Petroleum vs ZED FC (Gà Siêu Tốc) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live2.zktsva.app/live/307240.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/f81f7bb9cf129a0f1c66880d7fba5d7b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ CLB Petrojet vs Pyramids (BLV FANTA) [flv]",🟢 22:00 10/12 ⚽ CLB Petrojet vs Pyramids (BLV FANTA) [flv]
-https://live05.wecile.app/live/16226575.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/f81f7bb9cf129a0f1c66880d7fba5d7b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ CLB Petrojet vs Pyramids (BLV FANTA) [hls 2]",🟢 22:00 10/12 ⚽ CLB Petrojet vs Pyramids (BLV FANTA) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/16226575_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/f81f7bb9cf129a0f1c66880d7fba5d7b.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ CLB Petrojet vs Pyramids (BLV FANTA) [hls]",🟢 22:00 10/12 ⚽ CLB Petrojet vs Pyramids (BLV FANTA) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/16226575.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8eb4b4c01bf3375828c5494c2f6e7685.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (BLV MONSTER) [flv]",🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (BLV MONSTER) [flv]
-https://live05.wecile.app/live/75915087.flv
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8eb4b4c01bf3375828c5494c2f6e7685.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (BLV MONSTER) [hls 2]",🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (BLV MONSTER) [hls 2]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.yefpwmc.app/live/75915087_tsc.m3u8
-#EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/8eb4b4c01bf3375828c5494c2f6e7685.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (BLV MONSTER) [hls]",🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (BLV MONSTER) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://live05.wecile.app/live/75915087.m3u8
-#EXTINF:-1 tvg-logo="https://images.keovip88.net/images/teams/france-u17.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (Trĩ) [hls]",🟢 22:00 10/12 ⚽ Pháp U17 vs Ý U17 (Trĩ) [hls]
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://pzhgifbkllliv.vcdn.cloud/1796829718_hd/1796829718_hd@720p.m3u8
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/3ef04912f88c3166f1a47864cde71949.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:30 10/12 ⚽ FC Kairat Almaty vs CS Universitatea Craiova (Gà Siêu Kiêu) [flv]",🟢 22:30 10/12 ⚽ FC Kairat Almaty vs CS Universitatea Craiova (Gà Siêu Kiêu) [flv]
 https://live2.zktsva.app/live/741294.flv
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/3ef04912f88c3166f1a47864cde71949.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:30 10/12 ⚽ FC Kairat Almaty vs CS Universitatea Craiova (Gà Siêu Kiêu) [hls]",🟢 22:30 10/12 ⚽ FC Kairat Almaty vs CS Universitatea Craiova (Gà Siêu Kiêu) [hls]
@@ -2711,11 +2586,6 @@ https://livecdn321.cdnfastter.xyz/live/live_65629930db/index.m3u8?token=daKfQOAq
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest_type=hls
 https://wtyi0525.edgemaxcdn.org/live/x1-hd-1111/playlist.m3u8
-#EXTINF:-1 tvg-logo="https://media.chuoichientv.net/media/uploads/20250623_132450_f5f26915.png" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:30 10/12 ⚽ Kairat Almaty vs Universitatea Craiova (Chuối Lửa) [FHD] [hls]",🟢 22:30 10/12 ⚽ Kairat Almaty vs Universitatea Craiova (Chuối Lửa) [FHD] [hls]
-#EXTVLCOPT:http-referrer=https://live.chuoichien.tv/
-#KODIPROP:inputstream=inputstream.adaptive
-#KODIPROP:inputstream.adaptive.manifest_type=hls
-https://gckc0525.edgemaxcdn.org/live/chuoiluahd/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/3ef04912f88c3166f1a47864cde71949.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:30 10/12 ⚽ Kairat vs Univ. Craiova (BLV C2) [flv]",🟢 22:30 10/12 ⚽ Kairat vs Univ. Craiova (BLV C2) [flv]
 https://live05.wecile.app/live/08552895.flv
 #EXTINF:-1 tvg-logo="https://img.cltvap.cc/football/team/3ef04912f88c3166f1a47864cde71949.png!w80" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 22:30 10/12 ⚽ Kairat vs Univ. Craiova (BLV C2) [hls 2]",🟢 22:30 10/12 ⚽ Kairat vs Univ. Craiova (BLV C2) [hls 2]
@@ -2748,4 +2618,4 @@ https://pull.digitalcdn.net/live/2b400e42e5724453ae4564e1066d8807/index.m3u8
 #EXTINF:-1 tvg-logo="https://imgts.sportpulseapiz.com/volleyball/team/9k82redhpkdqepz/image/small" group-title="📦 Khác"  tvg-id="" tvg-name="🟢 23:30 10/12 🏐 Nữ Eczacibasi vs Nữ Alianza Lima (TYSON)",🟢 23:30 10/12 🏐 Nữ Eczacibasi vs Nữ Alianza Lima (TYSON)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Linux; Android 6.0; Nexus 5 Build/MRA58N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36
 #EXTVLCOPT:http-referrer=https://xlz.domainkqt.cc/
-https://live2.pro2cdnlive.com/live/channel33.flv
+https://live3979.zundrixmediapipeline.com/live/channel33.flv
