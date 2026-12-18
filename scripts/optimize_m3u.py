@@ -23,6 +23,7 @@ Optional environment variables:
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime
 import json
 import logging
 import os
@@ -33,6 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import aiohttp
 
@@ -46,7 +48,18 @@ SOURCES: dict[str, str] = {
     "iptv_org": "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/vn.m3u",
 }
 
+# API JSON chỉ dùng để bổ sung metadata; các XML EPG này mới là nguồn EPG mặc định
+# được công bố trong playlist cho ứng dụng IPTV. Có thể ghi đè bằng EPG_XML_URLS.
 EPG_API_URL = os.getenv("EPG_API_URL", "https://epg.io.vn/api/v1/channels").strip()
+DEFAULT_EPG_XML_URLS = [
+    "https://epg.io.vn/epg.xml",
+    "http://lichphatsong.xyz/schedule/epg.xml",
+    "https://lichphatsong.io.vn/epg.xml",
+]
+EPG_XML_URLS = [
+    item.strip() for item in os.getenv("EPG_XML_URLS", ",".join(DEFAULT_EPG_XML_URLS)).split(",")
+    if item.strip()
+]
 EPG_CACHE_PATH = Path(os.getenv("EPG_CACHE_PATH", "m3u/epgiovn.json"))
 IPTV_ORG_LOGOS_URL = "https://iptv-org.github.io/api/logos.json"
 
@@ -234,6 +247,15 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
     # FM/radio luôn ở cuối danh sách OTT.
     if supplied_key in {"fm", "radio", "radiofm"} or "radio" in combined:
         return "FM"
+
+    # ANTV và QPVN thuộc nhóm Đặc biệt, không phải thương hiệu VTV.
+    # Việc giữ hai kênh này trong playlist còn phụ thuộc kiểm tra stream thực tế.
+    if (
+        id_key in {"antv", "antvhd", "qpvn", "qpvnhd"}
+        or name_key in {"antv", "anninhtv", "anninhtruyenhinh", "qpvn", "quocphongvietnam"}
+        or name_key.startswith(("anninhtv", "qpvn"))
+    ):
+        return "Đặc biệt"
 
     # Nhà cung cấp cần được xét theo thứ tự cụ thể trước tổng quát.
     if re.search(r"\bvtv\s*\d", name_key) or re.search(r"vtv\d", combined) or name_key.startswith("vtvgo"):
@@ -569,19 +591,29 @@ async def check_stream(
                 if response.status not in (200, 206):
                     return False
                 content_type = response.headers.get("Content-Type", "").lower()
-                # Read only a small prefix to avoid downloading the full stream.
+                # Chỉ đọc một đoạn ngắn; không coi trang HTML giới thiệu kênh là stream.
                 chunk = await response.content.read(1024)
                 path = urlparse(str(response.url)).path.lower()
-                looks_like_playlist = (
-                    path.endswith(".m3u8")
-                    or "mpegurl" in content_type
-                    or b"#EXTM3U" in chunk[:512]
+                prefix = chunk.lstrip().lower()
+                looks_like_html = (
+                    "text/html" in content_type
+                    or prefix.startswith((b"<!doctype html", b"<html", b"<head", b"<body"))
                 )
+                if looks_like_html:
+                    return False
+                looks_like_playlist = (
+                    path.endswith((".m3u8", ".m3u"))
+                    or "mpegurl" in content_type
+                    or b"#extm3u" in prefix[:512]
+                    or b"#ext-x-" in prefix[:512]
+                )
+                looks_like_ts = len(chunk) >= 188 and chunk[0] == 0x47
+                looks_like_mp4 = len(chunk) >= 8 and chunk[4:8] == b"ftyp"
                 looks_like_media = (
-                    path.endswith((".ts", ".mp4", ".m4v"))
-                    or "video/" in content_type
-                    or "octet-stream" in content_type
-                    or bool(chunk)
+                    path.endswith((".ts", ".mp4", ".m4v", ".mkv", ".aac", ".mp3"))
+                    or content_type.startswith(("video/", "audio/"))
+                    or looks_like_ts
+                    or looks_like_mp4
                 )
                 if not (looks_like_playlist or looks_like_media):
                     return False
@@ -670,11 +702,17 @@ def m3u_quote(value: str) -> str:
     return clean_text(value).replace('"', "'")
 
 
-def write_m3u(channels: list[Channel], path: Path, epg_url: str = "") -> None:
+def write_m3u(channels: list[Channel], path: Path, epg_urls: list[str] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    lines = ["#EXTM3U"]
-    if epg_url:
-        lines[0] += f' url-tvg="{m3u_quote(epg_url)}"'
+    # M3U apps commonly accept multiple EPG XML sources as a comma-separated
+    # url-tvg value. Keep all configured defaults in the exported header.
+    epg_value = ",".join(url for url in (epg_urls or EPG_XML_URLS) if valid_http_url(url))
+    header = "#EXTM3U"
+    if epg_value:
+        header += f' url-tvg="{m3u_quote(epg_value)}"'
+    # A comment is standards-compatible and ignored by ordinary M3U parsers.
+    updated_at = datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%Y-%m-%d %H:%M:%S")
+    lines = [header, f"# Vietnam IPTV Playlist by @vhd0. Update at {updated_at} (Asia/Ho_Chi_Minh)"]
     for ch in sort_channels(channels):
         attrs = [f'tvg-id="{m3u_quote(ch.tvg_id)}"']
         if ch.logo:
@@ -699,7 +737,9 @@ async def main() -> int:
     async with aiohttp.ClientSession(
         connector=connector, timeout=timeout, trust_env=True
     ) as session:
-        epg_index, epg_url = await load_epg(session)
+        epg_index, _loaded_epg_url = await load_epg(session)
+        # Các XML EPG mặc định được ghi vào header; API JSON riêng dùng enrich metadata.
+        epg_urls = EPG_XML_URLS
         logo_index = await load_logo_catalog(session)
 
         async def load_source(name: str, url: str) -> list[Channel]:
@@ -733,7 +773,7 @@ async def main() -> int:
 
         channels = deduplicate_channels(channels)
         channels = sort_channels(channels)
-        write_m3u(channels, OUTPUT_PATH, epg_url)
+        write_m3u(channels, OUTPUT_PATH, epg_urls)
 
         logging.info("Hoàn tất: %d kênh -> %s", len(channels), OUTPUT_PATH)
         logging.info("EPG cache: %s", EPG_CACHE_PATH)
