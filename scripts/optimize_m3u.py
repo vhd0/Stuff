@@ -2615,6 +2615,82 @@ def fetch_vn_proxies(limit: int = 8) -> List[str]:
         return []
 
 
+
+def github_file_last_commit(
+    raw_url: str,
+    session: requests.Session,
+    timeout: Tuple[int, int] = (5, 10),
+) -> Optional[float]:
+    """Return the latest GitHub commit timestamp for a raw file URL.
+
+    Supports URLs shaped like:
+      https://raw.githubusercontent.com/OWNER/REPO/refs/heads/BRANCH/PATH
+      https://raw.githubusercontent.com/OWNER/REPO/BRANCH/PATH
+
+    Metadata lookup is deliberately best-effort: failures return None and
+    must never prevent a successfully downloaded playlist from being used.
+    """
+    try:
+        from urllib.parse import quote
+
+        match = re.match(
+            r"^https?://raw\.githubusercontent\.com/([^/]+)/([^/]+)/(.+)$",
+            raw_url.strip(),
+            re.IGNORECASE,
+        )
+        if not match:
+            return None
+
+        owner, repo, remainder = match.groups()
+        if remainder.startswith("refs/heads/"):
+            remainder = remainder[len("refs/heads/"):]
+        elif remainder.startswith("refs/tags/"):
+            remainder = remainder[len("refs/tags/"):]
+
+        # Common branch names are a single path component. GitHub's raw URL
+        # format is ambiguous for branch names containing '/', so this parser
+        # intentionally handles the standard main/master-style URLs used here.
+        parts = remainder.split("/", 1)
+        if len(parts) != 2 or not parts[0] or not parts[1]:
+            return None
+        branch, file_path = parts
+
+        api_url = (
+            f"https://api.github.com/repos/{owner}/{repo}/commits"
+            f"?path={quote(file_path, safe='/')}&sha={quote(branch, safe='')}&per_page=1"
+        )
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "IPTV-M3U-Optimizer",
+        }
+        response = session.get(
+            api_url,
+            headers=headers,
+            timeout=timeout,
+            allow_redirects=True,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        if not isinstance(payload, list) or not payload:
+            return None
+
+        commit = payload[0].get("commit", {})
+        committer = commit.get("committer") or {}
+        author = commit.get("author") or {}
+        date_text = committer.get("date") or author.get("date")
+        if not date_text:
+            return None
+
+        parsed = datetime.fromisoformat(date_text.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.timestamp()
+
+    except (requests.RequestException, ValueError, TypeError, KeyError, IndexError):
+        return None
+
+
 def fetch_source(
     session: requests.Session,
     source: str,
@@ -2723,9 +2799,13 @@ def fetch_source(
                 )
 
             if source not in SOURCE_UPDATED_AT:
-                updated = github_file_last_commit(url, session)
-                if updated:
-                    SOURCE_UPDATED_AT[source] = updated
+                try:
+                    updated = github_file_last_commit(url, session)
+                    if updated:
+                        SOURCE_UPDATED_AT[source] = updated
+                except Exception:
+                    # GitHub metadata is optional; never fail a valid M3U fetch.
+                    pass
             return text
 
         except Exception as exc:
