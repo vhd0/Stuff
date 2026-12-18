@@ -62,22 +62,34 @@ MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/2.0)"
 
 SOURCE_PRIORITY = {"dltivi": 1, "vietng": 2, "iptv_org": 3}
+# Thứ tự nhóm theo giao diện OTT mà người dùng yêu cầu.
 GROUP_ORDER = [
-    "VTV", "HTV", "HTVC", "SCTV", "VTVCab", "K+", "Vĩnh Long",
-    "An Giang", "Bạc Liêu", "Bắc Giang", "Bắc Kạn", "Bắc Ninh",
-    "Bến Tre", "Bình Định", "Bình Dương", "Bình Phước", "Bình Thuận",
-    "Cà Mau", "Cần Thơ", "Cao Bằng", "Đà Nẵng", "Đắk Lắk",
-    "Đắk Nông", "Điện Biên", "Đồng Nai", "Đồng Tháp", "Gia Lai",
-    "Hà Giang", "Hà Nam", "Hà Nội", "Hà Tĩnh", "Hải Dương",
-    "Hải Phòng", "Hậu Giang", "Hòa Bình", "Hưng Yên", "Khánh Hòa",
-    "Kiên Giang", "Kon Tum", "Lai Châu", "Lâm Đồng", "Lạng Sơn",
-    "Lào Cai", "Long An", "Nam Định", "Nghệ An", "Ninh Bình",
-    "Ninh Thuận", "Phú Thọ", "Phú Yên", "Quảng Bình", "Quảng Nam",
-    "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sóc Trăng", "Sơn La",
-    "Tây Ninh", "Thái Bình", "Thái Nguyên", "Thanh Hóa", "Thừa Thiên Huế",
-    "Tiền Giang", "Trà Vinh", "Tuyên Quang", "Vĩnh Phúc", "Yên Bái",
-    "Khác",
+    "VTV", "VTVCab ON", "HTV", "HTVC", "SCTV",
+    "Đặc biệt", "Địa phương", "FM", "Khác",
 ]
+
+# Các tên nhóm đầu vào chung chung không được giữ nguyên vì sẽ làm sai thứ tự OTT.
+GENERIC_GROUPS = {
+    "", "truyenhinh", "television", "general", "other", "khac", "unknown",
+}
+
+LOCAL_MARKERS = (
+    "angiang", "bacninh", "camau", "cantho", "caobang", "daklak",
+    "danang", "dienbien", "dongnai", "dongthap", "gialai", "haiphong",
+    "hanoi", "hatinh", "hungyen", "khanhhoa", "laichau", "lamdong",
+    "laocai", "langson", "nghean", "ninhbinh", "phutho", "quangnam",
+    "quangngai", "quangninh", "quangtri", "sonla", "tayninh",
+    "thainguyen", "thanhhoa", "tuyenquang", "vinhlong", "yenbai",
+    "haiduong", "binhdinh", "quangbinh", "hue", "kontum", "daknong",
+)
+
+SPECIAL_MARKERS = (
+    "boxhits", "musicbox", "hitv", "youtv", "tvb", "vietnamtoday",
+    "vtvgo phim", "vtvgophim", "bibi", "cine", "golf", "infotv",
+    "kids", "onlife", "onmovies", "onmusic", "o2tv", "phimviet",
+    "sports", "style", "trending", "vfamily", "viedramas", "giaitri",
+)
+
 
 # Small, deliberately conservative manual logo/group catalog. EPG and IPTV-org
 # data take precedence; add local overrides here when a provider is missing.
@@ -145,6 +157,8 @@ def clean_text(value: Any) -> str:
 
 def strip_accents_key(value: Any) -> str:
     text = unicodedata.normalize("NFKD", clean_text(value).casefold())
+    # Chữ Đ/đ không tự phân rã bằng NFKD.
+    text = text.replace("đ", "d")
     text = "".join(c for c in text if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", "", text)
 
@@ -172,24 +186,85 @@ def canonical_key(name: str, tvg_id: str = "") -> str:
     return ident or strip_accents_key(name)
 
 
-def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
-    supplied = clean_text(explicit)
-    if supplied:
-        key = strip_accents_key(supplied)
-        for group in GROUP_ORDER:
-            if strip_accents_key(group) == key:
-                return group
-        if key not in {"general", "other", "khac", "unknown"}:
-            return supplied
+def _strip_quality_suffix(value: str) -> str:
+    """Bỏ nhãn chất lượng/biến thể kỹ thuật, không làm mất số kênh."""
+    text = clean_text(value)
+    text = re.sub(r"\s*\([^)]*(?:\d{3,4}\s*p|\d{3,4}i|geo.?blocked|not 24/7|backup)[^)]*\)\s*", " ", text, flags=re.I)
+    text = re.sub(r"\s*\[[^]]*(?:geo.?blocked|not 24/7|backup|\d{3,4}\s*p)[^]]*\]\s*", " ", text, flags=re.I)
+    text = re.sub(r"\b(?:geo.?blocked|not 24/7|backup)\b", " ", text, flags=re.I)
+    # HD/SD/FHD/UHD là hậu tố chất lượng, không phải một kênh khác.
+    text = re.sub(r"\s+(?:HD|SD|FHD|UHD|4K|2K)$", "", text, flags=re.I)
+    return clean_text(text)
 
-    key = strip_accents_key(f"{tvg_id} {name}")
-    for prefix, group in (
-        ("vtv", "VTV"), ("htvc", "HTVC"), ("htv", "HTV"),
-        ("sctv", "SCTV"), ("vtvcab", "VTVCab"), ("kplus", "K+"),
-    ):
-        if prefix in key:
-            return group
-    return "Khác"
+
+def normalize_channel_key(name: str, tvg_id: str = "") -> str:
+    """Khóa nhận diện kênh ổn định, bỏ hậu tố EPG và chất lượng."""
+    clean_name = _strip_quality_suffix(name)
+    name_key = strip_accents_key(clean_name)
+    raw_id = clean_text(tvg_id)
+    # EPG IDs thường có dạng VTV1.vn@HD, SCTV11.vn@SD.
+    id_base = re.sub(r"\.vn@.*$", "", raw_id, flags=re.I)
+    id_base = re.sub(r"(?:[_-](?:hd|sd|fhd|uhd|720p|1080p))$", "", id_base, flags=re.I)
+    id_key = strip_accents_key(id_base)
+
+    # Tên kênh có dạng rõ ràng được ưu tiên hơn ID kỹ thuật (vtv1hd).
+    # Các biến thể VTV1 HD / VTV1 720p / VTV1 Geo-blocked đều về vtv1.
+    if name_key:
+        m = re.fullmatch(r"(vtv\d{1,2})(?:hd|sd|fhd|uhd|4k|2k)?", name_key)
+        if m:
+            return m.group(1)
+        m = re.fullmatch(r"(sctv\d{1,2})(?:hd|sd|fhd|uhd)?", name_key)
+        if m:
+            return m.group(1)
+        m = re.fullmatch(r"(htv\d{1,2})(?:hd|sd|fhd|uhd)?", name_key)
+        if m:
+            return m.group(1)
+        if name_key:
+            return name_key
+    return id_key
+
+
+def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
+    name_key = strip_accents_key(_strip_quality_suffix(name))
+    id_key = strip_accents_key(re.sub(r"\.vn@.*$", "", clean_text(tvg_id), flags=re.I))
+    combined = f"{id_key} {name_key}".strip()
+    supplied = clean_text(explicit)
+    supplied_key = strip_accents_key(supplied)
+
+    # FM/radio luôn ở cuối danh sách OTT.
+    if supplied_key in {"fm", "radio", "radiofm"} or "radio" in combined:
+        return "FM"
+
+    # Nhà cung cấp cần được xét theo thứ tự cụ thể trước tổng quát.
+    if re.search(r"\bvtv\s*\d", name_key) or re.search(r"vtv\d", combined) or name_key.startswith("vtvgo"):
+        return "VTV"
+    if any(token in combined for token in ("vtvcabon", "onbibi", "oncine", "ongolf", "oninfotv", "onkids", "onlife", "onmovies", "onmusic", "onphimviet", "onsports", "onstyletv", "ontrending", "onvfamily", "onviedramas", "onviegiaitri", "onechannel")):
+        return "VTVCab ON"
+    if name_key.startswith("htvc") or id_key.startswith("htvc"):
+        return "HTVC"
+    if name_key.startswith("htv") or id_key.startswith("htv"):
+        return "HTV"
+    if name_key.startswith("sctv") or id_key.startswith("sctv"):
+        return "SCTV"
+    if "vtvcab" in combined or re.search(r"\bon\s*(?:sports|channel|golf|kids|cine|movies|music)", name_key):
+        return "VTVCab ON"
+
+    # Nhóm địa phương nhận diện theo ID/tên đài hoặc tỉnh/thành.
+    if any(marker in combined for marker in LOCAL_MARKERS):
+        return "Địa phương"
+    if supplied_key in {"dialuong", "local", "localtv", "dia phuong"}:
+        return "Địa phương"
+
+    if any(marker in combined for marker in SPECIAL_MARKERS):
+        return "Đặc biệt"
+    # Những nhóm chung chung như "Truyền Hình" không được phép chen lên đầu.
+    if supplied_key in GENERIC_GROUPS:
+        return "Đặc biệt"
+    # Các tên nhóm OTT đã chuẩn hóa được giữ lại.
+    canonical = {strip_accents_key(g): g for g in GROUP_ORDER}
+    if supplied_key in canonical:
+        return canonical[supplied_key]
+    return "Đặc biệt"
 
 
 # ---------------------------------------------------------------------------
@@ -467,7 +542,7 @@ def normalize_channel(
         channel.group = infer_group(channel.name, channel.tvg_id, epg["group"])
 
     channel.group = infer_group(channel.name, channel.tvg_id, channel.group)
-    channel.canon_key = canonical_key(channel.name, channel.tvg_id)
+    channel.canon_key = normalize_channel_key(channel.name, channel.tvg_id)
     channel.epg_name = epg.get("name", "") if epg else ""
     return channel
 
@@ -550,7 +625,7 @@ def deduplicate_urls(channels: list[Channel]) -> list[Channel]:
 def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
     selected: dict[tuple[str, str], Channel] = {}
     for ch in channels:
-        key = (strip_accents_key(ch.group), ch.canon_key or canonical_key(ch.name, ch.tvg_id))
+        key = ch.canon_key or normalize_channel_key(ch.name, ch.tvg_id)
         old = selected.get(key)
         if old is None:
             selected[key] = ch
@@ -568,14 +643,21 @@ def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
     return list(selected.values())
 
 
+def natural_channel_sort_key(value: str) -> tuple[Any, ...]:
+    """Sort VTV1, VTV2 ... VTV10 numerically, not lexicographically."""
+    text = strip_accents_key(_strip_quality_suffix(value))
+    parts = re.split(r"(\d+)", text)
+    return tuple(int(part) if part.isdigit() else part for part in parts)
+
+
 def sort_channels(channels: list[Channel]) -> list[Channel]:
     group_rank = {strip_accents_key(group): i for i, group in enumerate(GROUP_ORDER)}
     return sorted(
         channels,
         key=lambda ch: (
             group_rank.get(strip_accents_key(ch.group), len(GROUP_ORDER)),
-            strip_accents_key(ch.group),
-            strip_accents_key(ch.name),
+            natural_channel_sort_key(ch.name),
+            ch.canon_key,
         ),
     )
 
@@ -598,7 +680,8 @@ def write_m3u(channels: list[Channel], path: Path, epg_url: str = "") -> None:
         if ch.logo:
             attrs.append(f'tvg-logo="{m3u_quote(ch.logo)}"')
         attrs.append(f'group-title="{m3u_quote(ch.group or "Khác")}"')
-        lines.append(f'#EXTINF:-1 {" ".join(attrs)},{m3u_quote(ch.name)}')
+        display_name = _strip_quality_suffix(ch.name)
+        lines.append(f'#EXTINF:-1 {" ".join(attrs)},{m3u_quote(display_name)}')
         lines.append(ch.url)
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text("\n".join(lines) + "\n", encoding="utf-8")
