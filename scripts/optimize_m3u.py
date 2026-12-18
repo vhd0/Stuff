@@ -554,7 +554,7 @@ async def load_epg(session: aiohttp.ClientSession) -> tuple[dict[str, dict[str, 
 def normalize_channel(
     channel: Channel,
     epg_index: dict[str, dict[str, str]],
-    logo_index: dict[str, str] | None = None,
+    dltivi_logo_index: dict[str, str] | None = None,
 ) -> Channel:
     """Enrich playlist channel from EPG; DLTivi logo has priority, EPG is fallback."""
     raw_id = clean_text(channel.tvg_id)
@@ -579,9 +579,19 @@ def normalize_channel(
     else:
         epg_logo = ""
 
-    # Logo policy: DLTivi source logo first; otherwise epgiovn logo.
-    source_logo = channel.logo if channel.source == "dltivi" and valid_http_url(channel.logo) else ""
-    channel.logo = source_logo or (epg_logo if valid_http_url(epg_logo) else "")
+    # Logo policy: logo catalogued by DLTivi is always highest priority,
+    # regardless of which source supplied the stream URL.
+    dltivi_logo = ""
+    if dltivi_logo_index:
+        for candidate in (raw_id, channel.name, channel.epg_key, channel.epg_name):
+            key = epg_alias_key(candidate)
+            if key and valid_http_url(dltivi_logo_index.get(key, "")):
+                dltivi_logo = dltivi_logo_index[key]
+                break
+    # If this record itself came from DLTivi, its own logo is authoritative.
+    if channel.source == "dltivi" and valid_http_url(channel.logo):
+        dltivi_logo = channel.logo
+    channel.logo = dltivi_logo or (epg_logo if valid_http_url(epg_logo) else "")
 
     # Group inference still corrects bad source group-title values.
     channel.group = infer_group(channel.name, channel.tvg_id, channel.group)
@@ -664,21 +674,57 @@ async def validate_streams(
     return valid
 
 
+def canonical_stream_url(value: str) -> str:
+    """Canonicalize URL identity without changing the URL emitted to the playlist."""
+    parsed = urlparse(value.strip())
+    scheme = parsed.scheme.lower()
+    host = (parsed.hostname or "").lower()
+    port = parsed.port
+    if port and not ((scheme == "http" and port == 80) or (scheme == "https" and port == 443)):
+        host = f"{host}:{port}"
+    if parsed.username or parsed.password:
+        auth = parsed.username or ""
+        if parsed.password:
+            auth += f":{parsed.password}"
+        host = f"{auth}@{host}"
+    path = parsed.path or "/"
+    # Fragments are client-side only and do not identify a different stream.
+    return f"{scheme}://{host}{path}?{parsed.query}" if parsed.query else f"{scheme}://{host}{path}"
+
+
+def _prefer_channel_record(old: Channel, new: Channel) -> Channel:
+    """Merge metadata while retaining the best source record and DLTivi logo."""
+    old_logo = old.logo if old.source == "dltivi" and valid_http_url(old.logo) else ""
+    new_logo = new.logo if new.source == "dltivi" and valid_http_url(new.logo) else ""
+    old_rank = (SOURCE_PRIORITY.get(old.source, 99), old.latency_ms)
+    new_rank = (SOURCE_PRIORITY.get(new.source, 99), new.latency_ms)
+    winner, other = (new, old) if new_rank < old_rank else (old, new)
+    winner.tvg_id = winner.tvg_id or other.tvg_id
+    winner.epg_key = winner.epg_key or other.epg_key
+    winner.epg_name = winner.epg_name or other.epg_name
+    winner.canon_key = winner.canon_key or other.canon_key
+    winner.group = winner.group if winner.group != "Khác" else other.group
+    winner.logo = old_logo or new_logo or winner.logo or other.logo
+    return winner
+
+
 def deduplicate_urls(channels: list[Channel]) -> list[Channel]:
-    seen: set[str] = set()
-    result: list[Channel] = []
+    """Gộp stream trùng URL chuẩn hóa, đồng thời hợp nhất metadata/logo."""
+    by_url: dict[str, Channel] = {}
+    order: list[str] = []
     for ch in channels:
-        parsed = urlparse(ch.url.strip())
-        key = (parsed.scheme.lower(), parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query)
-        if key not in seen:
-            seen.add(key)
-            result.append(ch)
-    return result
+        key = canonical_stream_url(ch.url)
+        if key not in by_url:
+            by_url[key] = ch
+            order.append(key)
+        else:
+            by_url[key] = _prefer_channel_record(by_url[key], ch)
+    return [by_url[key] for key in order]
 
 
 def _channel_identity_aliases(ch: Channel) -> set[str]:
     """Aliases join source IDs, EPG IDs, canonical names and URL identity."""
-    aliases: set[str] = set()
+    aliases: set[str] = {"url:" + canonical_stream_url(ch.url)}
     name_key = normalize_channel_key(ch.epg_name or ch.name, "")
     if name_key:
         aliases.add("name:" + name_key)
@@ -711,15 +757,7 @@ def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
             SOURCE_PRIORITY.get(selected[i].source, 99), selected[i].latency_ms
         ))
         old = selected[index]
-        new_rank = (SOURCE_PRIORITY.get(ch.source, 99), ch.latency_ms)
-        old_rank = (SOURCE_PRIORITY.get(old.source, 99), old.latency_ms)
-        if new_rank < old_rank:
-            ch.logo = ch.logo or old.logo
-            ch.tvg_id = ch.tvg_id or old.tvg_id
-            selected[index] = ch
-        else:
-            old.logo = old.logo or ch.logo
-            old.tvg_id = old.tvg_id or ch.tvg_id
+        selected[index] = _prefer_channel_record(old, ch)
         for alias in aliases:
             alias_owner[alias] = index
     return selected
@@ -810,8 +848,19 @@ async def main() -> int:
         channels = [ch for group in source_results for ch in group]
         logging.info("Tổng kênh thô: %d", len(channels))
 
+        # Lập catalog logo DLTivi độc lập với nguồn stream; các playlist khác
+        # có thể mượn logo DLTivi khi cùng tvg-id/tên kênh.
+        dltivi_logo_index: dict[str, str] = {}
+        for dltivi_channel in (ch for ch in channels if ch.source == "dltivi"):
+            if not valid_http_url(dltivi_channel.logo):
+                continue
+            for alias in (dltivi_channel.tvg_id, dltivi_channel.name):
+                key = epg_alias_key(alias)
+                if key:
+                    dltivi_logo_index.setdefault(key, dltivi_channel.logo)
+
         channels = [
-            normalize_channel(ch, epg_index)
+            normalize_channel(ch, epg_index, dltivi_logo_index)
             for ch in channels
             if not is_junk_channel(ch.name, ch.url)
         ]
