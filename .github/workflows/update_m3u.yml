@@ -18,7 +18,7 @@ jobs:
       - env:
           VN_PROXY: ${{ secrets.VN_PROXY }}
           FAKE_VN_IP: "113.160.1.1"
-        run: python scripts/build_playlist.py
+        run: python scripts/update_m3u.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
