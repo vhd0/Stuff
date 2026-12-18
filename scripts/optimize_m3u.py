@@ -94,6 +94,10 @@ LOCAL_MARKERS = (
     "quangngai", "quangninh", "quangtri", "sonla", "tayninh",
     "thainguyen", "thanhhoa", "tuyenquang", "vinhlong", "yenbai",
     "haiduong", "binhdinh", "quangbinh", "hue", "kontum", "daknong",
+    "binhthuan", "hagiang", "bacgiang", "baclieu", "bentre", "binhduong",
+    "binhphuoc", "caobang", "daknong", "haugiang", "kiengiang",
+    "longan", "namdinh", "ninhthuan", "soctrang", "thaibinh", "tiengiang",
+    "travinh", "tuyenquang", "phuyen", "quangbinh", "quangnam",
 )
 
 SPECIAL_MARKERS = (
@@ -260,7 +264,7 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
     # Nhà cung cấp cần được xét theo thứ tự cụ thể trước tổng quát.
     if re.search(r"\bvtv\s*\d", name_key) or re.search(r"vtv\d", combined) or name_key.startswith("vtvgo"):
         return "VTV"
-    if any(token in combined for token in ("vtvcabon", "onbibi", "oncine", "ongolf", "oninfotv", "onkids", "onlife", "onmovies", "onmusic", "onphimviet", "onsports", "onstyletv", "ontrending", "onvfamily", "onviedramas", "onviegiaitri", "onechannel")):
+    if any(token in combined for token in ("vtvcabon", "onbibi", "oncine", "ongolf", "oninfotv", "onkids", "onlife", "onmovies", "onmusic", "ono2tv", "onphimviet", "onsports", "onstyletv", "ontrending", "onvfamily", "onviedramas", "onviegiaitri", "onechannel")):
         return "VTVCab ON"
     if name_key.startswith("htvc") or id_key.startswith("htvc"):
         return "HTVC"
@@ -654,25 +658,58 @@ def deduplicate_urls(channels: list[Channel]) -> list[Channel]:
     return result
 
 
+def _channel_identity_aliases(ch: Channel) -> set[str]:
+    """Tên chuẩn + tvg-id chuẩn để nhận ra cùng kênh dù metadata khác nhau."""
+    aliases: set[str] = set()
+    name_key = normalize_channel_key(ch.name, "")
+    if name_key:
+        aliases.add("name:" + name_key)
+
+    raw_id = clean_text(ch.tvg_id)
+    if raw_id:
+        # Bỏ hậu tố EPG như .vn@HD, đồng thời bỏ hậu tố chất lượng phổ biến.
+        id_base = re.sub(r"\.vn@.*$", "", raw_id, flags=re.I)
+        id_base = re.sub(r"(?:[_-](?:hd|sd|fhd|uhd|720p|1080p))$", "", id_base, flags=re.I)
+        id_key = strip_accents_key(_strip_quality_suffix(id_base))
+        if id_key:
+            aliases.add("id:" + id_key)
+            # Với ID EPG và tên có cùng nội dung, nối hai miền alias để gộp.
+            if id_key == name_key:
+                aliases.add("name:" + id_key)
+    return aliases
+
+
 def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
-    selected: dict[tuple[str, str], Channel] = {}
+    """Gộp trùng theo tên chuẩn hoặc tvg-id; không phụ thuộc group-title nguồn."""
+    selected: list[Channel] = []
+    alias_owner: dict[str, int] = {}
     for ch in channels:
-        key = ch.canon_key or normalize_channel_key(ch.name, ch.tvg_id)
-        old = selected.get(key)
-        if old is None:
-            selected[key] = ch
+        aliases = _channel_identity_aliases(ch)
+        matches = {alias_owner[a] for a in aliases if a in alias_owner}
+        if not matches:
+            index = len(selected)
+            selected.append(ch)
+            for alias in aliases:
+                alias_owner[alias] = index
             continue
+
+        # Nếu một bản ghi nối được nhiều nhóm alias, chọn ứng viên có nguồn ưu tiên.
+        index = min(matches, key=lambda i: (
+            SOURCE_PRIORITY.get(selected[i].source, 99), selected[i].latency_ms
+        ))
+        old = selected[index]
         new_rank = (SOURCE_PRIORITY.get(ch.source, 99), ch.latency_ms)
         old_rank = (SOURCE_PRIORITY.get(old.source, 99), old.latency_ms)
         if new_rank < old_rank:
-            # Keep richer metadata from the replaced candidate when possible.
             ch.logo = ch.logo or old.logo
             ch.tvg_id = ch.tvg_id or old.tvg_id
-            selected[key] = ch
+            selected[index] = ch
         else:
             old.logo = old.logo or ch.logo
             old.tvg_id = old.tvg_id or ch.tvg_id
-    return list(selected.values())
+        for alias in aliases:
+            alias_owner[alias] = index
+    return selected
 
 
 def natural_channel_sort_key(value: str) -> tuple[Any, ...]:
