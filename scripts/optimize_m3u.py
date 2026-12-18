@@ -55,6 +55,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import concurrent.futures
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 import re
 import sys
 import time
@@ -81,7 +84,7 @@ SOURCE_URLS = {
         "https://raw.githubusercontent.com/"
         "vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv"
     ),
-    "vietanhtv": "https://tv.vietanhtv.top/sex/",
+    "vietmitv": "https://raw.githubusercontent.com/vietng228/m3u/refs/heads/main/test.m3u",
     "dltivi": (
         "https://raw.githubusercontent.com/"
         "DinhLap96/ListTivi/refs/heads/main/ListTiVi/dltivi_v2.ndl"
@@ -95,11 +98,13 @@ SOURCE_URLS = {
 
 SOURCE_PRIORITY = {
     "vmttv": 500,
-    "vietanhtv": 400,
+    "vietmitv": 400,
     "dltivi": 300,
     "iptv-org": 200,
     "easport": 100,
 }
+
+SOURCE_UPDATED_AT: Dict[str, float] = {}
 
 DALVIK_UA = "Dalvik/2.1.0 (Linux; U; Android 10; K)"
 
@@ -209,15 +214,9 @@ VMTTV_EXCLUDED_GROUPS = {
     "pháo hoa tv",
 }
 
-VIETANHTV_EXCLUDED_GROUPS = {
-    "update",
-    "dự phòng",
-    "fpt",
-    "sự kiện 360",
-    "rạp phim",
-    "radio",
-    "socolive",
-}
+# Do not inherit VietAnhTV-specific exclusions for the replacement source.
+# Generic update/radio and unsafe-content filters are applied globally.
+VIETMITV_EXCLUDED_GROUPS = set()
 
 DLTIVI_EXCLUDED_GROUPS = {
     "vov",
@@ -1137,9 +1136,9 @@ VMTTV_EXCLUDED = {
     for x in VMTTV_EXCLUDED_GROUPS
 }
 
-VIETANHTV_EXCLUDED = {
+VIETMITV_EXCLUDED = {
     normalized_group(x)
-    for x in VIETANHTV_EXCLUDED_GROUPS
+    for x in VIETMITV_EXCLUDED_GROUPS
 }
 
 DLTIVI_EXCLUDED = {
@@ -1280,7 +1279,7 @@ def group_is_excluded(
 
     excluded = {
         "vmttv": VMTTV_EXCLUDED,
-        "vietanhtv": VIETANHTV_EXCLUDED,
+        "vietmitv": VIETMITV_EXCLUDED,
         "dltivi": DLTIVI_EXCLUDED,
         "easport": EASPORT_EXCLUDED,
     }.get(
@@ -1421,10 +1420,10 @@ def filter_reason(
         return entry.group_title or "VMTTV_EXCLUDED"
 
     if (
-        entry.source == "vietanhtv"
-        and group in VIETANHTV_EXCLUDED
+        entry.source == "vietmitv"
+        and group in VIETMITV_EXCLUDED
     ):
-        return entry.group_title or "VIETANHTV_EXCLUDED"
+        return entry.group_title or "VIETMITV_EXCLUDED"
 
     if (
         entry.source == "dltivi"
@@ -2209,6 +2208,7 @@ def winner_score(
         entry.canonical_score * 1000
         + entry.source_score
         + metadata_bonus(entry)
+        + int(SOURCE_UPDATED_AT.get(entry.source, 0))
     )
 
 
@@ -2674,6 +2674,13 @@ def fetch_source(
 
             response.raise_for_status()
 
+            last_modified = response.headers.get("Last-Modified")
+            if last_modified:
+                try:
+                    SOURCE_UPDATED_AT[source] = parsedate_to_datetime(last_modified).timestamp()
+                except (TypeError, ValueError, OverflowError):
+                    pass
+
             content = response.content
 
             if not content:
@@ -2715,6 +2722,10 @@ def fetch_source(
                     f"like M3U: {preview}"
                 )
 
+            if source not in SOURCE_UPDATED_AT:
+                updated = github_file_last_commit(url, session)
+                if updated:
+                    SOURCE_UPDATED_AT[source] = updated
             return text
 
         except Exception as exc:
@@ -2762,6 +2773,57 @@ def fetch_source(
         f"Unable to fetch {source}: "
         f"{last_error}"
     )
+
+
+# ============================================================
+# STREAM HEALTH CHECK
+# ============================================================
+
+_HEALTH_CACHE: Dict[str, bool] = {}
+
+def stream_is_alive(url: str, timeout: Tuple[int, int] = (3, 5)) -> bool:
+    """Basic reachability check. HEAD first, then a tiny ranged GET fallback."""
+    url = normalize_url(url)
+    if not url or not url.lower().startswith(("http://", "https://")):
+        return False
+    if url in _HEALTH_CACHE:
+        return _HEALTH_CACHE[url]
+
+    alive = False
+    try:
+        response = requests.head(
+            url, headers={"User-Agent": DALVIK_UA},
+            timeout=timeout, allow_redirects=True,
+        )
+        alive = 200 <= response.status_code < 400
+        if not alive and response.status_code in (405, 501):
+            raise requests.RequestException("HEAD unsupported")
+    except requests.RequestException:
+        try:
+            response = requests.get(
+                url,
+                headers={"User-Agent": DALVIK_UA, "Range": "bytes=0-0"},
+                timeout=timeout, allow_redirects=True, stream=True,
+            )
+            alive = 200 <= response.status_code < 400
+            response.close()
+        except requests.RequestException:
+            alive = False
+
+    _HEALTH_CACHE[url] = alive
+    return alive
+
+
+def filter_dead_streams(entries: List[M3UEntry]) -> List[M3UEntry]:
+    """Remove unreachable candidates before dedupe so a live fallback can win."""
+    urls = list(dict.fromkeys(normalize_url(e.url) for e in entries if e.url))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
+        results = list(pool.map(stream_is_alive, urls))
+    status = dict(zip(urls, results))
+    alive_entries = [e for e in entries if status.get(normalize_url(e.url), False)]
+    dead = len(entries) - len(alive_entries)
+    print(f"[health] urls={len(urls):,} alive={sum(results):,} dead={len(urls)-sum(results):,} entries_removed={dead:,}")
+    return alive_entries
 
 
 # ============================================================
@@ -3034,6 +3096,7 @@ def optimize(
 
             print(
                 f"[{source}] fetch=ok "
+                f"updated={datetime.fromtimestamp(SOURCE_UPDATED_AT[source], timezone.utc).isoformat() if source in SOURCE_UPDATED_AT else 'unknown'} "
                 f"list={len(kept):,}"
             )
 
@@ -3062,6 +3125,13 @@ def optimize(
             "All remote sources failed "
             "or were empty."
         )
+
+    # Validate stream endpoints before canonical deduplication. Dead primary
+    # URLs are removed so a live lower-priority source can become the winner.
+    all_entries = filter_dead_streams(all_entries)
+
+    if not all_entries:
+        raise RuntimeError("All fetched stream URLs failed the health check.")
 
     print(f"[list] total={len(all_entries):,}")
 
