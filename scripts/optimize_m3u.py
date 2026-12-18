@@ -1,7 +1,33 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Vietnam IPTV playlist builder
+- Fetches multiple M3U/NDL sources
+- Caches the raw EPG response at m3u/epgiovn.json
+- Uses IPTV-org logos as a fallback
+- Normalizes, validates and deduplicates streams
+- Writes m3u/listtivi.m3u
+
+Python 3.10+
+Install: pip install aiohttp
+Optional environment variables:
+  VN_PROXY=http://user:pass@host:port
+  EPG_API_URL=https://epg.io.vn/api/v1/channels
+  OUTPUT_PATH=m3u/listtivi.m3u
+  STREAM_CHECK=true|false
+  CHECK_CONCURRENCY=40
+  CHECK_TIMEOUT=10
+  SOURCE_TIMEOUT=25
+"""
+
+from __future__ import annotations
+
 import asyncio
 import json
+import logging
 import os
 import re
+import sys
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,628 +36,633 @@ from urllib.parse import urlparse
 
 import aiohttp
 
-SOURCES = [
-    (
-        "dltivi",
-        "https://raw.githubusercontent.com/DinhLap96/ListTivi/refs/heads/main/ListTiVi/dltivi_v2.ndl",
-    ),
-    (
-        "vietng",
-        "https://raw.githubusercontent.com/vietng228/m3u/refs/heads/main/test.m3u",
-    ),
-    (
-        "iptv_org",
-        "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/vn.m3u",
-    ),
-]
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
 
-EPG_API_URL = "https://epg.io.vn/api/v1/channels"
-EPG_FALLBACK_PATH = Path(os.getenv("EPG_FALLBACK_PATH", "m3u/epg_fallback.json"))
-EPG_FALLBACK_URL = os.getenv("EPG_FALLBACK_URL", "").strip()
+SOURCES: dict[str, str] = {
+    "dltivi": "https://raw.githubusercontent.com/DinhLap96/ListTivi/refs/heads/main/ListTiVi/dltivi_v2.ndl",
+    "vietng": "https://raw.githubusercontent.com/vietng228/m3u/refs/heads/main/test.m3u",
+    "iptv_org": "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/vn.m3u",
+}
+
+EPG_API_URL = os.getenv("EPG_API_URL", "https://epg.io.vn/api/v1/channels").strip()
+EPG_CACHE_PATH = Path(os.getenv("EPG_CACHE_PATH", "m3u/epgiovn.json"))
+IPTV_ORG_LOGOS_URL = "https://iptv-org.github.io/api/logos.json"
+
 OUTPUT_PATH = Path(os.getenv("OUTPUT_PATH", "m3u/listtivi.m3u"))
+VN_PROXY = os.getenv("VN_PROXY", "").strip() or None
+SOURCE_TIMEOUT = float(os.getenv("SOURCE_TIMEOUT", "25"))
+CHECK_TIMEOUT = float(os.getenv("CHECK_TIMEOUT", "10"))
+CHECK_CONCURRENCY = max(1, int(os.getenv("CHECK_CONCURRENCY", "40")))
+STREAM_CHECK = os.getenv("STREAM_CHECK", "true").strip().lower() not in {
+    "0", "false", "no", "off"
+}
+MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
+USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/2.0)"
 
 SOURCE_PRIORITY = {"dltivi": 1, "vietng": 2, "iptv_org": 3}
+GROUP_ORDER = [
+    "VTV", "HTV", "HTVC", "SCTV", "VTVCab", "K+", "Vĩnh Long",
+    "An Giang", "Bạc Liêu", "Bắc Giang", "Bắc Kạn", "Bắc Ninh",
+    "Bến Tre", "Bình Định", "Bình Dương", "Bình Phước", "Bình Thuận",
+    "Cà Mau", "Cần Thơ", "Cao Bằng", "Đà Nẵng", "Đắk Lắk",
+    "Đắk Nông", "Điện Biên", "Đồng Nai", "Đồng Tháp", "Gia Lai",
+    "Hà Giang", "Hà Nam", "Hà Nội", "Hà Tĩnh", "Hải Dương",
+    "Hải Phòng", "Hậu Giang", "Hòa Bình", "Hưng Yên", "Khánh Hòa",
+    "Kiên Giang", "Kon Tum", "Lai Châu", "Lâm Đồng", "Lạng Sơn",
+    "Lào Cai", "Long An", "Nam Định", "Nghệ An", "Ninh Bình",
+    "Ninh Thuận", "Phú Thọ", "Phú Yên", "Quảng Bình", "Quảng Nam",
+    "Quảng Ngãi", "Quảng Ninh", "Quảng Trị", "Sóc Trăng", "Sơn La",
+    "Tây Ninh", "Thái Bình", "Thái Nguyên", "Thanh Hóa", "Thừa Thiên Huế",
+    "Tiền Giang", "Trà Vinh", "Tuyên Quang", "Vĩnh Phúc", "Yên Bái",
+    "Khác",
+]
 
-# VTV > HTV > HTVC > SCTV > VTVcab ON > Đặc biệt > Địa phương > Thể thao > Tin tức > Radio
-GROUP_ORDER: dict[str, int] = {
-    "📺 VTV": 1,
-    "📡 HTV": 2,
-    "🎬 HTVC": 3,
-    "🎞️ SCTV": 4,
-    "🎞️ VTVcab ON": 5,
-    "⭐ Đặc biệt": 6,
-    "🏙️ Địa phương": 7,
-    "⚽ Thể thao": 8,
-    "📰 Tin tức": 9,
-    "📻 Radio": 10,
+# Small, deliberately conservative manual logo/group catalog. EPG and IPTV-org
+# data take precedence; add local overrides here when a provider is missing.
+MANUAL_CATALOG: dict[str, dict[str, str]] = {
+    "vtv1": {"group": "VTV"},
+    "vtv2": {"group": "VTV"},
+    "vtv3": {"group": "VTV"},
+    "vtv4": {"group": "VTV"},
+    "vtv5": {"group": "VTV"},
+    "vtv5taynguyen": {"group": "VTV"},
+    "vtv5taynambo": {"group": "VTV"},
+    "vtv6": {"group": "VTV"},
+    "vtv7": {"group": "VTV"},
+    "vtv8": {"group": "VTV"},
+    "vtv9": {"group": "VTV"},
+    "htv1": {"group": "HTV"},
+    "htv7": {"group": "HTV"},
+    "htv9": {"group": "HTV"},
+    "htvcgiadinh": {"group": "HTVC"},
+    "htvcdulich": {"group": "HTVC"},
+    "htvcthuanviet": {"group": "HTVC"},
+    "sctv1": {"group": "SCTV"},
+    "sctv2": {"group": "SCTV"},
+    "sctv3": {"group": "SCTV"},
+    "sctv4": {"group": "SCTV"},
+    "sctv6": {"group": "SCTV"},
+    "sctv9": {"group": "SCTV"},
+    "sctv11": {"group": "SCTV"},
+    "sctv14": {"group": "SCTV"},
+    "sctv15": {"group": "SCTV"},
+    "sctv16": {"group": "SCTV"},
+    "sctv17": {"group": "SCTV"},
+    "sctv18": {"group": "SCTV"},
+    "sctv19": {"group": "SCTV"},
+    "sctv20": {"group": "SCTV"},
 }
 
-FALLBACK_LOGOS: dict[str, str] = {
-    "vtv1": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV1_logo.png",
-    "vtv2": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV2_logo.png",
-    "vtv3": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV3_logo.png",
-    "vtv4": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV4_logo.png",
-    "vtv5": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV5_logo.png",
-    "vtv7": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV7_logo.png",
-    "vtv8": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV8_logo.png",
-    "vtv9": "https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV9_logo.png",
-}
+JUNK_PATTERNS = (
+    "test", "backup", "demo", "offline", "undefined", "null",
+    "sample", "xxx", "error", "placeholder",
+)
 
-VTV_MAP: dict[str, tuple[str, str]] = {
-    "vtv1": ("VTV1 HD", "📺 VTV"),
-    "vtv2": ("VTV2 HD", "📺 VTV"),
-    "vtv3": ("VTV3 HD", "📺 VTV"),
-    "vtv4": ("VTV4 HD", "📺 VTV"),
-    "vtv5": ("VTV5 HD", "📺 VTV"),
-    "vtv5taynguyen": ("VTV5 Tây Nguyên", "📺 VTV"),
-    "vtv5tn": ("VTV5 Tây Nguyên", "📺 VTV"),
-    "vtv5taynambo": ("VTV5 Tây Nam Bộ", "📺 VTV"),
-    "vtv5tnb": ("VTV5 Tây Nam Bộ", "📺 VTV"),
-    "vtv6": ("VTV6", "📺 VTV"),
-    "vtv7": ("VTV7 HD", "📺 VTV"),
-    "vtv8": ("VTV8 HD", "📺 VTV"),
-    "vtv9": ("VTV9 HD", "📺 VTV"),
-    "vtv10": ("VTV10", "📺 VTV"),
-    "vtvcantho": ("VTV Cần Thơ", "📺 VTV"),
-    "vietnamtoday": ("Vietnam Today", "📺 VTV"),
-}
+# ---------------------------------------------------------------------------
+# Data model and normalization
+# ---------------------------------------------------------------------------
 
-SCTV_MAP: dict[str, tuple[str, str]] = {
-    **{f"sctv{i}": (f"SCTV{i} HD", "🎞️ SCTV") for i in range(1, 23)},
-    "sctv4k": ("SCTV 4K", "🎞️ SCTV"),
-    "sctvphimtonghop": ("SCTV16 HD", "🎞️ SCTV"),
-    "sctvssport": ("SCTV Thể Thao", "⚽ Thể thao"),
-    "sctvssport1": ("SCTV Thể Thao", "⚽ Thể thao"),
-    "sctvssport2": ("SCTV Thể Thao 2", "⚽ Thể thao"),
-}
-
-HTVC_MAP: dict[str, tuple[str, str]] = {
-    "htvcfamily": ("HTVC Gia Đình", "🎬 HTVC"),
-    "htvcgiadinh": ("HTVC Gia Đình", "🎬 HTVC"),
-    "htvcmovies": ("HTVC Phim", "🎬 HTVC"),
-    "htvcphim": ("HTVC Phim", "🎬 HTVC"),
-    "htvcwomen": ("HTVC Phụ Nữ", "🎬 HTVC"),
-    "htvcphunu": ("HTVC Phụ Nữ", "🎬 HTVC"),
-    "htvcplus": ("HTVC Plus", "🎬 HTVC"),
-    "htvcpurevietnamese": ("HTVC Thuần Việt", "🎬 HTVC"),
-    "htvcthuanviet": ("HTVC Thuần Việt", "🎬 HTVC"),
-    "htvctravelandlife": ("HTVC Du Lịch & Cuộc Sống", "🎬 HTVC"),
-    "htvcdulich": ("HTVC Du Lịch & Cuộc Sống", "🎬 HTVC"),
-    "htvcca": ("HTVC CA", "🎬 HTVC"),
-}
-
-VTVCAB_ON_MAP: dict[str, tuple[str, str]] = {
-    "onbibi": ("ON BiBi HD", "🎞️ VTVcab ON"),
-    "oncine": ("ON Cine HD", "🎞️ VTVcab ON"),
-    "onechannel": ("ON E Channel HD", "🎞️ VTVcab ON"),
-    "oninfotv": ("ON Info TV HD", "🎞️ VTVcab ON"),
-    "onkids": ("ON Kids HD", "🎞️ VTVcab ON"),
-    "onlife": ("ON Life HD", "🎞️ VTVcab ON"),
-    "onmovies": ("ON Movies HD", "🎞️ VTVcab ON"),
-    "onmusic": ("ON Music HD", "🎞️ VTVcab ON"),
-    "ono2tv": ("ON O2TV HD", "🎞️ VTVcab ON"),
-    "onphimviet": ("ON Phim Việt HD", "🎞️ VTVcab ON"),
-    "onstyletv": ("ON Style TV HD", "🎞️ VTVcab ON"),
-    "ontrendingtv": ("ON Trending TV HD", "🎞️ VTVcab ON"),
-    "onvfamily": ("ON V Family", "🎞️ VTVcab ON"),
-    "onviedramas": ("ON Vie Dramas HD", "🎞️ VTVcab ON"),
-    "onviegiaitri": ("ON Vie Giải Trí HD", "🎞️ VTVcab ON"),
-    "onsports": ("ON Sports HD", "🎞️ VTVcab ON"),
-    "onsportsplus": ("ON Sports+ HD", "🎞️ VTVcab ON"),
-    "ongolf": ("ON Golf HD", "🎞️ VTVcab ON"),
-    "vtvcab23golfchannel": ("ON Golf HD", "🎞️ VTVcab ON"),
-}
-
-SPECIAL_MAP: dict[str, tuple[str, str]] = {
-    "vtc1": ("VTC1 HD", "⭐ Đặc biệt"),
-    "vtc2": ("VTC2 HD", "⭐ Đặc biệt"),
-    "vtc3": ("VTC3 HD", "⭐ Đặc biệt"),
-    "antv": ("ANTV", "⭐ Đặc biệt"),
-    "anninh": ("ANTV", "⭐ Đặc biệt"),
-    "qpvn": ("QPVN", "⭐ Đặc biệt"),
-    "quochoitv": ("Quốc Hội TV", "⭐ Đặc biệt"),
-    "nhandantv": ("Nhân Dân TV", "⭐ Đặc biệt"),
-}
-
-LOCAL_MAP: dict[str, tuple[str, str]] = {
-    "hanoi1": ("Hà Nội 1 HD", "🏙️ Địa phương"),
-    "hanoitv1": ("Hà Nội 1 HD", "🏙️ Địa phương"),
-    "hanoi2": ("Hà Nội 2 HD", "🏙️ Địa phương"),
-    "hanoitv2": ("Hà Nội 2 HD", "🏙️ Địa phương"),
-    "trt1": ("Huế 1 HD", "🏙️ Địa phương"),
-    "thuhueth": ("Huế 1 HD", "🏙️ Địa phương"),
-    "htv1": ("HTV1 HD", "📡 HTV"),
-    "htv2": ("HTV2 Vie Channel", "📡 HTV"),
-    "htv3": ("HTV3 HD", "📡 HTV"),
-    "htv4": ("HTV4 HD", "📡 HTV"),
-    "htv5": ("HTV5 HD", "📡 HTV"),
-    "htv7": ("HTV7 HD", "📡 HTV"),
-    "htv9": ("HTV9 HD", "📡 HTV"),
-    "htvthethao": ("HTV Thể Thao", "📡 HTV"),
-    "htvsports": ("HTV Thể Thao", "📡 HTV"),
-    "btv1": ("TP.HCM (Bình Dương 1)", "🏙️ Địa phương"),
-    "brt": ("TP.HCM (Vũng Tàu)", "🏙️ Địa phương"),
-    "thp": ("Hải Phòng 1 HD", "🏙️ Địa phương"),
-    "haiphong": ("Hải Phòng 1 HD", "🏙️ Địa phương"),
-    "haiphong1": ("Hải Phòng 1 HD", "🏙️ Địa phương"),
-    "haiphong3": ("Hải Phòng 3 HD", "🏙️ Địa phương"),
-    "thd": ("Hải Phòng (Hải Dương)", "🏙️ Địa phương"),
-    "cantho1": ("Cần Thơ 1 HD", "🏙️ Địa phương"),
-    "canthotv": ("Cần Thơ 1 HD", "🏙️ Địa phương"),
-    "canthotv1": ("Cần Thơ 1 HD", "🏙️ Địa phương"),
-    "cantho2": ("Cần Thơ 2 HD", "🏙️ Địa phương"),
-    "canthotv2": ("Cần Thơ 2 HD", "🏙️ Địa phương"),
-    "cantho3": ("Cần Thơ 3 HD", "🏙️ Địa phương"),
-    "canthotv3": ("Cần Thơ 3 HD", "🏙️ Địa phương"),
-    "thst": ("Cần Thơ (Sóc Trăng)", "🏙️ Địa phương"),
-    "hgtv": ("Cần Thơ (Hậu Giang)", "🏙️ Địa phương"),
-    "danang1": ("Đà Nẵng 1 HD", "🏙️ Địa phương"),
-    "danangtv1": ("Đà Nẵng 1 HD", "🏙️ Địa phương"),
-    "danang2": ("Đà Nẵng 2 HD", "🏙️ Địa phương"),
-    "danangtv2": ("Đà Nẵng 2 HD", "🏙️ Địa phương"),
-    "qrt": ("Đà Nẵng (Quảng Nam)", "🏙️ Địa phương"),
-    "quangnamtv": ("Đà Nẵng (Quảng Nam)", "🏙️ Địa phương"),
-    "thvl1": ("Vĩnh Long 1 HD", "🏙️ Địa phương"),
-    "vinhlongtv1": ("Vĩnh Long 1 HD", "🏙️ Địa phương"),
-    "thvl2": ("Vĩnh Long 2 HD", "🏙️ Địa phương"),
-    "vinhlongtv2": ("Vĩnh Long 2 HD", "🏙️ Địa phương"),
-    "thvl3": ("Vĩnh Long 3 HD", "🏙️ Địa phương"),
-    "vinhlongtv3": ("Vĩnh Long 3 HD", "🏙️ Địa phương"),
-    "thvl4": ("Vĩnh Long 4 HD", "🏙️ Địa phương"),
-    "vinhlongtv4": ("Vĩnh Long 4 HD", "🏙️ Địa phương"),
-    "thbt": ("Vĩnh Long (Bến Tre)", "🏙️ Địa phương"),
-    "thtv": ("Vĩnh Long (Trà Vinh)", "🏙️ Địa phương"),
-    "angiang1": ("An Giang 1 HD", "🏙️ Địa phương"),
-    "angiangtv1": ("An Giang 1 HD", "🏙️ Địa phương"),
-    "angiang2": ("An Giang 2 HD", "🏙️ Địa phương"),
-    "angiang3": ("An Giang 3 HD", "🏙️ Địa phương"),
-    "kgtv": ("An Giang (Kiên Giang)", "🏙️ Địa phương"),
-    "dongthap1": ("Đồng Tháp 1 HD", "🏙️ Địa phương"),
-    "dongthaptv": ("Đồng Tháp 1 HD", "🏙️ Địa phương"),
-    "dongthap2": ("Đồng Tháp 2 HD", "🏙️ Địa phương"),
-    "thtg": ("Đồng Tháp (Tiền Giang)", "🏙️ Địa phương"),
-    "tiengiangtv": ("Đồng Tháp (Tiền Giang)", "🏙️ Địa phương"),
-    "dongnai1": ("Đồng Nai 1 HD", "🏙️ Địa phương"),
-    "dongnaitv1": ("Đồng Nai 1 HD", "🏙️ Địa phương"),
-    "dongnai2": ("Đồng Nai 2 HD", "🏙️ Địa phương"),
-    "dongnaitv2": ("Đồng Nai 2 HD", "🏙️ Địa phương"),
-    "dongnai3": ("Đồng Nai 3 HD", "🏙️ Địa phương"),
-    "dongnaitv3": ("Đồng Nai 3 HD", "🏙️ Địa phương"),
-    "bptv": ("Đồng Nai (Bình Phước)", "🏙️ Địa phương"),
-    "tayninh": ("Tây Ninh HD", "🏙️ Địa phương"),
-    "tayninhv": ("Tây Ninh HD", "🏙️ Địa phương"),
-    "la34": ("Tây Ninh (Long An)", "🏙️ Địa phương"),
-    "lamdong1": ("Lâm Đồng 1 HD", "🏙️ Địa phương"),
-    "thlamdong2": ("Lâm Đồng 2 HD", "🏙️ Địa phương"),
-    "binhthuantv": ("Lâm Đồng (Bình Thuận)", "🏙️ Địa phương"),
-    "ptd": ("Lâm Đồng (Đắk Nông)", "🏙️ Địa phương"),
-    "gialai": ("Gia Lai HD", "🏙️ Địa phương"),
-    "gialaitv": ("Gia Lai HD", "🏙️ Địa phương"),
-    "btv": ("Gia Lai (Bình Định)", "🏙️ Địa phương"),
-    "daklak": ("Đắk Lắk HD", "🏙️ Địa phương"),
-    "daklaktv": ("Đắk Lắk HD", "🏙️ Địa phương"),
-    "ptp": ("Đắk Lắk (Phú Yên)", "🏙️ Địa phương"),
-    "khanhhoa": ("Khánh Hòa HD", "🏙️ Địa phương"),
-    "khanhhoa1": ("Khánh Hòa 1 HD", "🏙️ Địa phương"),
-    "ntv": ("Khánh Hòa (Ninh Thuận)", "🏙️ Địa phương"),
-    "quangngai": ("Quảng Ngãi HD", "🏙️ Địa phương"),
-    "quangngaitv1": ("Quảng Ngãi HD", "🏙️ Địa phương"),
-    "krt": ("Quảng Ngãi (Kon Tum)", "🏙️ Địa phương"),
-    "quangtri": ("Quảng Trị HD", "🏙️ Địa phương"),
-    "qbtv": ("Quảng Trị (Quảng Bình)", "🏙️ Địa phương"),
-    "ninhbinh": ("Ninh Bình HD", "🏙️ Địa phương"),
-    "thn": ("Ninh Bình (Nam Định)", "🏙️ Địa phương"),
-    "hanamtv": ("Ninh Bình (Hà Nam)", "🏙️ Địa phương"),
-    "hungyen": ("Hưng Yên HD", "🏙️ Địa phương"),
-    "tbtv": ("Hưng Yên (Thái Bình)", "🏙️ Địa phương"),
-    "bacninh": ("Bắc Ninh HD", "🏙️ Địa phương"),
-    "bgtv": ("Bắc Ninh (Bắc Giang)", "🏙️ Địa phương"),
-    "phutho": ("Phú Thọ HD", "🏙️ Địa phương"),
-    "vtvp": ("Phú Thọ (Vĩnh Phúc)", "🏙️ Địa phương"),
-    "hbtv": ("Phú Thọ (Hòa Bình)", "🏙️ Địa phương"),
-    "thainguyen": ("Thái Nguyên HD", "🏙️ Địa phương"),
-    "thainguyentv": ("Thái Nguyên HD", "🏙️ Địa phương"),
-    "backantv": ("Thái Nguyên (Bắc Kạn)", "🏙️ Địa phương"),
-    "laocai": ("Lào Cai HD", "🏙️ Địa phương"),
-    "laocaitv": ("Lào Cai HD", "🏙️ Địa phương"),
-    "yenbaitv": ("Lào Cai (Yên Bái)", "🏙️ Địa phương"),
-    "tuyenquang": ("Tuyên Quang HD", "🏙️ Địa phương"),
-    "hagiangtv": ("Tuyên Quang (Hà Giang)", "🏙️ Địa phương"),
-    "camau": ("Cà Mau HD", "🏙️ Địa phương"),
-    "camautv": ("Cà Mau HD", "🏙️ Địa phương"),
-    "thbl": ("Cà Mau (Bạc Liêu)", "🏙️ Địa phương"),
-    "caobang": ("Cao Bằng HD", "🏙️ Địa phương"),
-    "caobangtv": ("Cao Bằng HD", "🏙️ Địa phương"),
-    "dienbien": ("Điện Biên HD", "🏙️ Địa phương"),
-    "dienbientv": ("Điện Biên HD", "🏙️ Địa phương"),
-    "hatinh": ("Hà Tĩnh HD", "🏙️ Địa phương"),
-    "laichau": ("Lai Châu HD", "🏙️ Địa phương"),
-    "langson": ("Lạng Sơn HD", "🏙️ Địa phương"),
-    "langsontv": ("Lạng Sơn HD", "🏙️ Địa phương"),
-    "nghean": ("Nghệ An HD", "🏙️ Địa phương"),
-    "ngheantv": ("Nghệ An HD", "🏙️ Địa phương"),
-    "quangninh1": ("Quảng Ninh 1 HD", "🏙️ Địa phương"),
-    "quangninh3": ("Quảng Ninh 3 HD", "🏙️ Địa phương"),
-    "sonla": ("Sơn La HD", "🏙️ Địa phương"),
-    "thanhhoa": ("Thanh Hóa HD", "🏙️ Địa phương"),
-}
-
-OTT_CATALOG: dict[str, tuple[str, str]] = {
-    **VTV_MAP,
-    **SCTV_MAP,
-    **HTVC_MAP,
-    **VTVCAB_ON_MAP,
-    **SPECIAL_MAP,
-    **LOCAL_MAP,
-}
-
-
-@dataclass
+@dataclass(slots=True)
 class Channel:
     name: str
     url: str
     source: str
     tvg_id: str = ""
     logo: str = ""
-    group: str = "🏙️ Địa phương"
+    group: str = "Khác"
     canon_key: str = ""
-    latency_ms: float = 9999.0
+    latency_ms: float = 1e9
+    epg_name: str = ""
 
 
-def strip_accents_key(text: str) -> str:
-    normalized = unicodedata.normalize("NFD", text.lower())
-    no_marks = "".join(ch for ch in normalized if unicodedata.category(ch) != "Mn")
-    return re.sub(r"[^a-z0-9]", "", no_marks.replace("đ", "d"))
+def clean_text(value: Any) -> str:
+    if value is None:
+        return ""
+    return re.sub(r"\s+", " ", str(value)).strip()
+
+
+def strip_accents_key(value: Any) -> str:
+    text = unicodedata.normalize("NFKD", clean_text(value).casefold())
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "", text)
+
+
+def valid_http_url(value: Any) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = urlparse(value.strip())
+        return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+    except Exception:
+        return False
 
 
 def is_junk_channel(name: str, url: str) -> bool:
-    low = name.strip().lower()
-    if not low or low.startswith("unknown"):
+    key = strip_accents_key(name)
+    if not key or not valid_http_url(url):
         return True
-    if "geo-blocked" in low and "tv360" not in url.lower():
-        return True
-    return False
+    return any(token in key for token in JUNK_PATTERNS)
 
 
-def canonical_key_from_meta(name: str, tvg_id: str) -> str:
-    base = re.sub(r"\.vn@(?:hd|sd|fhd)$", "", tvg_id.lower().strip())
-    raw = f"{base} {name}".lower()
-    raw = re.sub(r"\b(backup\s*\d+|fhd|hd|sd|4k|\d{3,4}[pi]|hls|abr)\b", " ", raw)
-    raw = re.sub(r"\[[^\]]*\]|\([^\)]*\)", " ", raw)
-    key = strip_accents_key(raw)
-    if key.endswith(("tv", "channel")) and len(key) > 6:
-        key = re.sub(r"(tv|channel)$", "", key)
-    m_vtv = re.fullmatch(r"vtv(\d+)(?:hd|sd)?", key)
-    if m_vtv:
-        return f"vtv{m_vtv.group(1)}"
-    if key == "vtv6tt":
-        return "vtv6"
-    return key
+def canonical_key(name: str, tvg_id: str = "") -> str:
+    # Prefer stable provider ID; fall back to normalized display name.
+    ident = strip_accents_key(tvg_id)
+    return ident or strip_accents_key(name)
 
 
-def parse_m3u(content: str, source: str) -> list[Channel]:
+def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
+    supplied = clean_text(explicit)
+    if supplied:
+        key = strip_accents_key(supplied)
+        for group in GROUP_ORDER:
+            if strip_accents_key(group) == key:
+                return group
+        if key not in {"general", "other", "khac", "unknown"}:
+            return supplied
+
+    key = strip_accents_key(f"{tvg_id} {name}")
+    for prefix, group in (
+        ("vtv", "VTV"), ("htvc", "HTVC"), ("htv", "HTV"),
+        ("sctv", "SCTV"), ("vtvcab", "VTVCab"), ("kplus", "K+"),
+    ):
+        if prefix in key:
+            return group
+    return "Khác"
+
+
+# ---------------------------------------------------------------------------
+# Network helpers
+# ---------------------------------------------------------------------------
+
+def request_headers() -> dict[str, str]:
+    return {
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+        "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.8",
+    }
+
+
+async def fetch_bytes(
+    session: aiohttp.ClientSession,
+    url: str,
+    *,
+    timeout: float = SOURCE_TIMEOUT,
+    retries: int = MAX_RETRIES,
+) -> bytes:
+    last_error: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            request_timeout = aiohttp.ClientTimeout(total=timeout)
+            async with session.get(
+                url, headers=request_headers(), proxy=VN_PROXY,
+                timeout=request_timeout, allow_redirects=True
+            ) as response:
+                response.raise_for_status()
+                return await response.read()
+        except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
+            last_error = exc
+            if attempt < retries:
+                await asyncio.sleep(0.5 * (attempt + 1))
+    raise RuntimeError(f"Không tải được {url}: {last_error}")
+
+
+async def fetch_text(session: aiohttp.ClientSession, url: str) -> str:
+    raw = await fetch_bytes(session, url)
+    return raw.decode("utf-8-sig", errors="replace")
+
+
+async def fetch_json(session: aiohttp.ClientSession, url: str) -> Any:
+    raw = await fetch_bytes(session, url)
+    return json.loads(raw.decode("utf-8-sig", errors="replace"))
+
+
+# ---------------------------------------------------------------------------
+# Playlist parsers
+# ---------------------------------------------------------------------------
+
+ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
+
+
+def parse_m3u(text: str, source: str) -> list[Channel]:
     channels: list[Channel] = []
-    lines = [line.strip() for line in content.splitlines() if line.strip()]
-    current_meta: dict[str, str] = {}
+    pending: dict[str, str] | None = None
 
-    for line in lines:
-        if line.startswith("#EXTINF:"):
-            attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', line))
-            name_match = re.search(r",([^,]+)$", line)
-            current_meta = {
+    for raw_line in text.splitlines():
+        line = raw_line.strip().lstrip("\ufeff")
+        if not line:
+            continue
+        if line.upper().startswith("#EXTINF"):
+            attrs = dict(ATTR_RE.findall(line))
+            # Display name is the text after the first comma, not the last.
+            display = line.split(",", 1)[1].strip() if "," in line else ""
+            pending = {
+                "name": display or attrs.get("tvg-name", ""),
                 "tvg_id": attrs.get("tvg-id", ""),
                 "logo": attrs.get("tvg-logo", ""),
                 "group": attrs.get("group-title", ""),
-                "name": name_match.group(1).strip() if name_match else "Unknown",
             }
-        elif not line.startswith("#") and line.startswith(("http://", "https://")):
-            channels.append(
-                Channel(
-                    name=current_meta.get("name", "Unknown"),
-                    url=line,
-                    source=source,
-                    tvg_id=current_meta.get("tvg_id", ""),
-                    logo=current_meta.get("logo", ""),
-                    group=current_meta.get("group", ""),
-                )
-            )
-            current_meta = {}
+        elif not line.startswith("#") and pending is not None:
+            name = clean_text(pending.get("name"))
+            url = line.strip()
+            if not is_junk_channel(name, url):
+                channels.append(Channel(
+                    name=name, url=url, source=source,
+                    tvg_id=clean_text(pending.get("tvg_id")),
+                    logo=clean_text(pending.get("logo")),
+                    group=infer_group(name, pending.get("tvg_id", ""),
+                                      pending.get("group", "")),
+                ))
+            pending = None
     return channels
 
 
-def parse_ndl(content: str, source: str) -> list[Channel]:
-    text = content.strip()
-    if text.startswith("#EXTM3U"):
+def parse_ndl(text: str, source: str) -> list[Channel]:
+    """Parse common NDL formats: EXTINF M3U, JSON lines, or name|url rows."""
+    stripped = text.lstrip("\ufeff \r\n")
+    if stripped.startswith("#EXTM3U") or "#EXTINF" in stripped[:500]:
         return parse_m3u(text, source)
 
     channels: list[Channel] = []
+    # First try a complete JSON document.
     try:
-        data = json.loads(text)
-    except json.JSONDecodeError:
-        return parse_m3u(text, source)
-
-    items = data if isinstance(data, list) else data.get("channels") or data.get("data") or []
-    for item in items:
-        if not isinstance(item, dict):
-            continue
-        url = item.get("url") or item.get("stream") or item.get("link") or ""
-        if not str(url).startswith(("http://", "https://")):
-            continue
-        channels.append(
-            Channel(
-                name=str(item.get("name") or item.get("title") or "Unknown").strip(),
-                url=str(url).strip(),
-                source=source,
-                tvg_id=str(item.get("tvg_id") or item.get("id") or "").strip(),
-                logo=str(item.get("logo") or item.get("tvg_logo") or "").strip(),
-                group=str(item.get("group") or item.get("category") or "").strip(),
-            )
+        obj = json.loads(text)
+        rows = obj if isinstance(obj, list) else (
+            obj.get("channels", obj.get("data", [])) if isinstance(obj, dict) else []
         )
+        if isinstance(rows, list):
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                name = clean_text(row.get("name") or row.get("title"))
+                url = clean_text(row.get("url") or row.get("link") or row.get("stream"))
+                if not is_junk_channel(name, url):
+                    tvg_id = clean_text(row.get("tvg_id") or row.get("tvg-id") or row.get("id"))
+                    channels.append(Channel(
+                        name, url, source, tvg_id,
+                        clean_text(row.get("logo") or row.get("tvg-logo")),
+                        infer_group(name, tvg_id, row.get("group", "")),
+                    ))
+            return channels
+    except (json.JSONDecodeError, AttributeError):
+        pass
+
+    # Fallback line formats: name|url, name,url, or url|name.
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith(("#", "//")):
+            continue
+        parts = [p.strip() for p in re.split(r"\s*\|\s*", line, maxsplit=1)]
+        if len(parts) != 2:
+            parts = [p.strip() for p in line.split(",", 1)]
+        if len(parts) != 2:
+            continue
+        if valid_http_url(parts[0]) and not valid_http_url(parts[1]):
+            url, name = parts
+        else:
+            name, url = parts
+        if not is_junk_channel(name, url):
+            channels.append(Channel(
+                name=clean_text(name), url=url, source=source,
+                group=infer_group(name),
+            ))
     return channels
 
 
-def build_vn_headers() -> dict[str, str]:
-    fake_ip = os.getenv("FAKE_VN_IP", "113.160.1.1")
-    return {
-        "User-Agent": "Mozilla/5.0 (SmartTV; Linux; Tizen 7.0) AppleWebKit/537.36",
-        "Accept": "*/*",
-        "Accept-Language": "vi-VN,vi;q=0.9,en-US;q=0.8",
-        "X-Forwarded-For": fake_ip,
-        "X-Real-IP": fake_ip,
-    }
+# ---------------------------------------------------------------------------
+# EPG and logo catalogs
+# ---------------------------------------------------------------------------
+
+def _rows_from_json(obj: Any) -> list[dict[str, Any]]:
+    if isinstance(obj, list):
+        return [x for x in obj if isinstance(x, dict)]
+    if isinstance(obj, dict):
+        for key in ("channels", "data", "results", "items"):
+            value = obj.get(key)
+            if isinstance(value, list):
+                return [x for x in value if isinstance(x, dict)]
+            if isinstance(value, dict):
+                nested = _rows_from_json(value)
+                if nested:
+                    return nested
+    return []
 
 
-def _index_epg_rows(payload: Any) -> dict[str, dict[str, str]]:
-    catalog: dict[str, dict[str, str]] = {}
-    if isinstance(payload, dict):
-        rows = payload.get("channels") or payload.get("data") or []
-    elif isinstance(payload, list):
-        rows = payload
-    else:
-        rows = []
+def index_epg(obj: Any) -> dict[str, dict[str, str]]:
+    index: dict[str, dict[str, str]] = {}
+    for row in _rows_from_json(obj):
+        ident = clean_text(
+            row.get("id") or row.get("tvg_id") or row.get("channel_id")
+            or row.get("xmltv_id") or row.get("slug")
+        )
+        name = clean_text(row.get("name") or row.get("title") or row.get("display_name"))
+        logo = clean_text(
+            row.get("icon") or row.get("logo") or row.get("logo_url")
+            or row.get("image") or row.get("image_url")
+        )
+        group = clean_text(row.get("group") or row.get("category"))
+        record = {"id": ident, "name": name, "logo": logo, "group": group}
+        for candidate in (ident, name):
+            key = strip_accents_key(candidate)
+            if key:
+                index[key] = record
+    return index
 
-    for row in rows:
+
+def atomic_write_json(path: Path, obj: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text(
+        json.dumps(obj, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    temp.replace(path)
+
+
+async def load_epg(session: aiohttp.ClientSession) -> tuple[dict[str, dict[str, str]], str]:
+    try:
+        obj = await fetch_json(session, EPG_API_URL)
+        # Keep the raw response, not the normalized index.
+        atomic_write_json(EPG_CACHE_PATH, obj)
+        logging.info("EPG tải thành công và đã lưu cache: %s", EPG_CACHE_PATH)
+        return index_epg(obj), EPG_API_URL
+    except Exception as exc:
+        logging.warning("Không tải được EPG API: %s", exc)
+
+    if EPG_CACHE_PATH.exists():
+        try:
+            obj = json.loads(EPG_CACHE_PATH.read_text(encoding="utf-8"))
+            logging.info("Dùng EPG cache: %s", EPG_CACHE_PATH)
+            return index_epg(obj), EPG_API_URL
+        except Exception as exc:
+            logging.warning("EPG cache không hợp lệ: %s", exc)
+
+    return {}, ""
+
+
+def load_iptv_org_logos(raw: Any) -> dict[str, str]:
+    result: dict[str, str] = {}
+    if not isinstance(raw, list):
+        return result
+    for row in raw:
         if not isinstance(row, dict):
             continue
-        raw_id = str(row.get("id") or row.get("tvg_id") or "").strip()
-        raw_name = str(row.get("name") or row.get("title") or "").strip()
-        entry = {
-            "tvg_id": raw_id or strip_accents_key(raw_name),
-            "logo": str(row.get("icon") or row.get("logo") or "").strip(),
-            "group": str(row.get("group") or row.get("category") or "").strip(),
-        }
-        for candidate in (raw_id, raw_name):
-            key = strip_accents_key(candidate)
-            if key and key not in catalog:
-                catalog[key] = entry
-    return catalog
-
-
-def load_local_epg_fallback(path: Path = EPG_FALLBACK_PATH) -> dict[str, dict[str, str]]:
-    if not path.is_file():
-        return {}
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        return _index_epg_rows(payload)
-    except Exception as exc:
-        print(f"[WARN] Lỗi đọc EPG fallback local: {exc}")
-        return {}
-
-
-async def fetch_epg_catalog(
-    session: aiohttp.ClientSession,
-    proxy: str | None,
-) -> tuple[dict[str, dict[str, str]], str]:
-    api_headers = {
-        "Referer": "https://epg.io.vn/",
-        "Accept": "application/json, text/plain, */*",
-    }
-    try:
-        async with session.get(
-            EPG_API_URL,
-            proxy=proxy,
-            headers=api_headers,
-            timeout=aiohttp.ClientTimeout(total=20),
-        ) as resp:
-            resp.raise_for_status()
-            payload = await resp.json(content_type=None)
-            catalog = _index_epg_rows(payload)
-            if catalog:
-                return catalog, EPG_API_URL
-    except Exception as exc:
-        print(f"[WARN] Không lấy được EPG API ({exc}) -> chuyển sang fallback")
-
-    if EPG_FALLBACK_URL:
-        try:
-            async with session.get(
-                EPG_FALLBACK_URL,
-                proxy=proxy,
-                timeout=aiohttp.ClientTimeout(total=20),
-            ) as resp:
-                resp.raise_for_status()
-                payload = await resp.json(content_type=None)
-                catalog = _index_epg_rows(payload)
-                if catalog:
-                    return catalog, EPG_FALLBACK_URL
-        except Exception as exc:
-            print(f"[WARN] Không lấy được EPG_FALLBACK_URL ({exc})")
-
-    local_catalog = load_local_epg_fallback()
-    fallback_tvg = "https://vhd0.github.io/IPTV/epg_fallback.json"
-    return local_catalog, fallback_tvg
-
-
-def resolve_ott_meta(key: str, raw_name: str, url: str) -> tuple[str, str]:
-    if key in OTT_CATALOG:
-        canon_name, group = OTT_CATALOG[key]
-        return group, canon_name
-
-    if "zmp3" in url and "audio" in url:
-        return "📻 Radio", raw_name.strip()
-
-    if key.startswith("vtv") or "vietnamtoday" in key:
-        return "📺 VTV", raw_name.strip()
-
-    m_htv = re.fullmatch(r"htv(\d+)", key)
-    if m_htv:
-        return "📡 HTV", f"HTV{m_htv.group(1)} HD"
-
-    if key.startswith("htvc"):
-        return "🎬 HTVC", raw_name.strip()
-
-    m_sctv = re.fullmatch(r"sctv(\d+)", key)
-    if m_sctv:
-        return "🎞️ SCTV", f"SCTV{m_sctv.group(1)} HD"
-
-    if key.startswith("on") and not key.startswith("onair"):
-        return "🎞️ VTVcab ON", raw_name.strip()
-
-    if any(k in key for k in ("tintuc", "news")):
-        return "📰 Tin tức", raw_name.strip()
-
-    if any(k in key for k in ("thethao", "sport", "bongda", "golf")):
-        return "⚽ Thể thao", raw_name.strip()
-
-    return "🏙️ Địa phương", raw_name.strip()
-
-
-def normalize_channel(ch: Channel, epg: dict[str, dict[str, str]]) -> Channel | None:
-    if is_junk_channel(ch.name, ch.url):
-        return None
-
-    key = canonical_key_from_meta(ch.name, ch.tvg_id)
-    cleaned = re.sub(
-        r"\s*[\[(]?(fhd|hd|sd|4k|\d{3,4}[pi]|geo-blocked|not 24/7|backup\s*\d+)[\])]?\s*",
-        " ",
-        ch.name,
-        flags=re.I,
-    )
-    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip() or ch.name
-
-    group, canon_name = resolve_ott_meta(key, cleaned, ch.url)
-    epg_entry = epg.get(key, {})
-
-    ch.canon_key = key
-    ch.name = canon_name
-    ch.group = group
-    ch.tvg_id = key or ch.tvg_id
-    ch.logo = ch.logo or epg_entry.get("logo") or FALLBACK_LOGOS.get(key, "")
-    return ch
-
-
-async def fetch_text(session: aiohttp.ClientSession, url: str, proxy: str | None) -> str:
-    async with session.get(url, proxy=proxy, timeout=aiohttp.ClientTimeout(total=25)) as resp:
-        resp.raise_for_status()
-        return await resp.text(errors="ignore")
-
-
-async def check_stream(
-    session: aiohttp.ClientSession,
-    ch: Channel,
-    sem: asyncio.Semaphore,
-    proxy: str | None,
-) -> Channel | None:
-    timeout = aiohttp.ClientTimeout(total=8, connect=4)
-    async with sem:
-        start = asyncio.get_running_loop().time()
-        try:
-            async with session.get(ch.url, proxy=proxy, timeout=timeout, allow_redirects=True) as resp:
-                if resp.status not in (200, 206):
-                    return None
-                chunk = await resp.content.read(512)
-                ctype = resp.headers.get("Content-Type", "").lower()
-                text_head = chunk.decode("utf-8", errors="ignore").lower()
-
-                is_playlist = "#extm3u" in text_head or "m3u8" in ctype or ch.url.endswith(".m3u8")
-                is_media = (
-                    "mpegurl" in ctype
-                    or "video/" in ctype
-                    or "audio/" in ctype
-                    or "octet-stream" in ctype
-                    or (len(chunk) > 0 and chunk[0] == 0x47)
-                )
-                if not (is_playlist or is_media):
-                    return None
-
-                ch.latency_ms = round((asyncio.get_running_loop().time() - start) * 1000, 1)
-                return ch
-        except Exception:
-            return None
-
-
-def deduplicate_one_per_channel(channels: list[Channel]) -> list[Channel]:
-    """Mỗi kênh chuẩn hóa (theo group + canon_key) chỉ giữ 1 link alive tốt nhất."""
-    best_by_key: dict[tuple[str, str], Channel] = {}
-    for ch in channels:
-        dedup_key = (ch.group, ch.canon_key or strip_accents_key(ch.name))
-        prev = best_by_key.get(dedup_key)
-        rank = (SOURCE_PRIORITY.get(ch.source, 99), ch.latency_ms)
-        if not prev:
-            best_by_key[dedup_key] = ch
-        else:
-            prev_rank = (SOURCE_PRIORITY.get(prev.source, 99), prev.latency_ms)
-            if rank < prev_rank:
-                best_by_key[dedup_key] = ch
-
-    result = list(best_by_key.values())
-    result.sort(
-        key=lambda c: (
-            GROUP_ORDER.get(c.group, 99),
-            c.group,
-            strip_accents_key(c.name),
-            c.latency_ms,
-        )
-    )
+        channel_id = clean_text(row.get("channel") or row.get("id"))
+        logo = clean_text(row.get("url") or row.get("logo"))
+        key = strip_accents_key(channel_id)
+        if key and valid_http_url(logo):
+            result[key] = logo
     return result
 
 
-def write_m3u(channels: list[Channel], output_path: Path, url_tvg: str) -> None:
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    lines = [f'#EXTM3U url-tvg="{url_tvg}"']
+async def load_logo_catalog(session: aiohttp.ClientSession) -> dict[str, str]:
+    try:
+        raw = await fetch_json(session, IPTV_ORG_LOGOS_URL)
+        logos = load_iptv_org_logos(raw)
+        logging.info("Đã tải %d logo IPTV-org", len(logos))
+        return logos
+    except Exception as exc:
+        logging.warning("Không tải được logo IPTV-org: %s", exc)
+        return {}
+
+
+def normalize_channel(
+    channel: Channel,
+    epg_index: dict[str, dict[str, str]],
+    logo_index: dict[str, str],
+) -> Channel:
+    raw_id = clean_text(channel.tvg_id)
+    name_key = strip_accents_key(channel.name)
+    id_key = strip_accents_key(raw_id)
+    epg = epg_index.get(id_key) or epg_index.get(name_key)
+
+    # Keep source tvg-id when provided; otherwise use the EPG ID.
+    if not raw_id and epg:
+        channel.tvg_id = epg.get("id", "")
+
+    epg_logo = epg.get("logo", "") if epg else ""
+    candidates = (
+        id_key, strip_accents_key(channel.tvg_id), name_key,
+        strip_accents_key(epg.get("name", "") if epg else ""),
+    )
+    org_logo = next((logo_index[k] for k in candidates if k and k in logo_index), "")
+
+    # Existing source logo > EPG logo > IPTV-org > manual mapping.
+    if not valid_http_url(channel.logo):
+        channel.logo = ""
+    if not channel.logo and valid_http_url(epg_logo):
+        channel.logo = epg_logo
+    if not channel.logo and valid_http_url(org_logo):
+        channel.logo = org_logo
+
+    manual = MANUAL_CATALOG.get(id_key) or MANUAL_CATALOG.get(name_key)
+    if manual:
+        if not channel.group or channel.group == "Khác":
+            channel.group = manual.get("group", channel.group)
+        if not channel.logo:
+            channel.logo = manual.get("logo", "")
+
+    if epg and epg.get("group") and channel.group == "Khác":
+        channel.group = infer_group(channel.name, channel.tvg_id, epg["group"])
+
+    channel.group = infer_group(channel.name, channel.tvg_id, channel.group)
+    channel.canon_key = canonical_key(channel.name, channel.tvg_id)
+    channel.epg_name = epg.get("name", "") if epg else ""
+    return channel
+
+
+# ---------------------------------------------------------------------------
+# Stream health checks and deduplication
+# ---------------------------------------------------------------------------
+
+async def check_stream(
+    session: aiohttp.ClientSession,
+    channel: Channel,
+    semaphore: asyncio.Semaphore,
+) -> bool:
+    timeout = aiohttp.ClientTimeout(total=CHECK_TIMEOUT, connect=min(5, CHECK_TIMEOUT))
+    async with semaphore:
+        try:
+            async with session.get(
+                channel.url,
+                headers={**request_headers(), "Range": "bytes=0-1023"},
+                proxy=VN_PROXY,
+                timeout=timeout,
+                allow_redirects=True,
+            ) as response:
+                if response.status not in (200, 206):
+                    return False
+                content_type = response.headers.get("Content-Type", "").lower()
+                # Read only a small prefix to avoid downloading the full stream.
+                chunk = await response.content.read(1024)
+                path = urlparse(str(response.url)).path.lower()
+                looks_like_playlist = (
+                    path.endswith(".m3u8")
+                    or "mpegurl" in content_type
+                    or b"#EXTM3U" in chunk[:512]
+                )
+                looks_like_media = (
+                    path.endswith((".ts", ".mp4", ".m4v"))
+                    or "video/" in content_type
+                    or "octet-stream" in content_type
+                    or bool(chunk)
+                )
+                if not (looks_like_playlist or looks_like_media):
+                    return False
+                channel.latency_ms = response.headers.get("_latency_ms", 1e9)
+                return True
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+            return False
+
+
+async def validate_streams(
+    session: aiohttp.ClientSession,
+    channels: list[Channel],
+) -> list[Channel]:
+    semaphore = asyncio.Semaphore(CHECK_CONCURRENCY)
+
+    async def run_one(ch: Channel) -> tuple[Channel, bool]:
+        import time
+        start = time.perf_counter()
+        ok = await check_stream(session, ch, semaphore)
+        if ok:
+            ch.latency_ms = (time.perf_counter() - start) * 1000
+        return ch, ok
+
+    results = await asyncio.gather(*(run_one(ch) for ch in channels))
+    valid = [ch for ch, ok in results if ok]
+    logging.info("Stream hoạt động: %d/%d", len(valid), len(channels))
+    return valid
+
+
+def deduplicate_urls(channels: list[Channel]) -> list[Channel]:
+    seen: set[str] = set()
+    result: list[Channel] = []
     for ch in channels:
-        safe_name = ch.name.replace('"', "")
-        safe_group = ch.group.replace('"', "")
-        lines.append(
-            f'#EXTINF:-1 tvg-id="{ch.tvg_id}" tvg-name="{safe_name}" '
-            f'tvg-logo="{ch.logo}" group-title="{safe_group}",{safe_name}'
-        )
+        key = ch.url.strip().rstrip("/")
+        if key not in seen:
+            seen.add(key)
+            result.append(ch)
+    return result
+
+
+def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
+    selected: dict[tuple[str, str], Channel] = {}
+    for ch in channels:
+        key = (strip_accents_key(ch.group), ch.canon_key or canonical_key(ch.name, ch.tvg_id))
+        old = selected.get(key)
+        if old is None:
+            selected[key] = ch
+            continue
+        new_rank = (SOURCE_PRIORITY.get(ch.source, 99), ch.latency_ms)
+        old_rank = (SOURCE_PRIORITY.get(old.source, 99), old.latency_ms)
+        if new_rank < old_rank:
+            # Keep richer metadata from the replaced candidate when possible.
+            ch.logo = ch.logo or old.logo
+            ch.tvg_id = ch.tvg_id or old.tvg_id
+            selected[key] = ch
+        else:
+            old.logo = old.logo or ch.logo
+            old.tvg_id = old.tvg_id or ch.tvg_id
+    return list(selected.values())
+
+
+def sort_channels(channels: list[Channel]) -> list[Channel]:
+    group_rank = {strip_accents_key(group): i for i, group in enumerate(GROUP_ORDER)}
+    return sorted(
+        channels,
+        key=lambda ch: (
+            group_rank.get(strip_accents_key(ch.group), len(GROUP_ORDER)),
+            strip_accents_key(ch.group),
+            strip_accents_key(ch.name),
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# M3U writer and main workflow
+# ---------------------------------------------------------------------------
+
+def m3u_quote(value: str) -> str:
+    return clean_text(value).replace('"', "'")
+
+
+def write_m3u(channels: list[Channel], path: Path, epg_url: str = "") -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["#EXTM3U"]
+    if epg_url:
+        lines[0] += f' url-tvg="{m3u_quote(epg_url)}"'
+    for ch in sort_channels(channels):
+        attrs = [f'tvg-id="{m3u_quote(ch.tvg_id)}"']
+        if ch.logo:
+            attrs.append(f'tvg-logo="{m3u_quote(ch.logo)}"')
+        attrs.append(f'group-title="{m3u_quote(ch.group or "Khác")}"')
+        lines.append(f'#EXTINF:-1 {" ".join(attrs)},{m3u_quote(ch.name)}')
         lines.append(ch.url)
-    output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    temp = path.with_suffix(path.suffix + ".tmp")
+    temp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    temp.replace(path)
 
 
-async def main() -> None:
-    proxy = os.getenv("VN_PROXY") or None
-    connector = aiohttp.TCPConnector(limit=100, ssl=False)
+async def main() -> int:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    connector = aiohttp.TCPConnector(limit=100, ttl_dns_cache=300)
+    timeout = aiohttp.ClientTimeout(total=SOURCE_TIMEOUT)
+    async with aiohttp.ClientSession(
+        connector=connector, timeout=timeout, trust_env=True
+    ) as session:
+        epg_index, epg_url = await load_epg(session)
+        logo_index = await load_logo_catalog(session)
 
-    async with aiohttp.ClientSession(connector=connector, headers=build_vn_headers()) as session:
-        epg_catalog, url_tvg = await fetch_epg_catalog(session, proxy)
-        raw_channels: list[Channel] = []
-
-        for source_name, url in SOURCES:
+        async def load_source(name: str, url: str) -> list[Channel]:
             try:
-                content = await fetch_text(session, url, proxy)
-                parsed = parse_ndl(content, source_name) if url.endswith(".ndl") else parse_m3u(content, source_name)
-                print(f"[INFO] {source_name}: {len(parsed)} luồng")
-                raw_channels.extend(parsed)
+                text = await fetch_text(session, url)
+                parsed = parse_ndl(text, name) if name == "dltivi" else parse_m3u(text, name)
+                logging.info("%s: nhận %d kênh", name, len(parsed))
+                return parsed
             except Exception as exc:
-                print(f"[WARN] Lỗi tải {source_name}: {exc}")
+                logging.error("%s: lỗi tải nguồn: %s", name, exc)
+                return []
 
-        normalized = [
-            norm for ch in raw_channels if (norm := normalize_channel(ch, epg_catalog)) is not None
-        ]
-
-        unique_urls = list({ch.url: ch for ch in normalized}.values())
-        sem = asyncio.Semaphore(40)
-        checked = await asyncio.gather(
-            *(check_stream(session, ch, sem, proxy) for ch in unique_urls)
+        source_results = await asyncio.gather(
+            *(load_source(name, url) for name, url in SOURCES.items())
         )
-        alive = [ch for ch in checked if ch is not None]
+        channels = [ch for group in source_results for ch in group]
+        logging.info("Tổng kênh thô: %d", len(channels))
 
-    merged = deduplicate_one_per_channel(alive)
-    write_m3u(merged, OUTPUT_PATH, url_tvg=url_tvg)
-    host_sample = urlparse(merged[0].url).netloc if merged else "N/A"
-    print(f"[DONE] Xuất {len(merged)} kênh (1 link/kênh) -> {OUTPUT_PATH} (ví dụ host: {host_sample})")
+        channels = [
+            normalize_channel(ch, epg_index, logo_index)
+            for ch in channels
+            if not is_junk_channel(ch.name, ch.url)
+        ]
+        channels = deduplicate_urls(channels)
+        logging.info("Sau khi loại URL trùng: %d", len(channels))
+
+        if STREAM_CHECK:
+            channels = await validate_streams(session, channels)
+        else:
+            logging.warning("Đã tắt kiểm tra stream (STREAM_CHECK=false)")
+
+        channels = deduplicate_channels(channels)
+        channels = sort_channels(channels)
+        write_m3u(channels, OUTPUT_PATH, epg_url)
+
+        logging.info("Hoàn tất: %d kênh -> %s", len(channels), OUTPUT_PATH)
+        logging.info("EPG cache: %s", EPG_CACHE_PATH)
+        if not channels:
+            logging.error("Playlist rỗng. Kiểm tra kết nối hoặc định dạng nguồn.")
+            return 2
+    return 0
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        raise SystemExit(asyncio.run(main()))
+    except KeyboardInterrupt:
+        print("Đã dừng theo yêu cầu.", file=sys.stderr)
+        raise SystemExit(130)
