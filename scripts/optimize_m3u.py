@@ -73,7 +73,19 @@ STREAM_CHECK = os.getenv("STREAM_CHECK", "true").strip().lower() not in {
 MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/2.0)"
 
+# URL OTT chính thức/đối tác được ưu tiên hơn các playlist tổng hợp.
+# Chỉ dùng để xếp hạng ứng viên; tất cả URL vẫn phải qua healthcheck.
 SOURCE_PRIORITY = {"dltivi": 1, "vietng": 2, "iptv_org": 3}
+OTT_URL_MARKERS = (
+    "fptplay", "fptplaybox", "vtvprime", "tv360", "viettel", "vieon",
+    "mytv", "vtvcab", "sctv", "cliptv", "kplus", "k-plus", "onplus",
+)
+
+
+def stream_priority(channel: "Channel") -> tuple[int, int, float]:
+    url_key = channel.url.casefold()
+    is_ott = any(marker in url_key for marker in OTT_URL_MARKERS)
+    return (0 if is_ott else 1, SOURCE_PRIORITY.get(channel.source, 99), channel.latency_ms)
 # Thứ tự nhóm theo giao diện OTT mà người dùng yêu cầu.
 GROUP_ORDER = [
     "VTV", "VTVCab ON", "HTV", "HTVC", "SCTV",
@@ -177,6 +189,7 @@ class Channel:
     latency_ms: float = 1e9
     epg_name: str = ""
     epg_key: str = ""
+    stream_options: list[str] | None = None
 
 
 def clean_text(value: Any) -> str:
@@ -372,6 +385,7 @@ ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 def parse_m3u(text: str, source: str) -> list[Channel]:
     channels: list[Channel] = []
     pending: dict[str, str] | None = None
+    pending_options: list[str] = []
 
     for raw_line in text.splitlines():
         line = raw_line.strip().lstrip("\ufeff")
@@ -379,7 +393,6 @@ def parse_m3u(text: str, source: str) -> list[Channel]:
             continue
         if line.upper().startswith("#EXTINF"):
             attrs = dict(ATTR_RE.findall(line))
-            # Display name is the text after the first comma, not the last.
             display = line.split(",", 1)[1].strip() if "," in line else ""
             pending = {
                 "name": display or attrs.get("tvg-name", ""),
@@ -387,6 +400,11 @@ def parse_m3u(text: str, source: str) -> list[Channel]:
                 "logo": attrs.get("tvg-logo", ""),
                 "group": attrs.get("group-title", ""),
             }
+            pending_options = []
+        elif pending is not None and line.startswith(("#EXTVLCOPT:", "#KODIPROP:")):
+            # Keep player-specific directives verbatim and in original order.
+            if line not in pending_options:
+                pending_options.append(line)
         elif not line.startswith("#") and pending is not None:
             name = clean_text(pending.get("name"))
             url = line.strip()
@@ -397,8 +415,10 @@ def parse_m3u(text: str, source: str) -> list[Channel]:
                     logo=clean_text(pending.get("logo")),
                     group=infer_group(name, pending.get("tvg_id", ""),
                                       pending.get("group", "")),
+                    stream_options=list(pending_options),
                 ))
             pending = None
+            pending_options = []
     return channels
 
 
@@ -696,8 +716,8 @@ def _prefer_channel_record(old: Channel, new: Channel) -> Channel:
     """Merge metadata while retaining the best source record and DLTivi logo."""
     old_logo = old.logo if old.source == "dltivi" and valid_http_url(old.logo) else ""
     new_logo = new.logo if new.source == "dltivi" and valid_http_url(new.logo) else ""
-    old_rank = (SOURCE_PRIORITY.get(old.source, 99), old.latency_ms)
-    new_rank = (SOURCE_PRIORITY.get(new.source, 99), new.latency_ms)
+    old_rank = stream_priority(old)
+    new_rank = stream_priority(new)
     winner, other = (new, old) if new_rank < old_rank else (old, new)
     winner.tvg_id = winner.tvg_id or other.tvg_id
     winner.epg_key = winner.epg_key or other.epg_key
@@ -705,6 +725,12 @@ def _prefer_channel_record(old: Channel, new: Channel) -> Channel:
     winner.canon_key = winner.canon_key or other.canon_key
     winner.group = winner.group if winner.group != "Khác" else other.group
     winner.logo = old_logo or new_logo or winner.logo or other.logo
+    # Preserve player directives from both copies, without duplicating identical lines.
+    merged_options: list[str] = []
+    for option in (winner.stream_options or []) + (other.stream_options or []):
+        if option not in merged_options:
+            merged_options.append(option)
+    winner.stream_options = merged_options
     return winner
 
 
@@ -753,9 +779,7 @@ def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
             continue
 
         # Nếu một bản ghi nối được nhiều nhóm alias, chọn ứng viên có nguồn ưu tiên.
-        index = min(matches, key=lambda i: (
-            SOURCE_PRIORITY.get(selected[i].source, 99), selected[i].latency_ms
-        ))
+        index = min(matches, key=lambda i: stream_priority(selected[i]))
         old = selected[index]
         selected[index] = _prefer_channel_record(old, ch)
         for alias in aliases:
@@ -810,6 +834,9 @@ def write_m3u(channels: list[Channel], path: Path, epg_urls: list[str] | None = 
         attrs.append(f'group-title="{m3u_quote(group_title)}"')
         display_name = _strip_quality_suffix(ch.name)
         lines.append(f'#EXTINF:-1 {" ".join(attrs)},{m3u_quote(display_name)}')
+        for option in (ch.stream_options or []):
+            if option.startswith(("#EXTVLCOPT:", "#KODIPROP:")):
+                lines.append(option)
         lines.append(ch.url)
     temp = path.with_suffix(path.suffix + ".tmp")
     temp.write_text("\n".join(lines) + "\n", encoding="utf-8")
