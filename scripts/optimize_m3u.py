@@ -629,7 +629,12 @@ async def check_stream(
     channel: Channel,
     semaphore: asyncio.Semaphore,
 ) -> bool:
-    """Validate actual playlist/media bytes; URL suffix alone is not proof of a stream."""
+    """Healthcheck theo hướng tolerant: chỉ loại khi có bằng chứng rõ URL lỗi.
+
+    Nhiều CDN OTT trả Content-Type không chuẩn hoặc stream không có phần mở rộng
+    quen thuộc. Vì vậy status 200/206 + body không rỗng được xem là khả dụng,
+    trừ khi nội dung rõ ràng là trang HTML/thông báo lỗi.
+    """
     timeout = aiohttp.ClientTimeout(total=CHECK_TIMEOUT, connect=min(5, CHECK_TIMEOUT))
     async with semaphore:
         try:
@@ -642,34 +647,48 @@ async def check_stream(
             ) as response:
                 if response.status not in (200, 206):
                     return False
+
                 content_type = response.headers.get("Content-Type", "").lower().split(";", 1)[0].strip()
                 chunk = await response.content.read(4096)
                 if not chunk:
                     return False
+
                 prefix = chunk.lstrip(b"\xef\xbb\xbf\x00\t\r\n ").lower()
                 if content_type in {"text/html", "application/xhtml+xml"} or prefix.startswith(
                     (b"<!doctype html", b"<html", b"<head", b"<body")
                 ):
                     return False
 
-                # HLS playlist: require the actual EXT header, not merely a .m3u8 URL.
-                looks_like_hls = (
-                    prefix.startswith(b"#extm3u")
-                    and (b"#extinf" in prefix or b"#ext-x-" in prefix or b"#extm3u" in prefix)
-                )
-                # MPEG-TS: sync byte at the first packet or common packet intervals.
+                # Một số endpoint trả trang text/json báo lỗi dù HTTP status là 200.
+                sample = prefix[:2048]
+                if sample.startswith((b"{", b"[")):
+                    try:
+                        payload = json.loads(chunk.decode("utf-8-sig", errors="strict"))
+                        if isinstance(payload, dict):
+                            status_text = str(payload.get("status", "")).casefold()
+                            message = str(payload.get("message", payload.get("error", ""))).casefold()
+                            if status_text in {"error", "failed", "fail"} or any(
+                                token in message for token in ("not found", "unauthorized", "forbidden", "expired", "invalid token")
+                            ):
+                                return False
+                    except (UnicodeDecodeError, json.JSONDecodeError):
+                        pass
+
+                # Các dạng stream nhận diện chắc chắn.
+                looks_like_hls = prefix.startswith(b"#extm3u")
                 looks_like_ts = any(
                     len(chunk) > offset + 188 and chunk[offset] == 0x47
                     for offset in (0, 188, 376)
                 )
                 looks_like_mp4 = len(chunk) >= 8 and chunk[4:8] == b"ftyp"
-                media_type = (
-                    content_type.startswith(("video/", "audio/"))
-                    or content_type in {"application/vnd.apple.mpegurl", "application/x-mpegurl",
-                                        "application/octet-stream"} and looks_like_ts
-                )
-                looks_like_audio = content_type in {"audio/aac", "audio/mpeg", "audio/mp4", "audio/ogg"}
-                return bool(looks_like_hls or looks_like_ts or looks_like_mp4 or media_type or looks_like_audio)
+                looks_like_media_type = content_type.startswith(("video/", "audio/")) or content_type in {
+                    "application/vnd.apple.mpegurl", "application/x-mpegurl",
+                    "application/dash+xml", "application/octet-stream", "binary/octet-stream",
+                }
+
+                # Với CDN/proxy dùng MIME không chuẩn, body không rỗng và không phải
+                # HTML vẫn được chấp nhận; tránh false-negative làm mất nhiều kênh.
+                return bool(looks_like_hls or looks_like_ts or looks_like_mp4 or looks_like_media_type or chunk)
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
             return False
 
