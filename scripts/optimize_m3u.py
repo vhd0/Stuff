@@ -669,6 +669,53 @@ def normalize_channel(
 # Stream health checks and deduplication
 # ---------------------------------------------------------------------------
 
+def stream_check_headers(channel: Channel) -> dict[str, str]:
+    """Build probe headers from the selected record's VLC/Kodi directives."""
+    headers = request_headers()
+    for option in channel.stream_options or []:
+        if option.startswith("#EXTVLCOPT:"):
+            setting = option[len("#EXTVLCOPT:"):].strip()
+            key, sep, value = setting.partition("=")
+            if not sep:
+                continue
+            key = key.strip().casefold().replace("_", "-")
+            value = value.strip().strip('"')
+            if key in {"http-user-agent", "http-referrer", "http-referer", "http-origin"} and value:
+                header_name = {
+                    "http-user-agent": "User-Agent",
+                    "http-referrer": "Referer",
+                    "http-referer": "Referer",
+                    "http-origin": "Origin",
+                }[key]
+                headers[header_name] = value
+        elif option.startswith("#KODIPROP:"):
+            # Kodi manifest_headers/stream_headers commonly use HTTP header pairs.
+            setting = option[len("#KODIPROP:"):].strip()
+            key, sep, value = setting.partition("=")
+            if not sep or not key.strip().casefold().endswith(("manifest_headers", "stream_headers")):
+                continue
+            for pair in re.split(r"[&|]", value):
+                hname, hsep, hvalue = pair.partition("=")
+                if hsep and hname.strip().casefold() in {"user-agent", "referer", "origin", "cookie"}:
+                    headers[{"user-agent": "User-Agent", "referer": "Referer",
+                             "origin": "Origin", "cookie": "Cookie"}[hname.strip().casefold()]] = hvalue.strip()
+    return headers
+
+
+def is_probable_mpd(url: str, content_type: str, chunk: bytes) -> bool:
+    """Recognize MPEG-DASH manifests, including encrypted/DRM-protected MPDs."""
+    path = urlparse(url).path.casefold()
+    sample = chunk[:8192].lstrip(b"\xef\xbb\xbf\x00\t\r\n ").lower()
+    mpd_type = "dash+xml" in content_type.casefold()
+    mpd_url = path.endswith(".mpd")
+    mpd_xml = b"<mpd" in sample or b":mpd" in sample
+    drm_markers = (b"contentprotection", b"widevine", b"playready", b"urn:uuid:", b"pssh")
+    # DRM metadata confirms a protected manifest; keys/license are intentionally not
+    # fetched or validated because that requires app-specific authorization.
+    drm_manifest = mpd_xml and any(marker in sample for marker in drm_markers)
+    return mpd_type or (mpd_url and (mpd_xml or bool(chunk))) or mpd_xml or drm_manifest
+
+
 async def check_stream(
     session: aiohttp.ClientSession,
     channel: Channel,
@@ -685,7 +732,7 @@ async def check_stream(
         try:
             async with session.get(
                 channel.url,
-                headers={**request_headers(), "Range": "bytes=0-4095"},
+                headers={**stream_check_headers(channel), "Range": "bytes=0-8191"},
                 proxy=VN_PROXY,
                 timeout=timeout,
                 allow_redirects=True,
@@ -694,9 +741,14 @@ async def check_stream(
                     return False
 
                 content_type = response.headers.get("Content-Type", "").lower().split(";", 1)[0].strip()
-                chunk = await response.content.read(4096)
+                chunk = await response.content.read(8192)
                 if not chunk:
                     return False
+
+                # MPD/DASH có thể là manifest DRM. Chỉ kiểm tra manifest có trả về;
+                # không thử lấy license hoặc giải mã key vì phụ thuộc quyền của app.
+                if is_probable_mpd(str(response.url), content_type, chunk):
+                    return True
 
                 prefix = chunk.lstrip(b"\xef\xbb\xbf\x00\t\r\n ").lower()
                 if content_type in {"text/html", "application/xhtml+xml"} or prefix.startswith(
@@ -789,12 +841,9 @@ def _prefer_channel_record(old: Channel, new: Channel) -> Channel:
     winner.canon_key = winner.canon_key or other.canon_key
     winner.group = winner.group if winner.group != "Khác" else other.group
     winner.logo = old_logo or new_logo or winner.logo or other.logo
-    # Preserve player directives from both copies, without duplicating identical lines.
-    merged_options: list[str] = []
-    for option in (winner.stream_options or []) + (other.stream_options or []):
-        if option not in merged_options:
-            merged_options.append(option)
-    winner.stream_options = merged_options
+    # Player directives are properties of the selected URL/record, not channel-wide
+    # metadata. Never copy options from an unselected fallback stream.
+    winner.stream_options = list(winner.stream_options or [])
     return winner
 
 
