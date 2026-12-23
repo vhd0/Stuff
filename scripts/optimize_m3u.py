@@ -3,8 +3,8 @@
 """
 Vietnam IPTV playlist builder
 - Fetches multiple M3U/NDL sources
-- Caches the raw EPG response at m3u/epgiovn.json
-- Uses epgiovn.json as the canonical channel catalog and logo fallback
+- Reads the saved EPG JSON at m3u/epgiovn.json (no EPG API request)
+- Uses the saved JSON as the canonical channel catalog and logo fallback
 - Normalizes, validates and deduplicates streams
 - Writes m3u/listtivi.m3u
 
@@ -12,7 +12,6 @@ Python 3.10+
 Install: pip install aiohttp
 Optional environment variables:
   VN_PROXY=http://user:pass@host:port
-  EPG_API_URL=https://epg.io.vn/api/v1/channels
   OUTPUT_PATH=m3u/listtivi.m3u
   STREAM_CHECK=true|false
   CHECK_CONCURRENCY=40
@@ -46,11 +45,12 @@ SOURCES: dict[str, str] = {
     "dltivi": "https://raw.githubusercontent.com/DinhLap96/ListTivi/refs/heads/main/ListTiVi/dltivi_v2.ndl",
     "vietng": "https://raw.githubusercontent.com/vietng228/m3u/refs/heads/main/test.m3u",
     "iptv_org": "https://raw.githubusercontent.com/iptv-org/iptv/refs/heads/master/streams/vn.m3u",
+    "vmttv": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv",
 }
 
-# API JSON chỉ dùng để bổ sung metadata; các XML EPG này mới là nguồn EPG mặc định
-# được công bố trong playlist cho ứng dụng IPTV. Có thể ghi đè bằng EPG_XML_URLS.
-EPG_API_URL = os.getenv("EPG_API_URL", "https://epg.io.vn/api/v1/channels").strip()
+# Metadata chỉ đọc từ JSON đã lưu sẵn; không gọi EPG API trong lúc chạy.
+# Các XML EPG này vẫn được công bố trong header playlist.
+
 DEFAULT_EPG_XML_URLS = [
     "https://epg.io.vn/epg.xml",
     "http://lichphatsong.xyz/schedule/epg.xml",
@@ -73,23 +73,37 @@ STREAM_CHECK = os.getenv("STREAM_CHECK", "true").strip().lower() not in {
 MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/2.0)"
 
-# URL OTT chính thức/đối tác được ưu tiên hơn các playlist tổng hợp.
-# Chỉ dùng để xếp hạng ứng viên; tất cả URL vẫn phải qua healthcheck.
-SOURCE_PRIORITY = {"dltivi": 1, "vietng": 2, "iptv_org": 3}
-OTT_URL_MARKERS = (
+# URL từ nền tảng OTT/CDN của nhà cung cấp được ưu tiên hơn playlist tổng hợp.
+# Đây chỉ là điểm xếp hạng, KHÔNG phải whitelist: URL nguồn nào cũng có thể được chọn
+# nếu qua healthcheck. Nhận diện theo hostname và các dấu hiệu CDN thực tế.
+SOURCE_PRIORITY = {"dltivi": 1, "vietng": 2, "iptv_org": 3, "vmttv": 4}
+OTT_HOST_MARKERS = (
     "fptplay", "fptplaybox", "vtvprime", "tv360", "viettel", "vieon",
     "mytv", "vtvcab", "sctv", "cliptv", "kplus", "k-plus", "onplus",
+    "vtvdigital.vn", "vtvgolive", "sctvdrm", "seenow.vn",
+    "mytvnet.vn", "fptplay.net", "fptplay53.net",
 )
 
 
+def is_ott_stream_url(url: str) -> bool:
+    try:
+        parsed = urlparse(url.strip())
+        host = (parsed.hostname or "").casefold().rstrip(".")
+        full = f"{host}{parsed.path}".casefold()
+    except (AttributeError, ValueError):
+        full = url.casefold()
+    return any(marker in full for marker in OTT_HOST_MARKERS)
+
+
 def stream_priority(channel: "Channel") -> tuple[int, int, float]:
-    url_key = channel.url.casefold()
-    is_ott = any(marker in url_key for marker in OTT_URL_MARKERS)
-    return (0 if is_ott else 1, SOURCE_PRIORITY.get(channel.source, 99), channel.latency_ms)
+    # OTT luôn đứng trước nguồn tổng hợp, không phụ thuộc trường source của playlist
+    # đã chứa URL đó. Trong cùng hạng, giữ ưu tiên nguồn và độ trễ làm tiêu chí phụ.
+    return (0 if is_ott_stream_url(channel.url) else 1,
+            SOURCE_PRIORITY.get(channel.source, 99), channel.latency_ms)
 # Thứ tự nhóm theo giao diện OTT mà người dùng yêu cầu.
 GROUP_ORDER = [
     "VTV", "VTVCab ON", "HTV", "HTVC", "SCTV",
-    "Đặc biệt", "Địa phương", "FM", "Khác",
+    "Đặc biệt", "Địa phương", "Quốc Tế", "Khác",
 ]
 
 # Emoji chỉ dùng ở group-title khi xuất M3U; tên nhóm nội bộ vẫn giữ nguyên
@@ -102,7 +116,7 @@ GROUP_TITLE_PREFIX = {
     "SCTV": "📡 | SCTV",
     "Đặc biệt": "🇻🇳 | Đặc biệt",
     "Địa phương": "🏙️ | Địa phương",
-    "FM": "📻 | FM",
+    "Quốc Tế": "🌍 | Quốc Tế",
     "Khác": "📂 | Khác",
 }
 
@@ -223,6 +237,23 @@ def is_junk_channel(name: str, url: str) -> bool:
     return any(token in key for token in JUNK_PATTERNS)
 
 
+def is_radio_channel(name: str, group: str = "") -> bool:
+    """Loại kênh Radio/FM theo tên hoặc group-title ở mọi nguồn."""
+    name_key = strip_accents_key(name)
+    group_key = strip_accents_key(group)
+    if group_key in {"fm", "radio", "radiofm", "radiostation"}:
+        return True
+    if "radio" in name_key:
+        return True
+    # Tên các đài phát thanh thường không ghi chữ Radio trong tên hiển thị.
+    if re.fullmatch(r"vov[1-5]|vovgiaothong|vovgt|voh(?:fm)?|xonefm", name_key):
+        return True
+    # FM là nhãn độc lập/hậu tố hoặc tần số phát thanh, tránh match nhầm chuỗi con.
+    if re.search(r"(?:^|\b)fm(?:$|\b)|\b\d{2,3}(?:[.,]\d)?\s*fm\b", clean_text(name), re.I):
+        return True
+    return False
+
+
 def canonical_key(name: str, tvg_id: str = "") -> str:
     # Prefer stable provider ID; fall back to normalized display name.
     ident = strip_accents_key(tvg_id)
@@ -283,6 +314,16 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
     combined = f"{id_key} {name_key}".strip()
     supplied = clean_text(explicit)
     supplied_key = strip_accents_key(supplied)
+
+    # Chuẩn hóa trực tiếp tên nhóm do nguồn cung cấp.
+    if supplied_key in {"vtvcab", "vtvcabon", "vtvcabtv"}:
+        return "VTVCab ON"
+    if supplied_key in {"quocte", "international", "internationaltv", "internationalchannels"}:
+        return "Quốc Tế"
+    if supplied_key in {"diaphuong", "local", "localtv"}:
+        return "Địa phương"
+    if supplied_key == "sctv":
+        return "SCTV"
 
     # FM/radio luôn ở cuối danh sách OTT.
     if supplied_key in {"fm", "radio", "radiofm"} or "radio" in combined:
@@ -382,7 +423,11 @@ async def fetch_json(session: aiohttp.ClientSession, url: str) -> Any:
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 
 
-def parse_m3u(text: str, source: str) -> list[Channel]:
+def parse_m3u(
+    text: str,
+    source: str,
+    allowed_group_keys: set[str] | None = None,
+) -> list[Channel]:
     channels: list[Channel] = []
     pending: dict[str, str] | None = None
     pending_options: list[str] = []
@@ -408,7 +453,13 @@ def parse_m3u(text: str, source: str) -> list[Channel]:
         elif not line.startswith("#") and pending is not None:
             name = clean_text(pending.get("name"))
             url = line.strip()
-            if not is_junk_channel(name, url):
+            raw_group = clean_text(pending.get("group", ""))
+            raw_group_key = strip_accents_key(raw_group)
+            if allowed_group_keys is not None and raw_group_key not in allowed_group_keys:
+                pending = None
+                pending_options = []
+                continue
+            if not is_junk_channel(name, url) and not is_radio_channel(name, raw_group):
                 channels.append(Channel(
                     name=name, url=url, source=source,
                     tvg_id=clean_text(pending.get("tvg_id")),
@@ -441,7 +492,8 @@ def parse_ndl(text: str, source: str) -> list[Channel]:
                     continue
                 name = clean_text(row.get("name") or row.get("title"))
                 url = clean_text(row.get("url") or row.get("link") or row.get("stream"))
-                if not is_junk_channel(name, url):
+                raw_group = clean_text(row.get("group", ""))
+                if not is_junk_channel(name, url) and not is_radio_channel(name, raw_group):
                     tvg_id = clean_text(row.get("tvg_id") or row.get("tvg-id") or row.get("id"))
                     channels.append(Channel(
                         name, url, source, tvg_id,
@@ -466,7 +518,7 @@ def parse_ndl(text: str, source: str) -> list[Channel]:
             url, name = parts
         else:
             name, url = parts
-        if not is_junk_channel(name, url):
+        if not is_junk_channel(name, url) and not is_radio_channel(name):
             channels.append(Channel(
                 name=clean_text(name), url=url, source=source,
                 group=infer_group(name),
@@ -547,28 +599,21 @@ def atomic_write_json(path: Path, obj: Any) -> None:
 
 
 async def load_epg(session: aiohttp.ClientSession) -> tuple[dict[str, dict[str, str]], str]:
-    """Fetch raw epgiovn JSON; fall back to the last raw cache on network failure."""
+    """Chỉ đọc JSON EPG đã lưu trên đĩa; tuyệt đối không gọi API mạng."""
+    del session  # Giữ chữ ký hàm để không phải thay đổi luồng khởi tạo session.
+    if not EPG_CACHE_PATH.exists():
+        logging.warning("Không tìm thấy EPG JSON đã lưu: %s; bỏ qua bổ sung metadata", EPG_CACHE_PATH)
+        return {}, ""
     try:
-        obj = await fetch_json(session, EPG_API_URL)
-        rows = _rows_from_json(obj)
-        if not rows:
-            raise ValueError("EPG JSON không có mảng data/channels hợp lệ")
-        atomic_write_json(EPG_CACHE_PATH, obj)
-        logging.info("EPG tải thành công: %d kênh; đã lưu JSON thô tại %s", len(rows), EPG_CACHE_PATH)
-        return index_epg(obj), EPG_API_URL
+        obj = json.loads(EPG_CACHE_PATH.read_text(encoding="utf-8-sig"))
+        idx = index_epg(obj)
+        if not idx:
+            raise ValueError("JSON không có dữ liệu kênh hợp lệ")
+        logging.info("Đọc EPG JSON cục bộ: %s (%d alias)", EPG_CACHE_PATH, len(idx))
+        return idx, ""
     except Exception as exc:
-        logging.warning("Không tải được EPG API: %s", exc)
-
-    if EPG_CACHE_PATH.exists():
-        try:
-            obj = json.loads(EPG_CACHE_PATH.read_text(encoding="utf-8"))
-            idx = index_epg(obj)
-            if idx:
-                logging.info("Dùng EPG cache: %s (%d alias)", EPG_CACHE_PATH, len(idx))
-                return idx, EPG_API_URL
-        except Exception as exc:
-            logging.warning("EPG cache không hợp lệ: %s", exc)
-    return {}, ""
+        logging.warning("Không đọc được EPG JSON cục bộ %s: %s", EPG_CACHE_PATH, exc)
+        return {}, ""
 
 
 def normalize_channel(
@@ -784,25 +829,49 @@ def _channel_identity_aliases(ch: Channel) -> set[str]:
 
 
 def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
-    """Gộp trùng theo tên chuẩn hoặc tvg-id; không phụ thuộc group-title nguồn."""
-    selected: list[Channel] = []
-    alias_owner: dict[str, int] = {}
-    for ch in channels:
-        aliases = _channel_identity_aliases(ch)
-        matches = {alias_owner[a] for a in aliases if a in alias_owner}
-        if not matches:
-            index = len(selected)
-            selected.append(ch)
-            for alias in aliases:
-                alias_owner[alias] = index
-            continue
+    """Gộp các bản ghi cùng kênh theo connected components của toàn bộ aliases.
 
-        # Nếu một bản ghi nối được nhiều nhóm alias, chọn ứng viên có nguồn ưu tiên.
-        index = min(matches, key=lambda i: stream_priority(selected[i]))
-        old = selected[index]
-        selected[index] = _prefer_channel_record(old, ch)
-        for alias in aliases:
-            alias_owner[alias] = index
+    Cách cũ chỉ gộp vào một alias-owner đầu tiên; khi một bản ghi nối hai nhóm alias,
+    có thể còn sót bản ghi khác và URL OTT tốt không thắng được URL fallback.
+    Ở đây gom đủ component trước, sau đó mới chọn URL theo stream_priority.
+    """
+    if not channels:
+        return []
+
+    parent = list(range(len(channels)))
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    def union(a: int, b: int) -> None:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    alias_owner: dict[str, int] = {}
+    for i, ch in enumerate(channels):
+        for alias in _channel_identity_aliases(ch):
+            previous = alias_owner.get(alias)
+            if previous is None:
+                alias_owner[alias] = i
+            else:
+                union(i, previous)
+
+    components: dict[int, list[Channel]] = {}
+    for i, ch in enumerate(channels):
+        components.setdefault(find(i), []).append(ch)
+
+    selected: list[Channel] = []
+    for records in components.values():
+        # Chọn URL OTT hoạt động tốt nhất; nếu không có OTT thì chọn fallback tốt nhất.
+        ranked = sorted(records, key=stream_priority)
+        winner = ranked[0]
+        for other in ranked[1:]:
+            winner = _prefer_channel_record(winner, other)
+        selected.append(winner)
     return selected
 
 
@@ -881,7 +950,17 @@ async def main() -> int:
         async def load_source(name: str, url: str) -> list[Channel]:
             try:
                 text = await fetch_text(session, url)
-                parsed = parse_ndl(text, name) if name == "dltivi" else parse_m3u(text, name)
+                if name == "dltivi":
+                    parsed = parse_ndl(text, name)
+                elif name == "vmttv":
+                    # Chỉ nhận đúng 4 nhóm yêu cầu từ vmttv; các nhóm phim/sự kiện khác bỏ qua.
+                    parsed = parse_m3u(
+                        text,
+                        name,
+                        allowed_group_keys={"vtvcab", "sctv", "diaphuong", "quocte"},
+                    )
+                else:
+                    parsed = parse_m3u(text, name)
                 logging.info("%s: nhận %d kênh", name, len(parsed))
                 return parsed
             except Exception as exc:
@@ -908,7 +987,7 @@ async def main() -> int:
         channels = [
             normalize_channel(ch, epg_index, dltivi_logo_index)
             for ch in channels
-            if not is_junk_channel(ch.name, ch.url)
+            if not is_junk_channel(ch.name, ch.url) and not is_radio_channel(ch.name, ch.group)
         ]
         channels = deduplicate_urls(channels)
         logging.info("Sau khi loại URL trùng: %d", len(channels))
