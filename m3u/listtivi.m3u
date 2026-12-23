@@ -1,7 +1,7 @@
 #EXTM3U url-tvg="https://epg.io.vn/epg.xml,http://lichphatsong.xyz/schedule/epg.xml,https://lichphatsong.io.vn/epg.xml"
-# Vietnam IPTV Playlist by @vhd0. Update at 2026-12-23 11:36:11 (Asia/Ho_Chi_Minh)
+# Vietnam IPTV Playlist by @vhd0. Update at 2026-12-23 13:36:21 (Asia/Ho_Chi_Minh)
 #EXTINF:-1 tvg-id="VTV1.vn@HD" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV1_logo.png" group-title="📺 | VTV",VTV1
-https://dethich.pw/vtv1/index.m3u8
+https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8
 #EXTINF:-1 tvg-id="vtv2hd" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV2_logo.png" group-title="📺 | VTV",VTV2
 https://vmttv.dpdns.org/tv360/?id=vtv2
 #EXTINF:-1 tvg-id="vtv3hd" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV3_logo.png" group-title="📺 | VTV",VTV3
@@ -10,10 +10,12 @@ https://vmttv.dpdns.org/tv360/?id=vtv3
 https://vmttv.dpdns.org/tv360/?id=vtv4
 #EXTINF:-1 tvg-id="VTV5.vn@HD" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV5_logo.png" group-title="📺 | VTV",VTV5
 https://dethich.pw/vtv5/index.m3u8
-#EXTINF:-1 tvg-id="vtv5hdtnb" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV5tnb_logo.png" group-title="📺 | VTV",VTV5 Tây Nam Bộ
-https://vmttv.dpdns.org/tv360/?id=vtv5-tay-nam-bo
-#EXTINF:-1 tvg-id="vtv5hdtn" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV5taynguyen_logo.png" group-title="📺 | VTV",VTV5 Tây Nguyên
-https://vmttv.dpdns.org/tv360/?id=vtv5-tay-nguyen
+#EXTINF:-1 tvg-id="vtv5hdtnb" tvg-logo="https://i.imgur.com/Yf4YMXK.png" group-title="📺 | VTV",VTV5 Tây Nam Bộ
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/playlist-pre_1080p.m3u8
+#EXTINF:-1 tvg-id="vtv5hdtn" tvg-logo="https://i.imgur.com/tKidqX2.png" group-title="📺 | VTV",VTV5 Tây Nguyên
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="VTV6.vn@HD" tvg-logo="https://i.imgur.com/lNz42Q7.png" group-title="📺 | VTV",VTV6
 https://dethich.pw/vtv6/index.m3u8
 #EXTINF:-1 tvg-id="vtv7hd" tvg-logo="https://raw.githubusercontent.com/DinhLap96/ListTivi/main/ListTiVi/Logo/VTV7_logo.png" group-title="📺 | VTV",VTV7
@@ -51,8 +53,8 @@ https://freem3u.xyz/api/live/play.m3u8?vid=181
 https://freem3u.xyz/api/live/play.m3u8?vid=185
 #EXTINF:-1 tvg-id="ONO2TV.vn@SD" tvg-logo="https://r2.epg.io.vn/2026-09-17/20.png" group-title="🎬 | VTVCab ON",ON O2TV
 https://freem3u.xyz/api/live/play.m3u8?vid=136
-#EXTINF:-1 tvg-id="ONSportsPlus.vn@SD" tvg-logo="https://r2.epg.io.vn/2026-09-17/19.png" group-title="🎬 | VTVCab ON",ON Sports+
-http://antm.dynu.net:14285/rtp/232.84.1.220:9294
+#EXTINF:-1 tvg-id="ONSports.vn@HD" tvg-logo="https://r2.epg.io.vn/2026-09-17/16.png" group-title="🎬 | VTVCab ON",ON Sports
+http://antm.dynu.net:14285/rtp/232.84.1.208:9222
 #EXTINF:-1 tvg-id="onsportsnews" tvg-logo="https://r2.epg.io.vn/2026-09-17/28.png" group-title="🎬 | VTVCab ON",ON Sports News
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0
 #KODIPROP:inpustream.adaptive.manifest_type=mpd
@@ -391,6 +393,8 @@ https://freem3u.xyz/api/live/play.m3u8?vid=9855
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=714cc8ed05a03abb9ac61bd4bbd1d8a0:1acf58ff8d4cd87c2d3c12d22248efb1
 https://s7771.cdn.mytvnet.vn/pkg20/live_dzones/cnn.smil/manifest.mpd
+#EXTINF:-1 tvg-id="davincihd" tvg-logo="https://r2.epg.io.vn/2026-09-17/164.png" group-title="🌍 | Quốc Tế",Da Vinci
+https://vmttv.dpdns.org/tv360/?id=davinci-hd
 #EXTINF:-1 tvg-id="discoveryhd" tvg-logo="https://r2.epg.io.vn/2026-09-17/142.png" group-title="🌍 | Quốc Tế",Discovery
 #EXTVLCOPT:http-user-agent=Dalvik/2.1.0
 #KODIPROP:inputstream.adaptive.manifest_type=mpd
