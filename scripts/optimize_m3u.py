@@ -16,6 +16,7 @@ Optional environment variables:
   STREAM_CHECK=true|false
   CHECK_CONCURRENCY=40
   CHECK_TIMEOUT=10
+  CHECK_USER_AGENTS='ua1||ua2'  # tùy chọn, phân cách bằng ||
   SOURCE_TIMEOUT=25
 """
 
@@ -72,6 +73,21 @@ STREAM_CHECK = os.getenv("STREAM_CHECK", "true").strip().lower() not in {
 }
 MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/2.0)"
+# Healthcheck thử nhiều kiểu player phổ biến trên Android TV. Không thể biết chính xác
+# User-Agent riêng của mọi OTT app; nếu nguồn có #EXTVLCOPT/#KODIPROP khai báo UA,
+# ưu tiên dùng đúng UA đó thay vì giả lập UA khác.
+DEFAULT_CHECK_USER_AGENTS = [
+    # OTT Navigator documents this app/player-style request format.
+    "OTT Navigator/1.7.5.2 (Linux;Android 14) ExoPlayerLib/2.19.1",
+    # Common native Android player and VLC-compatible probes.
+    "ExoPlayerLib/2.19.1 (Linux;Android 14)",
+    "VLC/3.0.21 LibVLC/3.0.21",
+    "Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+]
+CHECK_USER_AGENTS = [
+    value.strip() for value in os.getenv("CHECK_USER_AGENTS", "||".join(DEFAULT_CHECK_USER_AGENTS)).split("||")
+    if value.strip()
+]
 
 # URL từ nền tảng OTT/CDN của nhà cung cấp được ưu tiên hơn playlist tổng hợp.
 # Đây chỉ là điểm xếp hạng, KHÔNG phải whitelist: URL nguồn nào cũng có thể được chọn
@@ -95,10 +111,11 @@ def is_ott_stream_url(url: str) -> bool:
     return any(marker in full for marker in OTT_HOST_MARKERS)
 
 
-def stream_priority(channel: "Channel") -> tuple[int, int, float]:
-    # OTT luôn đứng trước nguồn tổng hợp, không phụ thuộc trường source của playlist
-    # đã chứa URL đó. Trong cùng hạng, giữ ưu tiên nguồn và độ trễ làm tiêu chí phụ.
-    return (0 if is_ott_stream_url(channel.url) else 1,
+def stream_priority(channel: "Channel") -> tuple[int, int, int, float]:
+    # URL đã xác nhận hoạt động thắng URL chưa kết luận; trong cùng trạng thái,
+    # OTT đứng trước nguồn tổng hợp. URL không rõ trạng thái vẫn được giữ làm fallback.
+    return (channel.health_status,
+            0 if is_ott_stream_url(channel.url) else 1,
             SOURCE_PRIORITY.get(channel.source, 99), channel.latency_ms)
 # Thứ tự nhóm theo giao diện OTT mà người dùng yêu cầu.
 GROUP_ORDER = [
@@ -204,6 +221,7 @@ class Channel:
     epg_name: str = ""
     epg_key: str = ""
     stream_options: list[str] | None = None
+    health_status: int = 1  # 0=đã xác nhận phản hồi stream; 1=chưa kết luận, vẫn giữ làm dự phòng
 
 
 def clean_text(value: Any) -> str:
@@ -554,6 +572,31 @@ def epg_alias_key(value: Any) -> str:
     return strip_accents_key(_strip_quality_suffix(text))
 
 
+def epg_alias_keys(value: Any) -> set[str]:
+    """Sinh alias an toàn cho tên EPG, gồm biến thể tên tỉnh có/không hậu tố TV."""
+    key = epg_alias_key(value)
+    if not key:
+        return set()
+    keys = {key}
+    # ANTV thường được ghi thành ANTV, An Ninh TV hoặc ANTV (An Ninh TV).
+    # Dùng ranh giới từ để không nhận nhầm NgheAnTV/NinhThuanTV thành ANTV.
+    raw = clean_text(value).casefold()
+    if (
+        key in {"antv", "anninhtv", "anninhtruyenhinh", "antvaninhtv", "antvanninhtv"}
+        or re.search(r"(?<![a-z0-9])antv(?![a-z0-9])", raw)
+        or re.search(r"an\s+ninh\s+tv", raw)
+    ):
+        keys.add("antv")
+    # Các playlist hay dùng Dak Lak TV trong khi JSON chuẩn chỉ ghi Đắk Lắk.
+    # Chỉ bỏ hậu tố TV với tỉnh/thành đã biết, tránh làm mất tên kênh khác.
+    for marker in LOCAL_MARKERS:
+        if key in {marker + "tv", marker + "tv1", marker + "1tv"}:
+            keys.add(marker)
+        if key == marker + "1":
+            keys.add(marker)
+    return keys
+
+
 def index_epg(obj: Any) -> dict[str, dict[str, str]]:
     """Index every EPG record by id, name and metadata_sources channel aliases."""
     index: dict[str, dict[str, str]] = {}
@@ -574,9 +617,8 @@ def index_epg(obj: Any) -> dict[str, dict[str, str]]:
                     if provider_channel and not provider_channel.isdigit():
                         aliases.add(provider_channel)
         for candidate in aliases:
-            keys = {epg_alias_key(candidate)}
-            # Also index the semantic channel name, so local variants such as
-            # "Da Nang TV1" and "Đà Nẵng" resolve to one EPG record.
+            keys = epg_alias_keys(candidate)
+            # Also index semantic name keys; exact aliases remain higher priority.
             semantic_key = normalize_channel_key(candidate, "")
             if semantic_key:
                 keys.add(semantic_key)
@@ -623,15 +665,23 @@ def normalize_channel(
 ) -> Channel:
     """Enrich playlist channel from EPG; DLTivi logo has priority, EPG is fallback."""
     raw_id = clean_text(channel.tvg_id)
-    name_key = epg_alias_key(channel.name)
-    id_key = epg_alias_key(raw_id)
+    # Tra cứu theo ID trước, sau đó tên gốc và các alias có kiểm soát.
+    lookup_keys: list[str] = []
+    for candidate in (raw_id, channel.name):
+        for key in epg_alias_keys(candidate):
+            if key not in lookup_keys:
+                lookup_keys.append(key)
     semantic_name_key = normalize_channel_key(channel.name, "")
-    epg = (epg_index.get(id_key) or epg_index.get(name_key)
-           or epg_index.get(semantic_name_key))
+    if semantic_name_key and semantic_name_key not in lookup_keys:
+        lookup_keys.append(semantic_name_key)
+    epg = next((epg_index[key] for key in lookup_keys if key in epg_index), None)
 
     if epg:
         channel.epg_key = epg_alias_key(epg.get("id", ""))
         channel.epg_name = epg.get("name", "")
+        # Tên hiển thị xuất ra luôn theo tên chuẩn trong JSON EPG.
+        if channel.epg_name:
+            channel.name = channel.epg_name
         # EPG id/name provide a stable identity shared by source-specific tvg-id values.
         if not raw_id and epg.get("id"):
             channel.tvg_id = epg["id"]
@@ -669,9 +719,11 @@ def normalize_channel(
 # Stream health checks and deduplication
 # ---------------------------------------------------------------------------
 
-def stream_check_headers(channel: Channel) -> dict[str, str]:
-    """Build probe headers from the selected record's VLC/Kodi directives."""
+def stream_check_headers(channel: Channel, default_user_agent: str | None = None) -> dict[str, str]:
+    """Build probe headers from VLC/Kodi directives and an Android player UA profile."""
     headers = request_headers()
+    if default_user_agent:
+        headers["User-Agent"] = default_user_agent
     for option in channel.stream_options or []:
         if option.startswith("#EXTVLCOPT:"):
             setting = option[len("#EXTVLCOPT:"):].strip()
@@ -721,73 +773,96 @@ async def check_stream(
     channel: Channel,
     semaphore: asyncio.Semaphore,
 ) -> bool:
-    """Healthcheck theo hướng tolerant: chỉ loại khi có bằng chứng rõ URL lỗi.
+    """Healthcheck nhiều UA player, theo nguyên tắc không loại nhầm luồng hợp lệ.
 
-    Nhiều CDN OTT trả Content-Type không chuẩn hoặc stream không có phần mở rộng
-    quen thuộc. Vì vậy status 200/206 + body không rỗng được xem là khả dụng,
-    trừ khi nội dung rõ ràng là trang HTML/thông báo lỗi.
+    Trả True nếu xác nhận được stream hoặc kết quả không đủ chắc chắn để kết luận.
+    Chỉ trả False khi có bằng chứng mạnh URL đã chết (404/410 hoặc payload lỗi rõ ràng).
     """
     timeout = aiohttp.ClientTimeout(total=CHECK_TIMEOUT, connect=min(5, CHECK_TIMEOUT))
     async with semaphore:
-        try:
-            async with session.get(
-                channel.url,
-                headers={**stream_check_headers(channel), "Range": "bytes=0-8191"},
-                proxy=VN_PROXY,
-                timeout=timeout,
-                allow_redirects=True,
-            ) as response:
-                if response.status not in (200, 206):
-                    return False
+        # Nếu nguồn khai báo UA riêng, dùng đúng UA đó. Nếu không, thử các player UA.
+        declared_headers = stream_check_headers(channel)
+        declared_ua = declared_headers.get("User-Agent", "")
+        user_agents = [declared_ua] if declared_ua and declared_ua != USER_AGENT else CHECK_USER_AGENTS
+        saw_uncertain = False
+        saw_definitive_dead = False
 
-                content_type = response.headers.get("Content-Type", "").lower().split(";", 1)[0].strip()
-                chunk = await response.content.read(8192)
-                if not chunk:
-                    return False
+        for user_agent in user_agents:
+            headers = stream_check_headers(channel, user_agent)
+            headers["Range"] = "bytes=0-8191"
+            try:
+                async with session.get(
+                    channel.url,
+                    headers=headers,
+                    proxy=VN_PROXY,
+                    timeout=timeout,
+                    allow_redirects=True,
+                ) as response:
+                    status = response.status
+                    if status in (404, 410):
+                        saw_definitive_dead = True
+                        continue
+                    if status in (401, 403, 407, 429) or status >= 500:
+                        # CDN có thể yêu cầu app token, cookie, IP hoặc UA cụ thể.
+                        # Không coi các status này là bằng chứng stream chết.
+                        saw_uncertain = True
+                        continue
+                    if status not in (200, 206):
+                        saw_uncertain = True
+                        continue
 
-                # MPD/DASH có thể là manifest DRM. Chỉ kiểm tra manifest có trả về;
-                # không thử lấy license hoặc giải mã key vì phụ thuộc quyền của app.
-                if is_probable_mpd(str(response.url), content_type, chunk):
+                    content_type = response.headers.get("Content-Type", "").lower().split(";", 1)[0].strip()
+                    chunk = await response.content.read(8192)
+                    if not chunk:
+                        saw_uncertain = True
+                        continue
+
+                    if is_probable_mpd(str(response.url), content_type, chunk):
+                        channel.health_status = 0
+                        return True
+
+                    prefix = chunk.lstrip(b"\xef\xbb\xbf\x00\t\r\n ").lower()
+                    if content_type in {"text/html", "application/xhtml+xml"} or prefix.startswith(
+                        (b"<!doctype html", b"<html", b"<head", b"<body")
+                    ):
+                        # Có thể là trang chống bot/login do probe UA không trùng app.
+                        saw_uncertain = True
+                        continue
+
+                    sample = prefix[:2048]
+                    if sample.startswith((b"{", b"[")):
+                        try:
+                            payload = json.loads(chunk.decode("utf-8-sig", errors="strict"))
+                            if isinstance(payload, dict):
+                                status_text = str(payload.get("status", "")).casefold()
+                                message = str(payload.get("message", payload.get("error", ""))).casefold()
+                                if status_text in {"error", "failed", "fail"} or any(
+                                    token in message for token in (
+                                        "not found", "unauthorized", "forbidden", "expired", "invalid token",
+                                        "channel unavailable", "stream offline",
+                                    )
+                                ):
+                                    saw_definitive_dead = True
+                                    continue
+                        except (UnicodeDecodeError, json.JSONDecodeError):
+                            pass
+
+                    # 200/206 với body không rỗng, không phải HTML/error: chấp nhận
+                    # cả MIME không chuẩn và endpoint không có phần mở rộng .m3u8/.mpd.
+                    channel.health_status = 0
                     return True
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+                # Timeout/DNS/reset có thể do CDN giới hạn probe; thử UA tiếp theo.
+                saw_uncertain = True
+                continue
 
-                prefix = chunk.lstrip(b"\xef\xbb\xbf\x00\t\r\n ").lower()
-                if content_type in {"text/html", "application/xhtml+xml"} or prefix.startswith(
-                    (b"<!doctype html", b"<html", b"<head", b"<body")
-                ):
-                    return False
-
-                # Một số endpoint trả trang text/json báo lỗi dù HTTP status là 200.
-                sample = prefix[:2048]
-                if sample.startswith((b"{", b"[")):
-                    try:
-                        payload = json.loads(chunk.decode("utf-8-sig", errors="strict"))
-                        if isinstance(payload, dict):
-                            status_text = str(payload.get("status", "")).casefold()
-                            message = str(payload.get("message", payload.get("error", ""))).casefold()
-                            if status_text in {"error", "failed", "fail"} or any(
-                                token in message for token in ("not found", "unauthorized", "forbidden", "expired", "invalid token")
-                            ):
-                                return False
-                    except (UnicodeDecodeError, json.JSONDecodeError):
-                        pass
-
-                # Các dạng stream nhận diện chắc chắn.
-                looks_like_hls = prefix.startswith(b"#extm3u")
-                looks_like_ts = any(
-                    len(chunk) > offset + 188 and chunk[offset] == 0x47
-                    for offset in (0, 188, 376)
-                )
-                looks_like_mp4 = len(chunk) >= 8 and chunk[4:8] == b"ftyp"
-                looks_like_media_type = content_type.startswith(("video/", "audio/")) or content_type in {
-                    "application/vnd.apple.mpegurl", "application/x-mpegurl",
-                    "application/dash+xml", "application/octet-stream", "binary/octet-stream",
-                }
-
-                # Với CDN/proxy dùng MIME không chuẩn, body không rỗng và không phải
-                # HTML vẫn được chấp nhận; tránh false-negative làm mất nhiều kênh.
-                return bool(looks_like_hls or looks_like_ts or looks_like_mp4 or looks_like_media_type or chunk)
-        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
+        if saw_uncertain:
+            channel.health_status = 1
+            return True  # Giữ làm ứng viên dự phòng, nhưng xếp sau stream xác nhận được.
+        if saw_definitive_dead:
             return False
+        channel.health_status = 1
+        return True
 
 
 async def validate_streams(
@@ -800,14 +875,19 @@ async def validate_streams(
         import time
         start = time.perf_counter()
         ok = await check_stream(session, ch, semaphore)
-        if ok:
+        if ok and ch.health_status == 0:
             ch.latency_ms = (time.perf_counter() - start) * 1000
         return ch, ok
 
     results = await asyncio.gather(*(run_one(ch) for ch in channels))
-    valid = [ch for ch, ok in results if ok]
-    logging.info("Stream hoạt động: %d/%d", len(valid), len(channels))
-    return valid
+    kept = [ch for ch, ok in results if ok]
+    confirmed = sum(ch.health_status == 0 for ch in kept)
+    uncertain = len(kept) - confirmed
+    logging.info(
+        "Stream: giữ %d/%d (xác nhận %d, chưa kết luận %d; chỉ loại URL lỗi rõ ràng)",
+        len(kept), len(channels), confirmed, uncertain,
+    )
+    return kept
 
 
 def canonical_stream_url(value: str) -> str:
