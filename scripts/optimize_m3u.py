@@ -13,7 +13,7 @@ import re
 import sys
 import time
 import unicodedata
-from typing import Any
+from typing import Any, Final
 from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 
@@ -34,7 +34,6 @@ EPG_XML_URLS = [
     ).split(",")
     if u.strip()
 ]
-EPG_CACHE_PATH = Path(os.getenv("EPG_CACHE_PATH", "m3u/epgiovn.json"))
 STREAM_CACHE_PATH = Path(os.getenv("STREAM_CACHE_PATH", "m3u/stream_cache.json"))
 OUTPUT_PATH = Path(os.getenv("OUTPUT_PATH", "m3u/listtivi.m3u"))
 
@@ -47,7 +46,7 @@ STREAM_CACHE_NEG_TTL_SEC = max(0, int(os.getenv("STREAM_CACHE_NEG_TTL_SEC", "900
 MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 MAX_REDIRECTS = 10
 
-USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/3.2)"
+USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/4.0)"
 CHECK_USER_AGENTS = [
     v.strip()
     for v in os.getenv(
@@ -86,8 +85,173 @@ GROUP_TITLE_PREFIX = {
 }
 GENERIC_GROUPS = {"", "truyenhinh", "television", "general", "other", "khac", "unknown"}
 
-# Bảng sáp nhập 34 tỉnh/thành: old_key -> (new_key, new_display_name)
-PROVINCE_MERGE_MAP: dict[str, tuple[str, str]] = {
+# ──────────────────────────────────────────────────────────────────────
+# DỮ LIỆU KÊNH: tvg-id → (tên hiển thị, nhóm/tỉnh)
+#
+# Giá trị (display_name, tag):
+#   tag = "VTV" | "HTV" | "QDVN"  → nhóm tương ứng
+#   tag = <tên tỉnh>               → nhóm "Địa phương"
+# ──────────────────────────────────────────────────────────────────────
+_CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
+    # ── VTV ──────────────────────────────────────────────────────────
+    "vtv1hd": ("VTV1", "VTV"),
+    "vtv2hd": ("VTV2", "VTV"),
+    "vtv3hd": ("VTV3", "VTV"),
+    "vtv4hd": ("VTV4", "VTV"),
+    "vtv5hd": ("VTV5", "VTV"),
+    "vtv5hdtnb": ("VTV5 Tây Nam Bộ", "VTV"),
+    "vtv5hdtn": ("VTV5 Tây Nguyên", "VTV"),
+    "vtv6hd": ("VTV6", "VTV"),
+    "vtv7hd": ("VTV7", "VTV"),
+    "vtv8hd": ("VTV8", "VTV"),
+    "vtv9hd": ("VTV9", "VTV"),
+    "vtv10hd": ("VTV10", "VTV"),
+    "vietnamtoday": ("Vietnam Today", "VTV"),
+    # ── HTV / HTVC ───────────────────────────────────────────────────
+    "htv1hd": ("HTV1", "HTV"),
+    "htv2hd": ("HTV2", "HTV"),
+    "htv3hd": ("HTV3", "HTV"),
+    "htv4hd": ("HTV4", "HTV"),
+    "htv5": ("HTV5", "HTV"),
+    "htv7hd": ("HTV7", "HTV"),
+    "htv9hd": ("HTV9", "HTV"),
+    "htvthethaohd": ("HTVC Thể Thao", "HTV"),
+    "htvccanachd": ("HTVC Ca Nhạc", "HTV"),
+    "htvcdulichhd": ("HTVC Du Lịch", "HTV"),
+    "htvcgiadinhhd": ("HTVC Gia Đình", "HTV"),
+    "htvcphimhd": ("HTVC Phim", "HTV"),
+    "htvcphunuhd": ("HTVC Phụ Nữ", "HTV"),
+    "htvcthuanviethd": ("HTVC Thuần Việt", "HTV"),
+    "htvcplushd": ("HTVC+", "HTV"),
+    # ── QUỐC PHÒNG / AN NINH ─────────────────────────────────────────
+    "antv": ("ANTV", "QDVN"),
+    "qpvn": ("QPVN", "QDVN"),
+    # ── ĐỊA PHƯƠNG — Miền Bắc ────────────────────────────────────────
+    "hagiang": ("Hà Giang", "Hà Giang"),
+    "tuyenquang": ("Tuyên Quang", "Tuyên Quang"),
+    "caobang": ("Cao Bằng", "Cao Bằng"),
+    "langson": ("Lạng Sơn", "Lạng Sơn"),
+    "backan": ("Bắc Kạn", "Bắc Kạn"),
+    "thainguyen": ("Thái Nguyên", "Thái Nguyên"),
+    "quangninh1": ("Quảng Ninh 1", "Quảng Ninh"),
+    "quangninh3": ("Quảng Ninh 3", "Quảng Ninh"),
+    "bacgiang": ("Bắc Giang", "Bắc Giang"),
+    "bacninh": ("Bắc Ninh", "Bắc Ninh"),
+    "laocai": ("Lào Cai", "Lào Cai"),
+    "yenbai": ("Yên Bái", "Yên Bái"),
+    "phutho": ("Phú Thọ", "Phú Thọ"),
+    "vinhphuc": ("Vĩnh Phúc", "Vĩnh Phúc"),
+    "hanoi1": ("Hà Nội 1", "Hà Nội"),
+    "hanoi2": ("Hà Nội 2", "Hà Nội"),
+    "hoabinh": ("Hòa Bình", "Hòa Bình"),
+    "sonla": ("Sơn La", "Sơn La"),
+    "dienbien": ("Điện Biên", "Điện Biên"),
+    "laichau": ("Lai Châu", "Lai Châu"),
+    "haiphong": ("Hải Phòng", "Hải Phòng"),
+    "haiphong3": ("Hải Phòng 3", "Hải Phòng"),
+    "haiphongplus": ("Hải Phòng +", "Hải Phòng"),
+    "haiduong": ("Hải Dương", "Hải Dương"),
+    "hungyen": ("Hưng Yên", "Hưng Yên"),
+    "thaibinh": ("Thái Bình", "Thái Bình"),
+    "namdinh": ("Nam Định", "Nam Định"),
+    "hanam": ("Hà Nam", "Hà Nam"),
+    "ninhbinh": ("Ninh Bình", "Ninh Bình"),
+    # ── ĐỊA PHƯƠNG — Miền Trung ──────────────────────────────────────
+    "thanhhoa": ("Thanh Hóa", "Thanh Hóa"),
+    "nghean": ("Nghệ An", "Nghệ An"),
+    "hatinh": ("Hà Tĩnh", "Hà Tĩnh"),
+    "quangbinh": ("Quảng Bình", "Quảng Bình"),
+    "quangtri": ("Quảng Trị", "Quảng Trị"),
+    "hue": ("Huế", "Thừa Thiên Huế"),
+    "danang1": ("Đà Nẵng 1", "Đà Nẵng"),
+    "danang2": ("Đà Nẵng 2", "Đà Nẵng"),
+    "quangnam": ("Quảng Nam", "Quảng Nam"),
+    "quangngai": ("Quảng Ngãi 1", "Quảng Ngãi"),
+    "quangngai2": ("Quảng Ngãi 2", "Quảng Ngãi"),
+    "binhdinh": ("Bình Định", "Bình Định"),
+    "phuyen": ("Phú Yên", "Phú Yên"),
+    "khanhhoa": ("Khánh Hòa", "Khánh Hòa"),
+    "khanhhoa1": ("Khánh Hòa 1", "Khánh Hòa"),
+    "khanhhoa2": ("Khánh Hòa 2", "Khánh Hòa"),
+    "ninhthuan": ("Ninh Thuận", "Ninh Thuận"),
+    "binhthuan": ("Bình Thuận", "Bình Thuận"),
+    # ── ĐỊA PHƯƠNG — Tây Nguyên ──────────────────────────────────────
+    "kontum": ("Kon Tum", "Kon Tum"),
+    "gialai": ("Gia Lai", "Gia Lai"),
+    "daklak": ("Đắk Lắk", "Đắk Lắk"),
+    "daknong": ("Đắk Nông", "Đắk Nông"),
+    "lamdong1": ("Lâm Đồng 1", "Lâm Đồng"),
+    "lamdong2": ("Lâm Đồng 2", "Lâm Đồng"),
+    # ── ĐỊA PHƯƠNG — Miền Nam ────────────────────────────────────────
+    "binhphuoc": ("Bình Phước", "Bình Phước"),
+    "tayninh1": ("Tây Ninh", "Tây Ninh"),
+    "binhduong": ("Bình Dương", "Bình Dương"),
+    "dongnai1": ("Đồng Nai 1", "Đồng Nai"),
+    "dongnai2": ("Đồng Nai 2", "Đồng Nai"),
+    "baria": ("Bà Rịa - Vũng Tàu", "Bà Rịa - Vũng Tàu"),
+    "longan": ("Long An", "Long An"),
+    "tiengiang": ("Tiền Giang", "Tiền Giang"),
+    "bentre": ("Bến Tre", "Bến Tre"),
+    "dongthap1": ("Đồng Tháp 1", "Đồng Tháp"),
+    "dongthap2": ("Đồng Tháp 2", "Đồng Tháp"),
+    "vinhlong1hd": ("Vĩnh Long 1", "Vĩnh Long"),
+    "vinhlong2hd": ("Vĩnh Long 2", "Vĩnh Long"),
+    "vinhlong3hd": ("Vĩnh Long 3", "Vĩnh Long"),
+    "vinhlong4hd": ("Vĩnh Long 4", "Vĩnh Long"),
+    "vinhlong5hd": ("Vĩnh Long 5", "Vĩnh Long"),
+    "travinh": ("Trà Vinh", "Trà Vinh"),
+    "angiang1": ("An Giang 1", "An Giang"),
+    "angiang2": ("An Giang 2", "An Giang"),
+    "angiang3": ("An Giang 3", "An Giang"),
+    "kiengiang": ("Kiên Giang", "Kiên Giang"),
+    "cantho1": ("Cần Thơ 1", "Cần Thơ"),
+    "cantho2": ("Cần Thơ 2", "Cần Thơ"),
+    "cantho3": ("Cần Thơ 3", "Cần Thơ"),
+    "haugiang": ("Hậu Giang", "Hậu Giang"),
+    "soctrang": ("Sóc Trăng", "Sóc Trăng"),
+    "baclieu": ("Bạc Liêu", "Bạc Liêu"),
+    "camau": ("Cà Mau", "Cà Mau"),
+}
+
+TVG_ID_MAP: Final[dict[str, str]] = {
+    "vtv6": "vtv6hd",
+    "vtv10": "vtv10hd",
+    "htv1": "htv1hd",
+    "htv3": "htv3hd",
+    "htv4": "htv4hd",
+    "htvsport": "htvthethaohd",
+    "htvsports": "htvthethaohd",
+    "htvthethao": "htvthethaohd",
+    "htvccanhachd": "htvccanachd",
+    "htvcfamily": "htvcgiadinhhd",
+    "htvcfamilyhd": "htvcgiadinhhd",
+    "htvcmovies": "htvcphimhd",
+    "htvcmovieshd": "htvcphimhd",
+    "htvcwomen": "htvcphunuhd",
+    "htvcwomenhd": "htvcphunuhd",
+    "htvcthuanviet": "htvcthuanviethd",
+    "antv-hd": "antv",
+    "antvhd": "antv",
+    "qpvn-hd": "qpvn",
+    "qpvnhd": "qpvn",
+    "tayninhtv": "tayninh1",
+    "dongthap": "dongthap1",
+    "cantho": "cantho1",
+    "lamdong": "lamdong1",
+    "ltv": "laichau",
+    "thvl1hd": "vinhlong1hd",
+    "thvl1": "vinhlong1hd",
+    "thvl2hd": "vinhlong2hd",
+    "thvl2": "vinhlong2hd",
+    "thvl3hd": "vinhlong3hd",
+    "thvl3": "vinhlong3hd",
+    "thvl4hd": "vinhlong4hd",
+    "thvl4": "vinhlong4hd",
+    "thvl5hd": "vinhlong5hd",
+    "thvl5": "vinhlong5hd",
+}
+
+PROVINCE_MERGE_MAP: Final[dict[str, tuple[str, str]]] = {
     "hagiang": ("tuyenquang", "Tuyên Quang"),
     "tuyenquang": ("tuyenquang", "Tuyên Quang"),
     "laocai": ("laocai", "Lào Cai"),
@@ -153,7 +317,6 @@ PROVINCE_MERGE_MAP: dict[str, tuple[str, str]] = {
     "nghean": ("nghean", "Nghệ An"),
     "hatinh": ("hatinh", "Hà Tĩnh"),
 }
-
 LOCAL_MARKERS = tuple(PROVINCE_MERGE_MAP.keys())
 
 SPECIAL_MARKERS = (
@@ -167,30 +330,10 @@ JUNK_PATTERNS = (
     "sample", "xxx", "error", "placeholder",
 )
 
-CHANNEL_NAME_ALIASES: dict[str, str] = {
-    "htvsport": "HTV Thể Thao",
-    "htvsports": "HTV Thể Thao",
-    "htvthethao": "HTV Thể Thao",
-    "htvthethaohd": "HTV Thể Thao",
-    "htvcfamily": "HTVC Gia Đình",
-    "htvcfamilyhd": "HTVC Gia Đình",
-    "htvcgiadinh": "HTVC Gia Đình",
-    "htvcgiadinhhd": "HTVC Gia Đình",
-    "htvcmovies": "HTVC Phim",
-    "htvcmovieshd": "HTVC Phim",
-    "htvcphim": "HTVC Phim",
-    "htvcphimhd": "HTVC Phim",
-    "htvcwomen": "HTVC Phụ Nữ",
-    "htvcwomenhd": "HTVC Phụ Nữ",
-    "htvcphunu": "HTVC Phụ Nữ",
-    "htvcphunuhd": "HTVC Phụ Nữ",
-}
-
 QUALITY_RANK_UNKNOWN = 5
 
 _SPACE_RE = re.compile(r"\s+")
 _NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
-_EPG_SUFFIX_RE = re.compile(r"\.vn@(?:hd|sd|fhd|uhd)$", re.I)
 _EPG_ANY_SUFFIX_RE = re.compile(r"\.vn@.*$", re.I)
 _ID_QUAL_RE = re.compile(r"(?:[_-](?:hd|sd|fhd|uhd|720p|1080p))$", re.I)
 _ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
@@ -223,8 +366,6 @@ class Channel:
     group: str = "Khác"
     canon_key: str = ""
     latency_ms: float = 1e9
-    epg_name: str = ""
-    epg_key: str = ""
     stream_options: list[str] | None = None
     health_status: int = 1
     quality_rank: int = QUALITY_RANK_UNKNOWN
@@ -243,27 +384,55 @@ def strip_accents_key(value: Any) -> str:
     return _NON_ALNUM_RE.sub("", text)
 
 
-def _match_merged_province(key: str) -> tuple[str, str, str] | None:
-    """Trả (new_key, new_display_name, suffix_num) nếu khớp tỉnh cũ/mới."""
+def _strip_quality_suffix(value: str) -> str:
+    text = _PAREN_QUAL_RE.sub(" ", clean_text(value))
+    text = _BRACKET_QUAL_RE.sub(" ", text)
+    text = _GEO_RE.sub(" ", text)
+    return clean_text(_TRAIL_QUAL_RE.sub("", text))
+
+
+def normalize_tvg_id(raw_id: str) -> str:
+    clean = _ID_QUAL_RE.sub("", _EPG_ANY_SUFFIX_RE.sub("", clean_text(raw_id).casefold())).replace("-", "")
+    clean = strip_accents_key(clean)
+    return TVG_ID_MAP.get(clean, clean)
+
+
+def _lookup_channel_catalog(name: str, tvg_id: str = "") -> tuple[str, str, str] | None:
+    """Trả (canonical_id, display_name, group_label) nếu khớp _CHANNEL_DATA."""
+    candidates: list[str] = []
+    if tvg_id:
+        norm_id = normalize_tvg_id(tvg_id)
+        if norm_id:
+            candidates.append(norm_id)
+    if name:
+        name_key = normalize_tvg_id(_strip_quality_suffix(name))
+        if name_key and name_key not in candidates:
+            candidates.append(name_key)
+
+    for key in candidates:
+        entry = _CHANNEL_DATA.get(key)
+        if entry:
+            display_name, tag = entry
+            if tag == "VTV":
+                group = "VTV"
+            elif tag == "HTV":
+                group = "HTVC" if display_name.startswith("HTVC") else "HTV"
+            elif tag == "QDVN":
+                group = "Đặc biệt"
+            else:
+                group = "Địa phương"
+            return key, display_name, group
+    return None
+
+
+def _match_merged_province(key: str) -> tuple[str, str] | None:
     base = re.sub(r"(?:tv)?\d+$", "", key)
     suffix = re.search(r"(\d+)$", key)
     num = suffix.group(1) if suffix else ""
     for candidate in (key, base):
         if candidate in PROVINCE_MERGE_MAP:
-            new_key, new_name = PROVINCE_MERGE_MAP[candidate]
-            return new_key, new_name, num
-    return None
-
-
-def resolve_channel_alias(name: str, tvg_id: str = "") -> str | None:
-    for candidate in (name, tvg_id):
-        key = strip_accents_key(_strip_quality_suffix(candidate))
-        if key in CHANNEL_NAME_ALIASES:
-            return CHANNEL_NAME_ALIASES[key]
-        merged = _match_merged_province(key)
-        if merged:
-            _, new_name, num = merged
-            return f"{new_name} {num}" if num and num != "1" else new_name
+            new_key, _ = PROVINCE_MERGE_MAP[candidate]
+            return (f"{new_key}{num}" if num and num != "1" else new_key), new_key
     return None
 
 
@@ -329,43 +498,40 @@ def is_radio_channel(name: str, group: str = "") -> bool:
     return bool(_FM_RE.search(clean_text(name)))
 
 
-def _strip_quality_suffix(value: str) -> str:
-    text = _PAREN_QUAL_RE.sub(" ", clean_text(value))
-    text = _BRACKET_QUAL_RE.sub(" ", text)
-    text = _GEO_RE.sub(" ", text)
-    return clean_text(_TRAIL_QUAL_RE.sub("", text))
-
-
 def normalize_channel_key(name: str, tvg_id: str = "") -> str:
-    alias = resolve_channel_alias(name, tvg_id)
-    if alias:
-        return strip_accents_key(alias)
+    catalog = _lookup_channel_catalog(name, tvg_id)
+    if catalog:
+        canon_id, _, _ = catalog
+        merged = _match_merged_province(canon_id)
+        return merged[0] if merged else canon_id
 
-    clean_name = _strip_quality_suffix(name)
-    name_key = strip_accents_key(clean_name)
-    id_base = _ID_QUAL_RE.sub("", _EPG_ANY_SUFFIX_RE.sub("", clean_text(tvg_id)))
-    id_key = strip_accents_key(id_base)
-
-    if name_key:
+    name_key = normalize_tvg_id(_strip_quality_suffix(name))
+    id_key = normalize_tvg_id(tvg_id)
+    for key in (name_key, id_key):
+        if not key:
+            continue
         for pat in (
             r"(vtv\d{1,2})(?:hd|sd|fhd|uhd|4k|2k)?",
             r"(sctv\d{1,2})(?:hd|sd|fhd|uhd)?",
             r"(htv\d{1,2})(?:hd|sd|fhd|uhd)?",
         ):
-            m = re.fullmatch(pat, name_key)
+            m = re.fullmatch(pat, key)
             if m:
                 return m.group(1)
-        merged = _match_merged_province(name_key)
+        merged = _match_merged_province(key)
         if merged:
-            new_key, _, num = merged
-            return f"{new_key}{num}" if num and num != "1" else new_key
-        return name_key
-    return id_key
+            return merged[0]
+        return key
+    return ""
 
 
 def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
-    name_key = strip_accents_key(_strip_quality_suffix(name))
-    id_key = strip_accents_key(_EPG_ANY_SUFFIX_RE.sub("", clean_text(tvg_id)))
+    catalog = _lookup_channel_catalog(name, tvg_id)
+    if catalog:
+        return catalog[2]
+
+    name_key = normalize_tvg_id(_strip_quality_suffix(name))
+    id_key = normalize_tvg_id(tvg_id)
     combined = f"{id_key} {name_key}".strip()
     supplied_key = strip_accents_key(explicit)
 
@@ -381,7 +547,7 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
     if "radio" in combined:
         return "FM"
     if (
-        id_key in {"antv", "antvhd", "qpvn", "qpvnhd"}
+        id_key in {"antv", "qpvn"}
         or name_key in {"antv", "anninhtv", "anninhtruyenhinh", "qpvn", "quocphongvietnam"}
         or name_key.startswith(("anninhtv", "qpvn"))
     ):
@@ -408,6 +574,35 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
         return "Đặc biệt"
     canonical = {strip_accents_key(g): g for g in GROUP_ORDER}
     return canonical.get(supplied_key, "Đặc biệt")
+
+
+def normalize_channel(channel: Channel, dltivi_logo_index: dict[str, str]) -> Channel:
+    raw_id = normalize_tvg_id(channel.tvg_id)
+    catalog = _lookup_channel_catalog(channel.name, raw_id)
+    if catalog:
+        canon_id, display_name, group_label = catalog
+        channel.tvg_id = canon_id
+        channel.name = display_name
+        channel.group = group_label
+    else:
+        channel.tvg_id = raw_id or channel.tvg_id
+        channel.group = infer_group(channel.name, channel.tvg_id, channel.group)
+
+    dltivi_logo = ""
+    for candidate in (channel.tvg_id, raw_id, channel.name):
+        key = normalize_tvg_id(candidate)
+        if key and valid_http_url(dltivi_logo_index.get(key, "")):
+            dltivi_logo = dltivi_logo_index[key]
+            break
+    if channel.source == "dltivi" and valid_http_url(channel.logo):
+        dltivi_logo = channel.logo
+    if dltivi_logo:
+        channel.logo = dltivi_logo
+    elif not valid_http_url(channel.logo):
+        channel.logo = ""
+
+    channel.canon_key = normalize_channel_key(channel.name, channel.tvg_id)
+    return channel
 
 
 def is_ott_stream_url(*urls: str) -> bool:
@@ -561,138 +756,6 @@ def parse_ndl(text: str, source: str) -> list[Channel]:
                 quality_rank=infer_quality_rank(name, url),
             ))
     return out
-
-
-def _rows_from_json(obj: Any) -> list[dict[str, Any]]:
-    if isinstance(obj, list):
-        return [x for x in obj if isinstance(x, dict)]
-    if isinstance(obj, dict):
-        for key in ("data", "channels", "results", "items"):
-            value = obj.get(key)
-            if isinstance(value, list):
-                return [x for x in value if isinstance(x, dict)]
-            if isinstance(value, dict):
-                nested = _rows_from_json(value)
-                if nested:
-                    return nested
-    return []
-
-
-def epg_alias_key(value: Any) -> str:
-    text = _ID_QUAL_RE.sub("", _EPG_SUFFIX_RE.sub("", clean_text(value).casefold()))
-    return strip_accents_key(_strip_quality_suffix(text))
-
-
-def epg_alias_keys(value: Any) -> set[str]:
-    key = epg_alias_key(value)
-    if not key:
-        return set()
-    keys = {key}
-    raw = clean_text(value).casefold()
-    if (
-        key in {"antv", "anninhtv", "anninhtruyenhinh", "antvaninhtv", "antvanninhtv"}
-        or re.search(r"(?<![a-z0-9])antv(?![a-z0-9])", raw)
-        or "an ninh tv" in raw
-    ):
-        keys.add("antv")
-    merged = _match_merged_province(key)
-    if merged:
-        new_key, _, num = merged
-        keys.add(new_key)
-        if num:
-            keys.add(f"{new_key}{num}")
-    return keys
-
-
-def index_epg(obj: Any) -> dict[str, dict[str, str]]:
-    index: dict[str, dict[str, str]] = {}
-    for row in _rows_from_json(obj):
-        ident = clean_text(row.get("id"))
-        name = clean_text(row.get("name"))
-        logo = clean_text(row.get("logo"))
-        group = clean_text(row.get("group"))
-        record = {"id": ident, "name": name, "logo": logo, "group": group}
-        aliases = {ident, name}
-        metadata = row.get("metadata_sources") or []
-        if isinstance(metadata, list):
-            for item in metadata:
-                if isinstance(item, dict):
-                    provider_channel = clean_text(item.get("channel"))
-                    if provider_channel and not provider_channel.isdigit():
-                        aliases.add(provider_channel)
-        for candidate in aliases:
-            keys = epg_alias_keys(candidate)
-            semantic_key = normalize_channel_key(candidate, "")
-            if semantic_key:
-                keys.add(semantic_key)
-            for key in keys:
-                prev = index.get(key)
-                if prev is None or (not prev.get("logo") and logo):
-                    index[key] = record
-    return index
-
-
-def load_epg_cache() -> dict[str, dict[str, str]]:
-    if not EPG_CACHE_PATH.exists():
-        logging.warning("Không tìm thấy EPG JSON: %s", EPG_CACHE_PATH)
-        return {}
-    try:
-        obj = json.loads(EPG_CACHE_PATH.read_text(encoding="utf-8-sig"))
-        idx = index_epg(obj)
-        if not idx:
-            raise ValueError("JSON rỗng")
-        logging.info("Đọc EPG JSON: %s (%d alias)", EPG_CACHE_PATH, len(idx))
-        return idx
-    except Exception as exc:
-        logging.warning("Lỗi đọc EPG JSON %s: %s", EPG_CACHE_PATH, exc)
-        return {}
-
-
-def normalize_channel(
-    channel: Channel,
-    epg_index: dict[str, dict[str, str]],
-    dltivi_logo_index: dict[str, str],
-) -> Channel:
-    raw_id = clean_text(channel.tvg_id)
-    lookup_keys: list[str] = []
-    for candidate in (raw_id, channel.name):
-        for key in epg_alias_keys(candidate):
-            if key not in lookup_keys:
-                lookup_keys.append(key)
-    semantic_key = normalize_channel_key(channel.name, "")
-    if semantic_key and semantic_key not in lookup_keys:
-        lookup_keys.append(semantic_key)
-
-    epg = next((epg_index[key] for key in lookup_keys if key in epg_index), None)
-    epg_logo = ""
-    if epg:
-        channel.epg_key = epg_alias_key(epg.get("id", ""))
-        channel.epg_name = epg.get("name", "")
-        if channel.epg_name:
-            channel.name = channel.epg_name
-        if not raw_id and epg.get("id"):
-            channel.tvg_id = epg["id"]
-        if epg.get("group"):
-            channel.group = infer_group(channel.name, channel.tvg_id, epg["group"])
-        epg_logo = epg.get("logo", "")
-
-    alias_name = resolve_channel_alias(channel.name, channel.tvg_id)
-    if alias_name:
-        channel.name = alias_name
-
-    dltivi_logo = ""
-    for candidate in (raw_id, channel.name, channel.epg_key, channel.epg_name):
-        key = epg_alias_key(candidate)
-        if key and valid_http_url(dltivi_logo_index.get(key, "")):
-            dltivi_logo = dltivi_logo_index[key]
-            break
-    if channel.source == "dltivi" and valid_http_url(channel.logo):
-        dltivi_logo = channel.logo
-    channel.logo = dltivi_logo or (epg_logo if valid_http_url(epg_logo) else "")
-
-    channel.group = infer_group(channel.name, channel.tvg_id, channel.group)
-    channel.canon_key = normalize_channel_key(channel.epg_name or channel.name, channel.epg_key or channel.tvg_id)
-    return channel
 
 
 def stream_check_headers(channel: Channel, default_ua: str | None = None) -> dict[str, str]:
@@ -1006,8 +1069,6 @@ def _prefer_channel_record(old: Channel, new: Channel) -> Channel:
     new_logo = new.logo if new.source == "dltivi" and valid_http_url(new.logo) else ""
     winner, other = (new, old) if channel_rank(new) < channel_rank(old) else (old, new)
     winner.tvg_id = winner.tvg_id or other.tvg_id
-    winner.epg_key = winner.epg_key or other.epg_key
-    winner.epg_name = winner.epg_name or other.epg_name
     winner.canon_key = winner.canon_key or other.canon_key
     winner.group = winner.group if winner.group != "Khác" else other.group
     winner.logo = old_logo or new_logo or winner.logo or other.logo
@@ -1030,15 +1091,10 @@ def deduplicate_urls(channels: list[Channel]) -> list[Channel]:
 
 def _channel_identity_aliases(ch: Channel) -> set[str]:
     aliases = {"url:" + canonical_stream_url(ch.final_url or ch.url)}
-    name_key = normalize_channel_key(ch.epg_name or ch.name, "")
-    if name_key:
-        aliases.add("name:" + name_key)
-    if ch.epg_key:
-        aliases.add("epg:" + ch.epg_key)
+    if ch.canon_key:
+        aliases.add("canon:" + ch.canon_key)
     if ch.tvg_id:
-        id_key = epg_alias_key(ch.tvg_id)
-        if id_key:
-            aliases.add("id:" + id_key)
+        aliases.add("id:" + normalize_tvg_id(ch.tvg_id))
     return aliases
 
 
@@ -1129,7 +1185,6 @@ def write_m3u(channels: list[Channel], path: Path) -> None:
 
 async def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s", datefmt="%H:%M:%S")
-    epg_index = load_epg_cache()
 
     connector = aiohttp.TCPConnector(limit=100, ttl_dns_cache=300)
     timeout = aiohttp.ClientTimeout(total=SOURCE_TIMEOUT)
@@ -1156,12 +1211,12 @@ async def main() -> int:
         for ch in channels:
             if ch.source == "dltivi" and valid_http_url(ch.logo):
                 for alias in (ch.tvg_id, ch.name):
-                    key = epg_alias_key(alias)
+                    key = normalize_tvg_id(alias)
                     if key:
                         dltivi_logo_index.setdefault(key, ch.logo)
 
         channels = [
-            normalize_channel(ch, epg_index, dltivi_logo_index)
+            normalize_channel(ch, dltivi_logo_index)
             for ch in channels
             if not is_junk_channel(ch.name, ch.url) and not is_radio_channel(ch.name, ch.group)
         ]
