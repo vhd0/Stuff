@@ -26,15 +26,13 @@ SOURCES: dict[str, str] = {
     "vmttv": "https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/vmttv",
 }
 
-DEFAULT_EPG_XML_URLS = [
-    "https://epg.io.vn/epg.xml",
-    "http://lichphatsong.xyz/schedule/epg.xml",
-    "https://lichphatsong.io.vn/epg.xml",
-]
 EPG_XML_URLS = [
-    item.strip()
-    for item in os.getenv("EPG_XML_URLS", ",".join(DEFAULT_EPG_XML_URLS)).split(",")
-    if item.strip()
+    u.strip()
+    for u in os.getenv(
+        "EPG_XML_URLS",
+        "https://epg.io.vn/epg.xml,http://lichphatsong.xyz/schedule/epg.xml,https://lichphatsong.io.vn/epg.xml",
+    ).split(",")
+    if u.strip()
 ]
 EPG_CACHE_PATH = Path(os.getenv("EPG_CACHE_PATH", "m3u/epgiovn.json"))
 STREAM_CACHE_PATH = Path(os.getenv("STREAM_CACHE_PATH", "m3u/stream_cache.json"))
@@ -45,20 +43,23 @@ CHECK_TIMEOUT = float(os.getenv("CHECK_TIMEOUT", "10"))
 CHECK_CONCURRENCY = max(1, int(os.getenv("CHECK_CONCURRENCY", "40")))
 STREAM_CHECK = os.getenv("STREAM_CHECK", "true").strip().lower() not in {"0", "false", "no", "off"}
 STREAM_CACHE_TTL_SEC = max(0, int(os.getenv("STREAM_CACHE_TTL_SEC", "21600")))
+STREAM_CACHE_NEG_TTL_SEC = max(0, int(os.getenv("STREAM_CACHE_NEG_TTL_SEC", "900")))
 MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 MAX_REDIRECTS = 10
 
-USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/3.0)"
-DEFAULT_CHECK_USER_AGENTS = [
-    "OTT Navigator/1.7.5.2 (Linux;Android 14) ExoPlayerLib/2.19.1",
-    "ExoPlayerLib/2.19.1 (Linux;Android 14)",
-    "VLC/3.0.21 LibVLC/3.0.21",
-    "Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
-]
+USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/3.2)"
 CHECK_USER_AGENTS = [
-    value.strip()
-    for value in os.getenv("CHECK_USER_AGENTS", "||".join(DEFAULT_CHECK_USER_AGENTS)).split("||")
-    if value.strip()
+    v.strip()
+    for v in os.getenv(
+        "CHECK_USER_AGENTS",
+        "||".join([
+            "OTT Navigator/1.7.5.2 (Linux;Android 14) ExoPlayerLib/2.19.1",
+            "ExoPlayerLib/2.19.1 (Linux;Android 14)",
+            "VLC/3.0.21 LibVLC/3.0.21",
+            "Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+        ]),
+    ).split("||")
+    if v.strip()
 ]
 
 OTT_HOST_MARKERS = (
@@ -85,18 +86,76 @@ GROUP_TITLE_PREFIX = {
 }
 GENERIC_GROUPS = {"", "truyenhinh", "television", "general", "other", "khac", "unknown"}
 
-LOCAL_MARKERS = (
-    "angiang", "bacgiang", "baclieu", "bacninh", "bentre", "binhdinh",
-    "binhduong", "binhphuoc", "binhthuan", "camau", "cantho", "caobang",
-    "daklak", "daknong", "danang", "dienbien", "dongnai", "dongthap",
-    "gialai", "hagiang", "haiduong", "haiphong", "hanoi", "hatinh",
-    "haugiang", "hue", "hungyen", "khanhhoa", "kiengiang", "kontum",
-    "laichau", "lamdong", "laocai", "langson", "longan", "namdinh",
-    "nghean", "ninhbinh", "ninhthuan", "phutho", "phuyen", "quangbinh",
-    "quangnam", "quangngai", "quangninh", "quangtri", "soctrang", "sonla",
-    "thaibinh", "thainguyen", "thanhhoa", "tayninh", "tiengiang", "travinh",
-    "tuyenquang", "vinhlong", "yenbai",
-)
+# Bảng sáp nhập 34 tỉnh/thành: old_key -> (new_key, new_display_name)
+PROVINCE_MERGE_MAP: dict[str, tuple[str, str]] = {
+    "hagiang": ("tuyenquang", "Tuyên Quang"),
+    "tuyenquang": ("tuyenquang", "Tuyên Quang"),
+    "laocai": ("laocai", "Lào Cai"),
+    "yenbai": ("laocai", "Lào Cai"),
+    "backan": ("thainguyen", "Thái Nguyên"),
+    "thainguyen": ("thainguyen", "Thái Nguyên"),
+    "vinhphuc": ("phutho", "Phú Thọ"),
+    "hoabinh": ("phutho", "Phú Thọ"),
+    "phutho": ("phutho", "Phú Thọ"),
+    "bacgiang": ("bacninh", "Bắc Ninh"),
+    "bacninh": ("bacninh", "Bắc Ninh"),
+    "thaibinh": ("hungyen", "Hưng Yên"),
+    "hungyen": ("hungyen", "Hưng Yên"),
+    "haiduong": ("haiphong", "Hải Phòng"),
+    "haiphong": ("haiphong", "Hải Phòng"),
+    "hanam": ("ninhbinh", "Ninh Bình"),
+    "namdinh": ("ninhbinh", "Ninh Bình"),
+    "ninhbinh": ("ninhbinh", "Ninh Bình"),
+    "quangbinh": ("quangtri", "Quảng Trị"),
+    "quangtri": ("quangtri", "Quảng Trị"),
+    "quangnam": ("danang", "Đà Nẵng"),
+    "danang": ("danang", "Đà Nẵng"),
+    "kontum": ("quangngai", "Quảng Ngãi"),
+    "quangngai": ("quangngai", "Quảng Ngãi"),
+    "binhdinh": ("gialai", "Gia Lai"),
+    "gialai": ("gialai", "Gia Lai"),
+    "ninhthuan": ("khanhhoa", "Khánh Hòa"),
+    "khanhhoa": ("khanhhoa", "Khánh Hòa"),
+    "daknong": ("lamdong", "Lâm Đồng"),
+    "binhthuan": ("lamdong", "Lâm Đồng"),
+    "lamdong": ("lamdong", "Lâm Đồng"),
+    "phuyen": ("daklak", "Đắk Lắk"),
+    "daklak": ("daklak", "Đắk Lắk"),
+    "bariavungtau": ("hochiminh", "TP. Hồ Chí Minh"),
+    "binhduong": ("hochiminh", "TP. Hồ Chí Minh"),
+    "tphcm": ("hochiminh", "TP. Hồ Chí Minh"),
+    "hochiminh": ("hochiminh", "TP. Hồ Chí Minh"),
+    "binhphuoc": ("dongnai", "Đồng Nai"),
+    "dongnai": ("dongnai", "Đồng Nai"),
+    "longan": ("tayninh", "Tây Ninh"),
+    "tayninh": ("tayninh", "Tây Ninh"),
+    "soctrang": ("cantho", "Cần Thơ"),
+    "haugiang": ("cantho", "Cần Thơ"),
+    "cantho": ("cantho", "Cần Thơ"),
+    "bentre": ("vinhlong", "Vĩnh Long"),
+    "travinh": ("vinhlong", "Vĩnh Long"),
+    "vinhlong": ("vinhlong", "Vĩnh Long"),
+    "tiengiang": ("dongthap", "Đồng Tháp"),
+    "dongthap": ("dongthap", "Đồng Tháp"),
+    "baclieu": ("camau", "Cà Mau"),
+    "camau": ("camau", "Cà Mau"),
+    "kiengiang": ("angiang", "An Giang"),
+    "angiang": ("angiang", "An Giang"),
+    "hanoi": ("hanoi", "Hà Nội"),
+    "hue": ("hue", "Huế"),
+    "caobang": ("caobang", "Cao Bằng"),
+    "dienbien": ("dienbien", "Điện Biên"),
+    "laichau": ("laichau", "Lai Châu"),
+    "sonla": ("sonla", "Sơn La"),
+    "langson": ("langson", "Lạng Sơn"),
+    "quangninh": ("quangninh", "Quảng Ninh"),
+    "thanhhoa": ("thanhhoa", "Thanh Hóa"),
+    "nghean": ("nghean", "Nghệ An"),
+    "hatinh": ("hatinh", "Hà Tĩnh"),
+}
+
+LOCAL_MARKERS = tuple(PROVINCE_MERGE_MAP.keys())
+
 SPECIAL_MARKERS = (
     "boxhits", "musicbox", "hitv", "youtv", "tvb", "vietnamtoday",
     "vtvgo phim", "vtvgophim", "bibi", "cine", "golf", "infotv",
@@ -107,6 +166,25 @@ JUNK_PATTERNS = (
     "test", "backup", "demo", "offline", "undefined", "null",
     "sample", "xxx", "error", "placeholder",
 )
+
+CHANNEL_NAME_ALIASES: dict[str, str] = {
+    "htvsport": "HTV Thể Thao",
+    "htvsports": "HTV Thể Thao",
+    "htvthethao": "HTV Thể Thao",
+    "htvthethaohd": "HTV Thể Thao",
+    "htvcfamily": "HTVC Gia Đình",
+    "htvcfamilyhd": "HTVC Gia Đình",
+    "htvcgiadinh": "HTVC Gia Đình",
+    "htvcgiadinhhd": "HTVC Gia Đình",
+    "htvcmovies": "HTVC Phim",
+    "htvcmovieshd": "HTVC Phim",
+    "htvcphim": "HTVC Phim",
+    "htvcphimhd": "HTVC Phim",
+    "htvcwomen": "HTVC Phụ Nữ",
+    "htvcwomenhd": "HTVC Phụ Nữ",
+    "htvcphunu": "HTVC Phụ Nữ",
+    "htvcphunuhd": "HTVC Phụ Nữ",
+}
 
 QUALITY_RANK_UNKNOWN = 5
 
@@ -148,8 +226,8 @@ class Channel:
     epg_name: str = ""
     epg_key: str = ""
     stream_options: list[str] | None = None
-    health_status: int = 1  # 0 = verified alive
-    quality_rank: int = QUALITY_RANK_UNKNOWN  # 0=4K, 1=2K, 2=FHD, 3=HD, 4=SD, 5=unknown
+    health_status: int = 1
+    quality_rank: int = QUALITY_RANK_UNKNOWN
     final_url: str = ""
 
 
@@ -163,6 +241,30 @@ def strip_accents_key(value: Any) -> str:
     text = unicodedata.normalize("NFKD", clean_text(value).casefold()).replace("đ", "d")
     text = "".join(c for c in text if not unicodedata.combining(c))
     return _NON_ALNUM_RE.sub("", text)
+
+
+def _match_merged_province(key: str) -> tuple[str, str, str] | None:
+    """Trả (new_key, new_display_name, suffix_num) nếu khớp tỉnh cũ/mới."""
+    base = re.sub(r"(?:tv)?\d+$", "", key)
+    suffix = re.search(r"(\d+)$", key)
+    num = suffix.group(1) if suffix else ""
+    for candidate in (key, base):
+        if candidate in PROVINCE_MERGE_MAP:
+            new_key, new_name = PROVINCE_MERGE_MAP[candidate]
+            return new_key, new_name, num
+    return None
+
+
+def resolve_channel_alias(name: str, tvg_id: str = "") -> str | None:
+    for candidate in (name, tvg_id):
+        key = strip_accents_key(_strip_quality_suffix(candidate))
+        if key in CHANNEL_NAME_ALIASES:
+            return CHANNEL_NAME_ALIASES[key]
+        merged = _match_merged_province(key)
+        if merged:
+            _, new_name, num = merged
+            return f"{new_name} {num}" if num and num != "1" else new_name
+    return None
 
 
 def valid_http_url(value: Any) -> bool:
@@ -235,6 +337,10 @@ def _strip_quality_suffix(value: str) -> str:
 
 
 def normalize_channel_key(name: str, tvg_id: str = "") -> str:
+    alias = resolve_channel_alias(name, tvg_id)
+    if alias:
+        return strip_accents_key(alias)
+
     clean_name = _strip_quality_suffix(name)
     name_key = strip_accents_key(clean_name)
     id_base = _ID_QUAL_RE.sub("", _EPG_ANY_SUFFIX_RE.sub("", clean_text(tvg_id)))
@@ -249,14 +355,10 @@ def normalize_channel_key(name: str, tvg_id: str = "") -> str:
             m = re.fullmatch(pat, name_key)
             if m:
                 return m.group(1)
-        local = re.fullmatch(r"(.+?)(?:tv)?(\d+)", name_key)
-        if local and local.group(2) == "1":
-            base = local.group(1)
-            if any(marker in base for marker in LOCAL_MARKERS):
-                return base
-        local_tv = re.fullmatch(r"(.+?)tv(\d+)", name_key)
-        if local_tv and any(marker in local_tv.group(1) for marker in LOCAL_MARKERS):
-            return local_tv.group(1) + local_tv.group(2)
+        merged = _match_merged_province(name_key)
+        if merged:
+            new_key, _, num = merged
+            return f"{new_key}{num}" if num and num != "1" else new_key
         return name_key
     return id_key
 
@@ -272,8 +374,7 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
         "quocte": "Quốc Tế", "international": "Quốc Tế",
         "internationaltv": "Quốc Tế", "internationalchannels": "Quốc Tế",
         "diaphuong": "Địa phương", "local": "Địa phương", "localtv": "Địa phương",
-        "sctv": "SCTV",
-        "fm": "FM", "radio": "FM", "radiofm": "FM",
+        "sctv": "SCTV", "fm": "FM", "radio": "FM", "radiofm": "FM",
     }
     if supplied_key in direct:
         return direct[supplied_key]
@@ -325,10 +426,9 @@ def is_ott_stream_url(*urls: str) -> bool:
 
 
 def channel_rank(channel: Channel) -> tuple[int, int, int, float]:
-    ott_rank = 0 if is_ott_stream_url(channel.final_url, channel.url) else 1
     return (
         channel.quality_rank,
-        ott_rank,
+        0 if is_ott_stream_url(channel.final_url, channel.url) else 1,
         channel.health_status,
         channel.latency_ms,
     )
@@ -355,8 +455,7 @@ async def fetch_text(session: aiohttp.ClientSession, url: str) -> str:
                 max_redirects=MAX_REDIRECTS,
             ) as resp:
                 resp.raise_for_status()
-                raw = await resp.read()
-                return raw.decode("utf-8-sig", errors="replace")
+                return (await resp.read()).decode("utf-8-sig", errors="replace")
         except (aiohttp.ClientError, asyncio.TimeoutError, aiohttp.TooManyRedirects) as exc:
             last_error = exc
             if attempt < MAX_RETRIES:
@@ -496,9 +595,12 @@ def epg_alias_keys(value: Any) -> set[str]:
         or "an ninh tv" in raw
     ):
         keys.add("antv")
-    for marker in LOCAL_MARKERS:
-        if key in {f"{marker}tv", f"{marker}tv1", f"{marker}1tv", f"{marker}1"}:
-            keys.add(marker)
+    merged = _match_merged_province(key)
+    if merged:
+        new_key, _, num = merged
+        keys.add(new_key)
+        if num:
+            keys.add(f"{new_key}{num}")
     return keys
 
 
@@ -574,6 +676,10 @@ def normalize_channel(
             channel.group = infer_group(channel.name, channel.tvg_id, epg["group"])
         epg_logo = epg.get("logo", "")
 
+    alias_name = resolve_channel_alias(channel.name, channel.tvg_id)
+    if alias_name:
+        channel.name = alias_name
+
     dltivi_logo = ""
     for candidate in (raw_id, channel.name, channel.epg_key, channel.epg_name):
         key = epg_alias_key(candidate)
@@ -640,7 +746,7 @@ def canonical_stream_url(value: str) -> str:
 
 
 def load_stream_cache(now: float) -> dict[str, dict[str, Any]]:
-    if STREAM_CACHE_TTL_SEC <= 0 or not STREAM_CACHE_PATH.exists():
+    if (STREAM_CACHE_TTL_SEC <= 0 and STREAM_CACHE_NEG_TTL_SEC <= 0) or not STREAM_CACHE_PATH.exists():
         return {}
     try:
         raw = json.loads(STREAM_CACHE_PATH.read_text(encoding="utf-8"))
@@ -651,7 +757,8 @@ def load_stream_cache(now: float) -> dict[str, dict[str, Any]]:
             if not isinstance(entry, dict):
                 continue
             ts = float(entry.get("ts", 0))
-            if now - ts <= STREAM_CACHE_TTL_SEC:
+            ttl = STREAM_CACHE_TTL_SEC if entry.get("alive") else STREAM_CACHE_NEG_TTL_SEC
+            if ttl > 0 and (now - ts) <= ttl:
                 valid[k] = entry
         return valid
     except Exception as exc:
@@ -660,7 +767,7 @@ def load_stream_cache(now: float) -> dict[str, dict[str, Any]]:
 
 
 def save_stream_cache(cache: dict[str, dict[str, Any]]) -> None:
-    if STREAM_CACHE_TTL_SEC <= 0:
+    if STREAM_CACHE_TTL_SEC <= 0 and STREAM_CACHE_NEG_TTL_SEC <= 0:
         return
     try:
         STREAM_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -699,7 +806,7 @@ def _is_json_error_payload(chunk: bytes) -> bool:
     return False
 
 
-def _pick_best_hls_variant(master_text: str, base_url: str) -> tuple[str, int]:
+def _rank_hls_variants(master_text: str, base_url: str) -> list[tuple[int, str]]:
     lines = [ln.strip() for ln in master_text.splitlines() if ln.strip()]
     variants: list[tuple[int, int, int, str]] = []
     pending_q = QUALITY_RANK_UNKNOWN
@@ -713,15 +820,12 @@ def _pick_best_hls_variant(master_text: str, base_url: str) -> tuple[str, int]:
             pending_q = quality_rank_from_height(height) if height else QUALITY_RANK_UNKNOWN
             pending_bw = int(bw.group(1)) if bw else 0
         elif not line.startswith("#"):
-            target = urljoin(base_url, line)
-            variants.append((pending_q, -pending_bw, len(variants), target))
+            variants.append((pending_q, -pending_bw, len(variants), urljoin(base_url, line)))
             pending_q = QUALITY_RANK_UNKNOWN
             pending_bw = 0
 
-    if not variants:
-        return base_url, QUALITY_RANK_UNKNOWN
     variants.sort(key=lambda item: (item[0], item[1], item[2]))
-    return variants[0][3], variants[0][0]
+    return [(q, u) for q, _, _, u in variants]
 
 
 def _extract_hls_segment_url(media_text: str, base_url: str) -> str | None:
@@ -741,10 +845,8 @@ def _extract_hls_segment_url(media_text: str, base_url: str) -> str | None:
 def _pick_best_dash_variant(mpd_text: str, base_url: str) -> tuple[str, int]:
     heights = [int(h) for h in _MPD_REP_HEIGHT_RE.findall(mpd_text)]
     best_q = quality_rank_from_height(max(heights)) if heights else QUALITY_RANK_UNKNOWN
-
     base_match = _MPD_BASE_URL_RE.search(mpd_text)
     base_target = urljoin(base_url, base_match.group(1).strip()) if base_match else base_url
-
     seg_match = _MPD_SEG_TEMPLATE_RE.search(mpd_text)
     if seg_match:
         init_tpl = seg_match.group(1) or seg_match.group(2)
@@ -754,15 +856,16 @@ def _pick_best_dash_variant(mpd_text: str, base_url: str) -> tuple[str, int]:
     return base_target, best_q
 
 
-async def _fetch_range(
+async def _fetch_payload(
     session: aiohttp.ClientSession,
     url: str,
     headers: dict[str, str],
     timeout: aiohttp.ClientTimeout,
-    range_bytes: str = "0-65535",
+    range_bytes: str | None = "0-65535",
 ) -> tuple[int, str, str, bytes]:
     req_headers = dict(headers)
-    req_headers["Range"] = f"bytes={range_bytes}"
+    if range_bytes:
+        req_headers["Range"] = f"bytes={range_bytes}"
     async with session.get(
         url,
         headers=req_headers,
@@ -773,6 +876,21 @@ async def _fetch_range(
         ct = resp.headers.get("Content-Type", "").lower().split(";", 1)[0].strip()
         body = await resp.content.read(65536)
         return resp.status, str(resp.url), ct, body
+
+
+async def _fetch_with_range_fallback(
+    session: aiohttp.ClientSession,
+    url: str,
+    headers: dict[str, str],
+    timeout: aiohttp.ClientTimeout,
+    range_bytes: str = "0-65535",
+) -> tuple[int, str, str, bytes]:
+    status, final_url, ct, body = await _fetch_payload(session, url, headers, timeout, range_bytes)
+    if status in (403, 416) or (status in (200, 206) and not body):
+        status2, final_url2, ct2, body2 = await _fetch_payload(session, url, headers, timeout, None)
+        if status2 in (200, 206) and body2:
+            return status2, final_url2, ct2, body2
+    return status, final_url, ct, body
 
 
 async def probe_stream(
@@ -789,7 +907,7 @@ async def probe_stream(
             headers = stream_check_headers(channel, ua)
             start = time.perf_counter()
             try:
-                status, final_url, ct, chunk = await _fetch_range(session, channel.url, headers, timeout)
+                status, final_url, ct, chunk = await _fetch_with_range_fallback(session, channel.url, headers, timeout)
                 if status in (404, 410) or status not in (200, 206):
                     continue
                 if not chunk or _is_html_payload(ct, chunk) or _is_json_error_payload(chunk):
@@ -799,45 +917,40 @@ async def probe_stream(
                 best_q = channel.quality_rank
 
                 if "#EXTM3U" in text_sample and "#EXT-X-STREAM-INF" in text_sample:
-                    variant_url, var_q = _pick_best_hls_variant(text_sample, final_url)
-                    if var_q != QUALITY_RANK_UNKNOWN:
-                        best_q = var_q
-                    v_status, v_final, v_ct, v_chunk = await _fetch_range(session, variant_url, headers, timeout)
-                    if v_status not in (200, 206) or not v_chunk or _is_html_payload(v_ct, v_chunk):
-                        continue
-                    v_text = v_chunk.decode("utf-8-sig", errors="ignore")
-                    seg_url = _extract_hls_segment_url(v_text, v_final)
-                    if not seg_url:
-                        continue
-                    s_status, _, s_ct, s_chunk = await _fetch_range(session, seg_url, headers, timeout, "0-8191")
-                    if s_status not in (200, 206) or not s_chunk or _is_html_payload(s_ct, s_chunk):
-                        continue
-                    latency = (time.perf_counter() - start) * 1000
-                    return True, best_q, final_url, latency
+                    for var_q, variant_url in _rank_hls_variants(text_sample, final_url):
+                        v_status, v_final, v_ct, v_chunk = await _fetch_with_range_fallback(session, variant_url, headers, timeout)
+                        if v_status not in (200, 206) or not v_chunk or _is_html_payload(v_ct, v_chunk):
+                            continue
+                        seg_url = _extract_hls_segment_url(v_chunk.decode("utf-8-sig", errors="ignore"), v_final)
+                        if not seg_url:
+                            continue
+                        s_status, _, s_ct, s_chunk = await _fetch_with_range_fallback(session, seg_url, headers, timeout, "0-8191")
+                        if s_status not in (200, 206) or not s_chunk or _is_html_payload(s_ct, s_chunk):
+                            continue
+                        q = var_q if var_q != QUALITY_RANK_UNKNOWN else best_q
+                        return True, q, final_url, (time.perf_counter() - start) * 1000
+                    continue
 
                 if "#EXTM3U" in text_sample:
                     seg_url = _extract_hls_segment_url(text_sample, final_url)
                     if not seg_url:
                         continue
-                    s_status, _, s_ct, s_chunk = await _fetch_range(session, seg_url, headers, timeout, "0-8191")
+                    s_status, _, s_ct, s_chunk = await _fetch_with_range_fallback(session, seg_url, headers, timeout, "0-8191")
                     if s_status not in (200, 206) or not s_chunk or _is_html_payload(s_ct, s_chunk):
                         continue
-                    latency = (time.perf_counter() - start) * 1000
-                    return True, best_q, final_url, latency
+                    return True, best_q, final_url, (time.perf_counter() - start) * 1000
 
                 if "dash+xml" in ct or "<mpd" in text_sample.lower() or final_url.casefold().endswith(".mpd"):
                     seg_url, mpd_q = _pick_best_dash_variant(text_sample, final_url)
                     if mpd_q != QUALITY_RANK_UNKNOWN:
                         best_q = mpd_q
                     if seg_url != final_url:
-                        s_status, _, s_ct, s_chunk = await _fetch_range(session, seg_url, headers, timeout, "0-8191")
+                        s_status, _, s_ct, s_chunk = await _fetch_with_range_fallback(session, seg_url, headers, timeout, "0-8191")
                         if s_status not in (200, 206) or not s_chunk or _is_html_payload(s_ct, s_chunk):
                             continue
-                    latency = (time.perf_counter() - start) * 1000
-                    return True, best_q, final_url, latency
+                    return True, best_q, final_url, (time.perf_counter() - start) * 1000
 
-                latency = (time.perf_counter() - start) * 1000
-                return True, best_q, final_url, latency
+                return True, best_q, final_url, (time.perf_counter() - start) * 1000
             except (aiohttp.ClientError, asyncio.TimeoutError, aiohttp.TooManyRedirects, ValueError):
                 continue
 
