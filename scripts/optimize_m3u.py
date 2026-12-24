@@ -46,7 +46,7 @@ STREAM_CACHE_NEG_TTL_SEC = max(0, int(os.getenv("STREAM_CACHE_NEG_TTL_SEC", "900
 MAX_RETRIES = max(0, int(os.getenv("MAX_RETRIES", "2")))
 MAX_REDIRECTS = 10
 
-USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/4.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; IPTVPlaylistBuilder/4.1)"
 CHECK_USER_AGENTS = [
     v.strip()
     for v in os.getenv(
@@ -85,15 +85,12 @@ GROUP_TITLE_PREFIX = {
 }
 GENERIC_GROUPS = {"", "truyenhinh", "television", "general", "other", "khac", "unknown"}
 
-# ──────────────────────────────────────────────────────────────────────
-# DỮ LIỆU KÊNH: tvg-id → (tên hiển thị, nhóm/tỉnh)
-#
-# Giá trị (display_name, tag):
-#   tag = "VTV" | "HTV" | "QDVN"  → nhóm tương ứng
-#   tag = <tên tỉnh>               → nhóm "Địa phương"
-# ──────────────────────────────────────────────────────────────────────
+INTERNATIONAL_IDS: Final[frozenset[str]] = frozenset({
+    "boxhits", "musicbox", "tvb", "tvbvietnam",
+})
+
 _CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
-    # ── VTV ──────────────────────────────────────────────────────────
+    # VTV
     "vtv1hd": ("VTV1", "VTV"),
     "vtv2hd": ("VTV2", "VTV"),
     "vtv3hd": ("VTV3", "VTV"),
@@ -106,8 +103,7 @@ _CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
     "vtv8hd": ("VTV8", "VTV"),
     "vtv9hd": ("VTV9", "VTV"),
     "vtv10hd": ("VTV10", "VTV"),
-    "vietnamtoday": ("Vietnam Today", "VTV"),
-    # ── HTV / HTVC ───────────────────────────────────────────────────
+    # HTV / HTVC
     "htv1hd": ("HTV1", "HTV"),
     "htv2hd": ("HTV2", "HTV"),
     "htv3hd": ("HTV3", "HTV"),
@@ -123,10 +119,11 @@ _CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
     "htvcphunuhd": ("HTVC Phụ Nữ", "HTV"),
     "htvcthuanviethd": ("HTVC Thuần Việt", "HTV"),
     "htvcplushd": ("HTVC+", "HTV"),
-    # ── QUỐC PHÒNG / AN NINH ─────────────────────────────────────────
+    # Quốc phòng / An ninh / Đặc biệt
     "antv": ("ANTV", "QDVN"),
     "qpvn": ("QPVN", "QDVN"),
-    # ── ĐỊA PHƯƠNG — Miền Bắc ────────────────────────────────────────
+    "vietnamtoday": ("Vietnam Today", "QDVN"),
+    # Địa phương — Miền Bắc
     "hagiang": ("Hà Giang", "Hà Giang"),
     "tuyenquang": ("Tuyên Quang", "Tuyên Quang"),
     "caobang": ("Cao Bằng", "Cao Bằng"),
@@ -156,7 +153,7 @@ _CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
     "namdinh": ("Nam Định", "Nam Định"),
     "hanam": ("Hà Nam", "Hà Nam"),
     "ninhbinh": ("Ninh Bình", "Ninh Bình"),
-    # ── ĐỊA PHƯƠNG — Miền Trung ──────────────────────────────────────
+    # Địa phương — Miền Trung
     "thanhhoa": ("Thanh Hóa", "Thanh Hóa"),
     "nghean": ("Nghệ An", "Nghệ An"),
     "hatinh": ("Hà Tĩnh", "Hà Tĩnh"),
@@ -175,14 +172,14 @@ _CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
     "khanhhoa2": ("Khánh Hòa 2", "Khánh Hòa"),
     "ninhthuan": ("Ninh Thuận", "Ninh Thuận"),
     "binhthuan": ("Bình Thuận", "Bình Thuận"),
-    # ── ĐỊA PHƯƠNG — Tây Nguyên ──────────────────────────────────────
+    # Địa phương — Tây Nguyên
     "kontum": ("Kon Tum", "Kon Tum"),
     "gialai": ("Gia Lai", "Gia Lai"),
     "daklak": ("Đắk Lắk", "Đắk Lắk"),
     "daknong": ("Đắk Nông", "Đắk Nông"),
     "lamdong1": ("Lâm Đồng 1", "Lâm Đồng"),
     "lamdong2": ("Lâm Đồng 2", "Lâm Đồng"),
-    # ── ĐỊA PHƯƠNG — Miền Nam ────────────────────────────────────────
+    # Địa phương — Miền Nam
     "binhphuoc": ("Bình Phước", "Bình Phước"),
     "tayninh1": ("Tây Ninh", "Tây Ninh"),
     "binhduong": ("Bình Dương", "Bình Dương"),
@@ -214,11 +211,16 @@ _CHANNEL_DATA: Final[dict[str, tuple[str, str]]] = {
 }
 
 TVG_ID_MAP: Final[dict[str, str]] = {
+    "vtv5taynambo": "vtv5hdtnb",
+    "vtv5taynguyen": "vtv5hdtn",
     "vtv6": "vtv6hd",
     "vtv10": "vtv10hd",
     "htv1": "htv1hd",
+    "htv2": "htv2hd",
     "htv3": "htv3hd",
     "htv4": "htv4hd",
+    "htv7": "htv7hd",
+    "htv9": "htv9hd",
     "htvsport": "htvthethaohd",
     "htvsports": "htvthethaohd",
     "htvthethao": "htvthethaohd",
@@ -230,15 +232,29 @@ TVG_ID_MAP: Final[dict[str, str]] = {
     "htvcwomen": "htvcphunuhd",
     "htvcwomenhd": "htvcphunuhd",
     "htvcthuanviet": "htvcthuanviethd",
-    "antv-hd": "antv",
     "antvhd": "antv",
-    "qpvn-hd": "qpvn",
     "qpvnhd": "qpvn",
     "tayninhtv": "tayninh1",
     "dongthap": "dongthap1",
     "cantho": "cantho1",
     "lamdong": "lamdong1",
     "ltv": "laichau",
+    "binhthuantv": "lamdong2",
+    "camautv": "camau",
+    "canthotv": "cantho1",
+    "canthotv2": "cantho2",
+    "canthotv3": "cantho3",
+    "daklaktv": "daklak",
+    "dienbientv": "dienbien",
+    "langsontv": "langson",
+    "laocaitv": "laocai",
+    "ngheantv": "nghean",
+    "thainguyentv": "thainguyen",
+    "vinhlongtv1": "vinhlong1hd",
+    "vinhlongtv2": "vinhlong2hd",
+    "vinhlongtv3": "vinhlong3hd",
+    "vinhlongtv4": "vinhlong4hd",
+    "vinhlongtv5": "vinhlong5hd",
     "thvl1hd": "vinhlong1hd",
     "thvl1": "vinhlong1hd",
     "thvl2hd": "vinhlong2hd",
@@ -320,7 +336,6 @@ PROVINCE_MERGE_MAP: Final[dict[str, tuple[str, str]]] = {
 LOCAL_MARKERS = tuple(PROVINCE_MERGE_MAP.keys())
 
 SPECIAL_MARKERS = (
-    "boxhits", "musicbox", "hitv", "youtv", "tvb", "vietnamtoday",
     "vtvgo phim", "vtvgophim", "bibi", "cine", "golf", "infotv",
     "kids", "onlife", "onmovies", "onmusic", "o2tv", "phimviet",
     "sports", "style", "trending", "vfamily", "viedramas", "giaitri",
@@ -394,11 +409,11 @@ def _strip_quality_suffix(value: str) -> str:
 def normalize_tvg_id(raw_id: str) -> str:
     clean = _ID_QUAL_RE.sub("", _EPG_ANY_SUFFIX_RE.sub("", clean_text(raw_id).casefold())).replace("-", "")
     clean = strip_accents_key(clean)
+    clean = clean.replace("taynambo", "tnb").replace("taynguyen", "tn")
     return TVG_ID_MAP.get(clean, clean)
 
 
 def _lookup_channel_catalog(name: str, tvg_id: str = "") -> tuple[str, str, str] | None:
-    """Trả (canonical_id, display_name, group_label) nếu khớp _CHANNEL_DATA."""
     candidates: list[str] = []
     if tvg_id:
         norm_id = normalize_tvg_id(tvg_id)
@@ -498,6 +513,14 @@ def is_radio_channel(name: str, group: str = "") -> bool:
     return bool(_FM_RE.search(clean_text(name)))
 
 
+def _semantic_dedup_key(name: str, tvg_id: str = "") -> str:
+    key = normalize_channel_key(name, tvg_id)
+    key = re.sub(r"(?:hd|sd|fhd|uhd|4k|2k)$", "", key)
+    key = re.sub(r"tv(?=\d|$)", "", key)
+    key = key.replace("taynambo", "tnb").replace("taynguyen", "tn")
+    return key
+
+
 def normalize_channel_key(name: str, tvg_id: str = "") -> str:
     catalog = _lookup_channel_catalog(name, tvg_id)
     if catalog:
@@ -535,6 +558,11 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
     combined = f"{id_key} {name_key}".strip()
     supplied_key = strip_accents_key(explicit)
 
+    if id_key in INTERNATIONAL_IDS or any(
+        m in combined for m in ("boxhits", "musicbox", "tvb", "tvbvietnam")
+    ):
+        return "Quốc Tế"
+
     direct = {
         "vtvcab": "VTVCab ON", "vtvcabon": "VTVCab ON", "vtvcabtv": "VTVCab ON",
         "quocte": "Quốc Tế", "international": "Quốc Tế",
@@ -547,8 +575,8 @@ def infer_group(name: str, tvg_id: str = "", explicit: str = "") -> str:
     if "radio" in combined:
         return "FM"
     if (
-        id_key in {"antv", "qpvn"}
-        or name_key in {"antv", "anninhtv", "anninhtruyenhinh", "qpvn", "quocphongvietnam"}
+        id_key in {"antv", "qpvn", "vietnamtoday"}
+        or name_key in {"antv", "anninhtv", "anninhtruyenhinh", "qpvn", "quocphongvietnam", "vietnamtoday"}
         or name_key.startswith(("anninhtv", "qpvn"))
     ):
         return "Đặc biệt"
@@ -1091,10 +1119,11 @@ def deduplicate_urls(channels: list[Channel]) -> list[Channel]:
 
 def _channel_identity_aliases(ch: Channel) -> set[str]:
     aliases = {"url:" + canonical_stream_url(ch.final_url or ch.url)}
+    semantic = _semantic_dedup_key(ch.name, ch.tvg_id)
+    if semantic:
+        aliases.add("sem:" + semantic)
     if ch.canon_key:
-        aliases.add("canon:" + ch.canon_key)
-    if ch.tvg_id:
-        aliases.add("id:" + normalize_tvg_id(ch.tvg_id))
+        aliases.add("canon:" + _semantic_dedup_key(ch.canon_key, ""))
     return aliases
 
 
