@@ -2760,6 +2760,21 @@ def sort_entries(entries: List[M3UEntry]) -> List[M3UEntry]:
         entries,
         key=lambda entry: (
             GROUP_ORDER.get(entry.canonical_group, 999),
+            (
+                1
+                if entry.canonical_group == FINAL_GROUPS["VTV"]
+                and any(
+                    compact(value) == "vietnamtoday"
+                    for value in (
+                        entry.canonical_id,
+                        entry.canonical_name,
+                        entry.tvg_id,
+                        entry.tvg_name,
+                        entry.original_name,
+                    )
+                )
+                else 0
+            ),
             natural_key(
                 entry.canonical_name
                 or entry.tvg_name
