@@ -10,8 +10,8 @@ channels:
   vtv3: {name: VTV3, provider: VTV, group: VTV, aliases: [VTV3, VTV 3, VTV3 HD, VTV3.vn, VTV3.vn@HD, VTV3HD]}
   vtv4: {name: VTV4, provider: VTV, group: VTV, aliases: [VTV4, VTV 4, VTV4 HD, VTV4.vn, VTV4.vn@HD, VTV4HD]}
   vtv5: {name: VTV5, provider: VTV, group: VTV, aliases: [VTV5, VTV 5, VTV5 HD, VTV5.vn, VTV5.vn@HD, VTV5HD]}
-  vtv5tnb: {name: VTV5 Tây Nam Bộ, provider: VTV, group: VTV, aliases: [VTV5 Tây Nam Bộ, VTV5 Tay Nam Bo, VTV5 TNB, VTV5TNB]}
-  vtv5tn: {name: VTV5 Tây Nguyên, provider: VTV, group: VTV, aliases: [VTV5 Tây Nguyên, VTV5 Tay Nguyen, VTV5 TN, VTV5TN]}
+  vtv5tnb: {name: VTV5 Tây Nam Bộ, provider: VTV, group: VTV, aliases: [VTV5 Tây Nam Bộ, VTV5 Tay Nam Bo, VTV5 TNB, VTV5TNB, vtv5hdtnb, VTV5TayNamBo.vn@HD]}
+  vtv5tn: {name: VTV5 Tây Nguyên, provider: VTV, group: VTV, aliases: [VTV5 Tây Nguyên, VTV5 Tay Nguyen, VTV5 TN, VTV5TN, vtv5hdtn, VTV5TayNguyen.vn@HD]}
   vtv6: {name: VTV6, provider: VTV, group: VTV, aliases: [VTV6, VTV 6, VTV6 HD, VTV6.vn, VTV6HD]}
   vtv7: {name: VTV7, provider: VTV, group: VTV, aliases: [VTV7, VTV 7, VTV7 HD, VTV7.vn, VTV7HD]}
   vtv8: {name: VTV8, provider: VTV, group: VTV, aliases: [VTV8, VTV 8, VTV8 HD, VTV8.vn, VTV8HD]}
@@ -25,14 +25,116 @@ channels:
   htv9: {name: HTV9, provider: HTV, group: HTV, aliases: [HTV9, HTV 9, HTV9 HD, HTV9.vn, HTV9HD]}
   qpvn: {name: QPVN, provider: QPVN, group: THIET_YEU, aliases: [QPVN, QPVN HD, Quốc phòng Việt Nam, Quoc phong Viet Nam]}
   antv: {name: ANTV, provider: ANTV, group: THIET_YEU, aliases: [ANTV, ANTV HD, An Ninh TV, AnNinhTV]}
-  on_sports: {name: ON Sports, provider: VTVCAB, group: VTVCAB, vtvcab_number: 3, aliases: [ON Sports, ON Sports HD, VTVcab 3, VTVcab3]}
+  on_sports: {name: ON Sports, provider: VTVCAB, group: VTVCAB, vtvcab_number: 3, aliases: [ON Sports, ON Sports HD, On Sports 50fps, VTVcab 3, VTVcab3]}
   on_sports_plus: {name: ON Sports+, provider: VTVCAB, group: VTVCAB, vtvcab_number: 6, aliases: [ON Sports+, ON Sports Plus, VTVcab 6, VTVcab6]}
-  on_football: {name: ON Football, provider: VTVCAB, group: VTVCAB, vtvcab_number: 16, aliases: [ON Football, ON Football HD, VTVcab 16, VTVcab16]}
-  on_sports_news: {name: ON Sports News, provider: VTVCAB, group: VTVCAB, vtvcab_number: 18, aliases: [ON Sports News, VTVcab 18, VTVcab18]}
+  on_football: {name: ON Football, provider: VTVCAB, group: VTVCAB, vtvcab_number: 16, aliases: [ON Football, ON Football HD, On Football 50fps, VTVcab 16, VTVcab16]}
+  on_sports_news: {name: ON Sports News, provider: VTVCAB, group: VTVCAB, vtvcab_number: 18, aliases: [ON Sports News, On Sports News 50fps, VTVcab 18, VTVcab18]}
   on_golf: {name: ON Golf, provider: VTVCAB, group: VTVCAB, vtvcab_number: 23, aliases: [ON Golf, VTVcab 23, VTVcab23]}
-  on_movies: {name: ON Movies, provider: VTVCAB, group: VTVCAB, aliases: [ON Movies, ON Movies HD, VTVcab Movies]}
+  on_movies: {name: ON Movies, provider: VTVCAB, group: VTVCAB, aliases: [ON Movies, ON Movies HD, On Movies - You TV, VTVcab Movies]}
   on_kids: {name: ON Kids, provider: VTVCAB, group: VTVCAB, aliases: [ON Kids, ON Kids HD, VTVcab Kids]}
   on_music: {name: ON Music, provider: VTVCAB, group: VTVCAB, aliases: [ON Music, ON Music HD]}
   tv360_su_kien: {name: TV360 Sự kiện, provider: TV360, group: SU_KIEN, aliases: [TV360 Sự kiện, TV360 Su Kien, TV360 Event, TV360 Events]}
   fpt_su_kien: {name: FPT Sự kiện, provider: FPT, group: SU_KIEN, aliases: [FPT Sự kiện, FPT Su Kien, FPT Play Sự kiện, FPT Event, FPT Events]}
   vtvprime: {name: VTVPrime, provider: VTVPrime, group: SU_KIEN, aliases: [VTVPrime, VTV Prime, VTVPrime HD]}
+  vietnam_today: {name: Vietnam Today, provider: VTV, group: VTV, aliases: [Vietnam Today, VietNam Today, VietnamToday.vn@HD, vietnamtoday]}
+  htv5: {name: HTV5, provider: HTV, group: HTV, aliases: [HTV5, HTV5 - B Channel, HTV5 Bchannel, B Channel, Bchannel.vn]}
+  htv_sports: {name: HTV Thể Thao, provider: HTV, group: HTV, aliases: [HTV Thể Thao, HTV Thể Thao HD, HTV Sports, HTVSports.vn@SD, htvthethaohd]}
+  htvc_family: {name: HTVC Gia Đình, provider: HTVC, group: HTVC, aliases: [HTVC Gia Đình, HTVC Gia đình HD, HTVC Family, HTVCFamily.vn@SD, htvcgiadinhhd]}
+  htvc_movies: {name: HTVC Phim, provider: HTVC, group: HTVC, aliases: [HTVC Phim, HTVC Movies, HTVCMovies.vn@SD, htvcphimhd]}
+  htvc_plus: {name: HTVC Plus, provider: HTVC, group: HTVC, aliases: [HTVC Plus, HTVC Plus HD, HTVCPlus.vn@SD, htvcplushd]}
+  htvc_pure_vietnamese: {name: HTVC Thuần Việt, provider: HTVC, group: HTVC, aliases: [HTVC Thuần Việt, HTVC Thuần Việt HD, HTVC Pure Vietnamese, HTVCPureVietnamese.vn@SD, htvcthuanviet]}
+  htvc_travel_life: {name: HTVC Du Lịch và Cuộc Sống, provider: HTVC, group: HTVC, aliases: [HTVC Du Lịch và Cuộc Sống, HTVC Du lịch Cuộc sống HD, HTVC Travel and Life, HTVCTravelandLife.vn@SD, htvcdulichhd]}
+  htvc_women: {name: HTVC Phụ Nữ, provider: HTVC, group: HTVC, aliases: [HTVC Phụ Nữ, HTVC Phụ nữ HD, HTVC Women, HTVCWomen.vn@SD, htvcphunuhd]}
+  on_bibi: {name: ON BiBi, provider: VTVCAB, group: VTVCAB, aliases: [ON BiBi, ON BiBi HD, ONBiBi.vn@SD]}
+  on_cine: {name: ON Cine, provider: VTVCAB, group: VTVCAB, aliases: [ON Cine, ON Cine HD, ONCine.vn@SD]}
+  on_e_channel: {name: ON E Channel, provider: VTVCAB, group: VTVCAB, aliases: [ON E Channel, ON E-Channel, ON E- Channel, ONEChannel.vn@HD]}
+  on_info: {name: ON Info TV, provider: VTVCAB, group: VTVCAB, aliases: [ON Info TV, ON Info, ONInfoTV.vn@SD]}
+  on_life: {name: ON Life, provider: VTVCAB, group: VTVCAB, aliases: [ON Life, ON Life HD, ONLife.vn@SD]}
+  on_o2tv: {name: ON O2TV, provider: VTVCAB, group: VTVCAB, aliases: [ON O2TV, ON O2 TV, ONO2TV.vn@SD]}
+  on_phim_viet: {name: ON Phim Việt, provider: VTVCAB, group: VTVCAB, aliases: [ON Phim Việt, ON Phim Viet, ONPhimViet.vn@SD]}
+  on_style: {name: ON Style TV, provider: VTVCAB, group: VTVCAB, aliases: [ON Style TV, ON Style, ONStyleTV.vn@SD]}
+  on_trending: {name: ON Trending TV, provider: VTVCAB, group: VTVCAB, aliases: [ON Trending TV, ON TRENDING TV, ONTrendingTV.vn@SD]}
+  on_v_family: {name: ON V Family, provider: VTVCAB, group: VTVCAB, aliases: [ON V Family, ON V-Family, ONVFamily.vn@SD]}
+  on_vie_dramas: {name: ON Vie Dramas, provider: VTVCAB, group: VTVCAB, aliases: [ON Vie Dramas, ONVieDramas.vn@SD]}
+  on_vie_giai_tri: {name: ON Vie Giải Trí, provider: VTVCAB, group: VTVCAB, aliases: [ON Vie Giải Trí, ON Vie Giai Tri, ONVieGiaiTri.vn@HD]}
+  thvl1: {name: THVL1, provider: THVL, group: DIA_PHUONG, aliases: [THVL1, THVL 1, Vĩnh Long 1, Vinh Long 1, Vinh Long TV 1, VinhLongTV1.vn@SD, vinhlong1hd]}
+  thvl2: {name: THVL2, provider: THVL, group: DIA_PHUONG, aliases: [THVL2, THVL 2, Vĩnh Long 2, Vinh Long 2, Vinh Long TV 2, VinhLongTV2.vn@SD, vinhlong2hd]}
+  thvl3: {name: THVL3, provider: THVL, group: DIA_PHUONG, aliases: [THVL3, THVL 3, Vĩnh Long 3, Vinh Long 3, Vinh Long TV 3, VinhLongTV3.vn@SD, vinhlong3hd]}
+  thvl4: {name: THVL4, provider: THVL, group: DIA_PHUONG, aliases: [THVL4, THVL 4, Vĩnh Long 4, Vinh Long 4, Vinh Long TV 4, VinhLongTV4.vn@SD, vinhlong4hd]}
+  thvl5: {name: THVL5, provider: THVL, group: DIA_PHUONG, aliases: [THVL5, THVL 5, Vĩnh Long 5, Vinh Long 5, Vinh Long TV 5, VinhLongTV5.vn@SD, vinhlong5hd]}
+  vtvgophim: {name: VTVGo Phim, provider: VTV, group: PHIM, aliases: [VTVGo Phim, VTV Go Phim, vtvgophim]}
+  sctv_phim_tong_hop: {name: SCTV Phim Tổng Hợp, provider: SCTV, group: SCTV, aliases: [SCTV Phim Tổng Hợp, SCTV Phim Tong Hop]}
+  tvb_vietnam: {name: TVB Việt Nam, provider: TVB, group: QUOC_TE, aliases: [TVB Việt Nam, TVB Vietnam, TVBVietnam.vn@SD, tvbvn]}
+  hitv: {name: HiTV, provider: HiTV, group: KHAC, aliases: [HiTV, HiTV.vn@SD, hitv]}
+  youtv: {name: YouTV, provider: YouTV, group: KHAC, aliases: [YouTV, You TV, YouTV.vn@SD, youtv]}
+  sctv1: {name: SCTV1, provider: SCTV, group: SCTV, aliases: [SCTV1, SCTV 1, SCTV1.vn@SD]}
+  sctv2: {name: SCTV2, provider: SCTV, group: SCTV, aliases: [SCTV2, SCTV 2, SCTV2 - TODAY TV, SCTV2 - TodayTV, TodayTV, SCTV2.vn@SD]}
+  sctv3: {name: SCTV3, provider: SCTV, group: SCTV, aliases: [SCTV3, SCTV 3, SCTV3.vn@SD]}
+  sctv4: {name: SCTV4, provider: SCTV, group: SCTV, aliases: [SCTV4, SCTV 4, SCTV4.vn@SD]}
+  sctv5: {name: SCTV5, provider: SCTV, group: SCTV, aliases: [SCTV5, SCTV 5]}
+  sctv6: {name: SCTV6, provider: SCTV, group: SCTV, aliases: [SCTV6, SCTV 6, SCTV6.vn@SD]}
+  sctv7: {name: SCTV7, provider: SCTV, group: SCTV, aliases: [SCTV7, SCTV 7, SCTV7.vn@SD]}
+  sctv8: {name: SCTV8, provider: SCTV, group: SCTV, aliases: [SCTV8, SCTV 8]}
+  sctv9: {name: SCTV9, provider: SCTV, group: SCTV, aliases: [SCTV9, SCTV 9, SCTV9.vn@SD]}
+  sctv10: {name: SCTV10, provider: SCTV, group: SCTV, aliases: [SCTV10, SCTV 10]}
+  sctv11: {name: SCTV11, provider: SCTV, group: SCTV, aliases: [SCTV11, SCTV 11, SCTV11.vn@SD]}
+  sctv12: {name: SCTV12, provider: SCTV, group: SCTV, aliases: [SCTV12, SCTV 12, SCTV12.vn@SD]}
+  sctv13: {name: SCTV13, provider: SCTV, group: SCTV, aliases: [SCTV13, SCTV 13, SCTV13.vn@SD]}
+  sctv14: {name: SCTV14, provider: SCTV, group: SCTV, aliases: [SCTV14, SCTV 14, SCTV14.vn@SD]}
+  sctv15: {name: SCTV15, provider: SCTV, group: SCTV, aliases: [SCTV15, SCTV 15]}
+  sctv16: {name: SCTV16, provider: SCTV, group: SCTV, aliases: [SCTV16, SCTV 16, SCTV16.vn@SD]}
+  sctv17: {name: SCTV17, provider: SCTV, group: SCTV, aliases: [SCTV17, SCTV 17]}
+  sctv18: {name: SCTV18, provider: SCTV, group: SCTV, aliases: [SCTV18, SCTV 18, SCTV18.vn@SD]}
+  sctv19: {name: SCTV19, provider: SCTV, group: SCTV, aliases: [SCTV19, SCTV 19, SCTV19.vn@SD]}
+  sctv20: {name: SCTV20, provider: SCTV, group: SCTV, aliases: [SCTV20, SCTV 20, SCTV20.vn@SD]}
+  sctv21: {name: SCTV21, provider: SCTV, group: SCTV, aliases: [SCTV21, SCTV 21, SCTV21 - Việt Nam Ký Ức]}
+  sctv22: {name: SCTV22, provider: SCTV, group: SCTV, aliases: [SCTV22, SCTV 22]}
+  angiang1: {name: An Giang TV1, provider: ATV, group: DIA_PHUONG, aliases: [An Giang 1, An Giang TV1, ATV1, ATV1 - Báo và PTTH An Giang, AnGiangTV1.vn@SD, angiang1]}
+  angiang2: {name: An Giang TV2, provider: ATV, group: DIA_PHUONG, aliases: [An Giang 2, An Giang TV2, ATV2, ATV2 | Báo và PTTH An Giang, AnGiangTV2.vn@SD, angiang2]}
+  angiang3: {name: An Giang TV3, provider: ATV, group: DIA_PHUONG, aliases: [An Giang 3, An Giang TV3, ATV3, ATV3 - Báo và PTTH An Giang, AnGiangTV3.vn@SD, angiang3]}
+  bacninh: {name: Bắc Ninh TV, provider: BTV, group: DIA_PHUONG, aliases: [Bắc Ninh, Bắc Ninh TV, Bac Ninh TV, BTV - Báo và PTTH Thành Phố Bắc Ninh, bacninh, BacNinhTV.vn@SD]}
+  caobang: {name: Cao Bằng TV, provider: CRTV, group: DIA_PHUONG, aliases: [Cao Bằng, Cao Bằng TV, Cao Bang TV, CRTV HD - Báo Cao Bằng, caobang, CaoBangTV.vn@SD]}
+  camau: {name: Cà Mau TV, provider: CTV, group: DIA_PHUONG, aliases: [Cà Mau, Cà Mau TV, Ca Mau TV, CTV HD - Báo và PTTH Cà Mau, camau, CaMauTV.vn@SD]}
+  cantho1: {name: Cần Thơ TV1, provider: Cần Thơ, group: DIA_PHUONG, aliases: [Cần Thơ 1, Cần Thơ TV1, Can Tho TV 1, Cần Thơ 1 HD - Báo và PTTH Thành Phố Cần Thơ, CanThoTV.vn@SD, cantho1]}
+  cantho2: {name: Cần Thơ TV2, provider: Cần Thơ, group: DIA_PHUONG, aliases: [Cần Thơ 2, Cần Thơ TV2, Can Tho TV 2, Cần Thơ 2 HD - Báo và PTTH Thành Phố Cần Thơ, CanThoTV2.vn@SD, cantho2]}
+  cantho3: {name: Cần Thơ TV3, provider: Cần Thơ, group: DIA_PHUONG, aliases: [Cần Thơ 3, Cần Thơ TV3, Can Tho TV 3, Cần Thơ 3 HD - Báo và PTTH Thành Phố Cần Thơ, CanThoTV3.vn@SD, cantho3]}
+  daklak: {name: Đắk Lắk TV, provider: DRT, group: DIA_PHUONG, aliases: [Đắk Lắk, Dak Lak TV, DRT HD - Báo và PTTH Đắk Lắk, daklak, DakLakTV.vn@SD]}
+  dienbien: {name: Điện Biên TV, provider: ĐTV, group: DIA_PHUONG, aliases: [Điện Biên, Điện Biên TV, Dien Bien TV, ĐTV HD - Báo Điện Biên Phủ, dienbien, DienBienTV.vn@SD]}
+  danang1: {name: Đà Nẵng TV1, provider: ĐNRT, group: DIA_PHUONG, aliases: [Đà Nẵng 1, Đà Nẵng TV1, Da Nang TV1, ĐNRT1 - Báo và PTTH Đà Nẵng, DaNangTV1.vn@SD, danang1]}
+  danang2: {name: Đà Nẵng TV2, provider: ĐNRT, group: DIA_PHUONG, aliases: [Đà Nẵng 2, Đà Nẵng TV2, Da Nang TV2, ĐNRT2 - Báo và PTTH Đà Nẵng, DaNangTV2.vn@SD, danang2]}
+  dongnai1: {name: Đồng Nai TV1, provider: ĐNNRTV, group: DIA_PHUONG, aliases: [Đồng Nai 1, Đồng Nai TV1, Dong Nai TV 1, ĐNNRTV1 - Báo và PTTH Đồng Nai, DongNaiTV1.vn@SD, dongnai1]}
+  dongnai2: {name: Đồng Nai TV2, provider: ĐNNRTV, group: DIA_PHUONG, aliases: [Đồng Nai 2, Đồng Nai TV2, Dong Nai TV 2, ĐNNRTV2 - Báo và PTTH Đồng Nai, DongNaiTV2.vn@SD, dongnai2]}
+  dongnai3: {name: Đồng Nai TV3, provider: ĐNNRTV, group: DIA_PHUONG, aliases: [Đồng Nai 3, Đồng Nai TV3, Dong Nai TV 3, ĐNNRTV3 - Báo và PTTH Đồng Nai, dongnai3]}
+  dongthap1: {name: Đồng Tháp TV1, provider: THĐT, group: DIA_PHUONG, aliases: [Đồng Tháp 1, Đồng Tháp TV1, Dong Thap TV1, THĐT1 HD - Báo và PTTH Đồng Tháp, DongThapTV.vn@SD, dongthap1]}
+  dongthap2: {name: Đồng Tháp TV2, provider: THĐT, group: DIA_PHUONG, aliases: [Đồng Tháp 2, Đồng Tháp TV2, Dong Thap TV2, THĐT2 - Báo và PTTH Đồng Tháp, TienGiangTV.vn@SD, dongthap2]}
+  gialai: {name: Gia Lai TV, provider: GTV, group: DIA_PHUONG, aliases: [Gia Lai, Gia Lai TV, GTV - Báo và PTTH Gia Lai, gialai, GiaLaiTV.vn@SD]}
+  hanoi1: {name: Hà Nội 1, provider: Hanoitv, group: DIA_PHUONG, aliases: [Hà Nội 1, Hanoi TV1, H1 - Báo và PTTH Hà Nội, hanoi1, HanoiTV1.vn@SD]}
+  hanoi2: {name: Hà Nội 2, provider: Hanoitv, group: DIA_PHUONG, aliases: [Hà Nội 2, Hanoi TV2, H2 - Báo và PTTH Hà Nội, hanoi2]}
+  hatinh: {name: Hà Tĩnh TV, provider: BHTTV, group: DIA_PHUONG, aliases: [Hà Tĩnh, Ha Tinh TV, BHTTV - Báo và PTTH Hà Tĩnh, hatinh, HaTinhTV.vn@SD]}
+  hungyen: {name: Hưng Yên TV, provider: HYTV, group: DIA_PHUONG, aliases: [Hưng Yên, Hung Yen TV, HY - Báo và PTTH Hưng Yên, hungyen, HungYenTV.vn@SD]}
+  haiphong: {name: Hải Phòng TV, provider: THP, group: DIA_PHUONG, aliases: [Hải Phòng, Hải Phòng 1, Hai Phong TV, THP HD - Báo và PTTH Hải Phòng, haiphong]}
+  haiphong3: {name: Hải Phòng TV3, provider: THP, group: DIA_PHUONG, aliases: [Hải Phòng 3, Hải Phòng TV3, Hai Phong TV3, THP3 - Báo và PTTH Hải Phòng, haiphong3]}
+  hue: {name: Huế TV, provider: TRT, group: DIA_PHUONG, aliases: [Huế, Hue TV, Huế TV - Báo và PTTH Huế, hue]}
+  khanhhoa: {name: Khánh Hòa TV, provider: KTV, group: DIA_PHUONG, aliases: [Khánh Hòa, Khanh Hoa TV, KTV HD - Báo và PTTH Khánh Hòa, khanhhoa]}
+  khanhhoa1: {name: Khánh Hòa TV1, provider: KTV, group: DIA_PHUONG, aliases: [Khánh Hòa 1, Khánh Hòa TV1, Khanh Hoa TV1, KTV1 HD - Báo và PTTH Khánh Hòa, khanhhoa1]}
+  laichau: {name: Lai Châu TV, provider: LTV, group: DIA_PHUONG, aliases: [Lai Châu, Lai Chau TV, LTV - Báo Lai Châu, laichau]}
+  laocai: {name: Lào Cai TV, provider: THLC, group: DIA_PHUONG, aliases: [Lào Cai, Lao Cai TV, THLC HD - Báo và PTTH Lào Cai, laocai, LaoCaiTV.vn@SD]}
+  lamdong1: {name: Lâm Đồng TV1, provider: LTV, group: DIA_PHUONG, aliases: [Lâm Đồng 1, Lam Dong TV1, LTV1 HD - Báo và PTTH Lâm Đồng, lamdong1]}
+  lamdong2: {name: Lâm Đồng TV2, provider: LTV, group: DIA_PHUONG, aliases: [Lâm Đồng 2, Lam Dong TV2, LTV2 HD - Báo và PTTH Lâm Đồng, lamdong2]}
+  langson: {name: Lạng Sơn TV, provider: LSTV, group: DIA_PHUONG, aliases: [Lạng Sơn, Lang Son TV, LSTV HD - Báo và PTTH Lạng Sơn, langson, LangSonTV.vn@SD]}
+  nghean: {name: Nghệ An TV, provider: NTV, group: DIA_PHUONG, aliases: [Nghệ An, Nghe An TV, NTV - Báo và PTTH Nghệ An, nghean, NgheAnTV.vn@SD]}
+  ninhbinh: {name: Ninh Bình TV, provider: NBTV, group: DIA_PHUONG, aliases: [Ninh Bình, Ninh Binh TV, NBTV - Báo và PTTH Ninh Bình, ninhbinh]}
+  phutho: {name: Phú Thọ TV, provider: PTV, group: DIA_PHUONG, aliases: [Phú Thọ, Phu Tho TV, PTV HD - Báo và PTTH Phú Thọ, phutho]}
+  quangngai1: {name: Quảng Ngãi TV1, provider: QNgTV, group: DIA_PHUONG, aliases: [Quảng Ngãi, Quảng Ngãi 1, Quảng Ngãi TV1, Quang Ngai TV1, QNgTV1 - Báo và PTTH Quảng Ngãi, QuangNgaiTV.vn@SD, quangngai]}
+  quangngai2: {name: Quảng Ngãi TV2, provider: QNgTV, group: DIA_PHUONG, aliases: [Quảng Ngãi 2, Quảng Ngãi TV2, Quang Ngai TV2, QNgTV2 - Báo và PTTH Quảng Ngãi, quangngai2]}
+  quangninh1: {name: Quảng Ninh TV1, provider: QTV, group: DIA_PHUONG, aliases: [Quảng Ninh 1, Quảng Ninh TV1, Quang Ninh TV1, QTV1 HD - Báo và PTTH Thành Phố Quảng Ninh, quangninh1]}
+  quangninh3: {name: Quảng Ninh TV3, provider: QTV, group: DIA_PHUONG, aliases: [Quảng Ninh 3, Quảng Ninh TV3, Quang Ninh TV3, QTV3 HD - Báo và PTTH Thành Phố Quảng Ninh, quangninh3]}
+  quangtri: {name: Quảng Trị TV, provider: QTTV, group: DIA_PHUONG, aliases: [Quảng Trị, Quang Tri TV, QTTV - Báo và PTTH Quảng Trị, quangtri]}
+  sonla: {name: Sơn La TV, provider: STV, group: DIA_PHUONG, aliases: [Sơn La, Son La TV, STV HD - Báo và PTTH Sơn La, sonla]}
+  tayninh1: {name: Tây Ninh TV, provider: TTV, group: DIA_PHUONG, aliases: [Tây Ninh, Tây Ninh 1, Tay Ninh TV, Tây Ninh TV - Báo và PTTH Tây Ninh, tayninh1, TayNinhTV.vn@SD]}
+  binhthuan: {name: Bình Thuận TV, provider: Bình Thuận, group: DIA_PHUONG, aliases: [Bình Thuận, Binh Thuan TV, BinhThuanTV.vn@SD]}
+  hagiang: {name: Hà Giang TV, provider: Hà Giang, group: DIA_PHUONG, aliases: [Hà Giang, Ha Giang TV, HaGiangTV.vn@SD]}
+  quangnam: {name: Quảng Nam TV, provider: Quảng Nam, group: DIA_PHUONG, aliases: [Quảng Nam, Quang Nam TV, QuangNamTV.vn@SD]}
+  thainguyen: {name: Thái Nguyên TV, provider: TN, group: DIA_PHUONG, aliases: [Thái Nguyên, Thai Nguyen TV, TN - Báo và PTTH Thái Nguyên, thainguyen, ThaiNguyenTV.vn@SD]}
+  thanhhoa: {name: Thanh Hóa TV, provider: TTV, group: DIA_PHUONG, aliases: [Thanh Hóa, Thanh Hoa TV, TTV Thanh Hóa, thanhhoa]}
+  tuyenquang: {name: Tuyên Quang TV, provider: TTV, group: DIA_PHUONG, aliases: [Tuyên Quang, Tuyen Quang TV, TTV Tuyên Quang, tuyenquang]}
