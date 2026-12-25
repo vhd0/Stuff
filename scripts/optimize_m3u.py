@@ -1107,12 +1107,6 @@ DLTIVI_EXCLUDED = {
     for x in DLTIVI_EXCLUDED_GROUPS
 }
 
-EASPORT_EXCLUDED = {
-    normalized_group(x)
-    for x in EASPORT_EXCLUDED_GROUPS
-}
-
-
 def is_update_group(
     group: str,
 ) -> bool:
@@ -1242,7 +1236,6 @@ def group_is_excluded(
         "vmttv": VMTTV_EXCLUDED,
         "vietng228": VIETANHTV_EXCLUDED,
         "dltivi": DLTIVI_EXCLUDED,
-        "easport": EASPORT_EXCLUDED,
     }.get(
         entry.source,
         set(),
@@ -1391,12 +1384,6 @@ def filter_reason(
         and group in DLTIVI_EXCLUDED
     ):
         return entry.group_title or "DLTIVI_EXCLUDED"
-
-    if (
-        entry.source == "easport"
-        and group in EASPORT_EXCLUDED
-    ):
-        return entry.group_title or "EASPORT_EXCLUDED"
 
     return "FILTERED"
 
@@ -2508,37 +2495,11 @@ class FetchError(RuntimeError):
     pass
 
 
-def build_headers(
-    source: str,
-    user_agent: Optional[str] = None,
-) -> Dict[str, str]:
+def build_headers() -> Dict[str, str]:
 
-    headers = dict(
+    return dict(
         COMMON_HEADERS
     )
-
-    headers["User-Agent"] = (
-        user_agent or DALVIK_UA
-    )
-
-    if source == "easport":
-
-        headers.update(
-            {
-                "User-Agent": (
-                    user_agent or DALVIK_UA
-                ),
-                "Accept": "*/*",
-                "Referer": (
-                    "https://livesport.s.gy/"
-                ),
-                "Origin": (
-                    "https://livesport.s.gy"
-                ),
-            }
-        )
-
-    return headers
 
 
 _VN_PROXY_CACHE: List[str] = []
@@ -2590,38 +2551,12 @@ def fetch_source(
         Exception
     ] = None
 
-    # BO SUNG: doi voi EaSport, thu LAN LUOT tung UA trong
-    # EASPORT_UA_CANDIDATES qua moi lan retry (thay vi dung co dinh 1 UA
-    # Dalvik nhu truoc - co the day la ly do khien EaSport chua fetch
-    # duoc). Dam bao retries du lon de thu HET danh sach UA candidate.
-    if source == "easport":
-        retries = max(
-            retries,
-            len(EASPORT_UA_CANDIDATES),
-        )
-
     for attempt in range(
         1,
         retries + 1,
     ):
 
-        if source == "easport":
-
-            ua = EASPORT_UA_CANDIDATES[
-                (attempt - 1)
-                % len(EASPORT_UA_CANDIDATES)
-            ]
-
-            headers = build_headers(
-                source,
-                user_agent=ua,
-            )
-
-        else:
-
-            headers = build_headers(
-                source
-            )
+        headers = build_headers()
 
         try:
 
@@ -2697,7 +2632,7 @@ def fetch_source(
         try:
             response = requests.get(
                 url,
-                headers=build_headers(source),
+                headers=build_headers(),
                 timeout=timeout,
                 allow_redirects=True,
                 proxies={
