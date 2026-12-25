@@ -34,8 +34,9 @@ Priority groups are HARD LOCKED:
     SCTV
     VTVCab
     HTVC
-    Thiết yếu
+    Đặc Biệt
     Địa phương
+    Quốc tế
 """
 
 from __future__ import annotations
@@ -111,7 +112,7 @@ FINAL_GROUPS = {
     "SCTV": "📺 SCTV",
     "VTVCAB": "📡 VTVCab",
     "HTVC": "📡 HTVC",
-    "THIET_YEU": "⭐ Thiết yếu",
+    "THIET_YEU": "⭐ Đặc Biệt",
     "DIA_PHUONG": "🏙️ Địa phương",
 
     "SU_KIEN": "🎟️ Sự kiện",
@@ -132,6 +133,7 @@ PRIORITY_GROUPS = {
     "HTVC",
     "THIET_YEU",
     "DIA_PHUONG",
+    "QUOC_TE",
 }
 
 
@@ -175,6 +177,11 @@ VMTTV_EXCLUDED_GROUPS = {
     "cola tv",
     "cola tv sv2",
     "pháo hoa tv",
+    "tv360",
+    "fptplay",
+    "fpt play",
+    "vtvprime",
+    "vtv prime",
 }
 
 VIETNG228_EXCLUDED_GROUPS = {
@@ -190,17 +197,6 @@ VIETNG228_EXCLUDED_GROUPS = {
 DLTIVI_EXCLUDED_GROUPS = {
     "vov",
 }
-
-
-# ============================================================
-# BLOCKED TOKENS
-# ============================================================
-
-VMTTV_BLOCKED_TOKENS = {
-    "liveevents",
-    "colatvsv2",
-}
-
 
 
 # ============================================================
@@ -297,6 +293,20 @@ def compact(value: str) -> str:
         "",
         normalize_text(value),
     )
+
+
+VMTTV_FOCUSED_GROUPS = {
+    "vtv",
+    "htv",
+    "sctv",
+    "vtvcab",
+    "htvc",
+    "thietyeu",
+    "dacbiet",
+    "diaphuong",
+    "quocte",
+    "international",
+}
 
 
 # ============================================================
@@ -421,7 +431,7 @@ class M3UEntry:
     canonical_group: str = ""
     epg_id: str = ""
 
-    stream_healthy: bool = False
+    stream_healthy: Optional[bool] = None
     stream_quality: int = 0
     stream_health_reason: str = ""
 
@@ -1040,6 +1050,11 @@ DLTIVI_EXCLUDED = {
     for x in DLTIVI_EXCLUDED_GROUPS
 }
 
+
+def is_vmttv_focused_group(group_title: str) -> bool:
+    return compact(group_title) in VMTTV_FOCUSED_GROUPS
+
+
 def is_update_group(
     group: str,
 ) -> bool:
@@ -1395,27 +1410,6 @@ def apply_canonical(
     )
 
 
-# ============================================================
-# GROUP HELPERS
-# ============================================================
-
-def group_label(
-    group_key: str,
-) -> str:
-
-    key = str(
-        group_key or ""
-    ).strip()
-
-    if key in FINAL_GROUPS:
-        return FINAL_GROUPS[key]
-
-    if key in FINAL_GROUPS.values():
-        return key
-
-    return ""
-
-
 def priority_group_from_mapping(
     mapping: dict,
 ) -> Optional[str]:
@@ -1439,6 +1433,20 @@ def priority_group_from_mapping(
     return None
 
 
+SOURCE_GROUP_TO_FINAL = {
+    "vtv": "VTV",
+    "htv": "HTV",
+    "sctv": "SCTV",
+    "vtvcab": "VTVCAB",
+    "htvc": "HTVC",
+    "thietyeu": "THIET_YEU",
+    "dacbiet": "THIET_YEU",
+    "diaphuong": "DIA_PHUONG",
+    "quocte": "QUOC_TE",
+    "international": "QUOC_TE",
+}
+
+
 def mapping_provider(
     mapping: dict,
 ) -> str:
@@ -1456,19 +1464,6 @@ def mapping_provider(
 # ============================================================
 # EVENT CLASSIFIER
 # ============================================================
-
-EVENT_PATTERNS = (
-    "tv360 su kien",
-    "tv360 event",
-    "tv360 events",
-    "fpt su kien",
-    "fpt play su kien",
-    "fpt event",
-    "fpt events",
-    "vtvprime",
-    "vtv prime",
-)
-
 
 def is_event_channel(
     entry: M3UEntry,
@@ -1626,6 +1621,12 @@ def classify_group(
             "HTV"
         ]
 
+    source_group_key = SOURCE_GROUP_TO_FINAL.get(
+        compact(entry.group_title)
+    )
+    if source_group_key:
+        return FINAL_GROUPS[source_group_key]
+
     # ========================================================
     # 2. CONTROLLED FALLBACK RECOGNITION
     # ========================================================
@@ -1778,6 +1779,8 @@ def classify_group(
         r"\bquoc phong\b",
         r"\bantv\b",
         r"\ban ninh\b",
+        r"\bvietnam\s*today\b",
+        r"\bvietnamtoday\b",
     )
 
     if any(
@@ -1991,31 +1994,6 @@ def classify_group(
             "TIN_TUC"
         ]
 
-    international_keywords = (
-        "quoc te",
-        "international",
-        "world",
-        "korea",
-        "japan",
-        "china",
-        "thai",
-        "uk",
-        "usa",
-        "france",
-        "germany",
-        "italy",
-        "spain",
-        "portugal",
-    )
-
-    if any(
-        keyword in text
-        for keyword in international_keywords
-    ):
-        return FINAL_GROUPS[
-            "QUOC_TE"
-        ]
-
     return FINAL_GROUPS[
         "KHAC"
     ]
@@ -2090,7 +2068,7 @@ def stream_selection_key(
 
 @dataclass(frozen=True)
 class StreamHealth:
-    healthy: bool
+    healthy: Optional[bool]
     quality: int
     reason: str
 
@@ -2297,13 +2275,18 @@ def check_stream(
                 return StreamHealth(False, 0, "empty stream response")
 
             return inspect_stream_content(
-                url,
+                current_url,
                 bytes(body),
                 response.headers.get("Content-Type", ""),
                 quality_hint,
             )
+    except requests.HTTPError as exc:
+        status = exc.response.status_code if exc.response is not None else None
+        if status in {404, 410}:
+            return StreamHealth(False, 0, f"HTTP {status}")
+        return StreamHealth(None, 0, f"health check inconclusive: {exc}")
     except requests.RequestException as exc:
-        return StreamHealth(False, 0, f"request failed: {exc}")
+        return StreamHealth(None, 0, f"health check inconclusive: {exc}")
 
 
 def check_streams(
@@ -2349,12 +2332,22 @@ def check_streams(
         )
         entry.stream_health_reason = result.reason
 
-    healthy_count = sum(result.healthy for result in results.values())
+    healthy_count = sum(result.healthy is True for result in results.values())
+    failed_count = sum(result.healthy is False for result in results.values())
+    inconclusive_count = sum(result.healthy is None for result in results.values())
     print(
         f"[health] checked={len(results):,} "
-        f"healthy={healthy_count:,} "
-        f"failed={len(results) - healthy_count:,}"
+        f"healthy={healthy_count:,} failed={failed_count:,} "
+        f"inconclusive={inconclusive_count:,}"
     )
+    if inconclusive_count:
+        reasons = Counter(
+            result.reason
+            for result in results.values()
+            if result.healthy is None
+        )
+        for reason, count in reasons.most_common(5):
+            print(f"[health] inconclusive={count:,}: {reason}")
 
 
 # ============================================================
@@ -2380,7 +2373,7 @@ def deduplicate(
 
     for candidates in grouped.values():
         candidates = [
-            entry for entry in candidates if entry.stream_healthy
+            entry for entry in candidates if entry.stream_healthy is not False
         ]
         if not candidates:
             continue
@@ -2447,17 +2440,6 @@ def upsert_extinf_attr(
     return prefix + f' {attr}="{value}"' + suffix
 
 
-def remove_extinf_attr(
-    line: str,
-    attr: str,
-) -> str:
-    pattern = re.compile(
-        rf'\s+{re.escape(attr)}="[^"]*"',
-        re.IGNORECASE,
-    )
-    return pattern.sub("", line, count=1)
-
-
 # ============================================================
 # OUTPUT METADATA
 # ============================================================
@@ -2519,30 +2501,6 @@ def prepare_output_entry(
 # ============================================================
 # GITHUB ACTIONS LOGGING
 # ============================================================
-
-def github_notice(
-    title: str,
-    message: str,
-) -> None:
-    print(
-        "::notice title="
-        + str(title).replace("\n", " ")
-        + "::"
-        + str(message).replace("\n", " ")
-    )
-
-
-def github_warning(
-    title: str,
-    message: str,
-) -> None:
-    print(
-        "::warning title="
-        + str(title).replace("\n", " ")
-        + "::"
-        + str(message).replace("\n", " ")
-    )
-
 
 def github_error(
     title: str,
@@ -2885,6 +2843,13 @@ def optimize(
             kept: List[M3UEntry] = []
 
             for entry in entries:
+                if (
+                    source == "vmttv"
+                    and not is_vmttv_focused_group(entry.group_title)
+                ):
+                    removed_counts[source]["UNFOCUSED_GROUP"] += 1
+                    continue
+
                 if should_remove(entry):
                     reason = filter_reason(entry)
                     removed_counts[source][reason] += 1
