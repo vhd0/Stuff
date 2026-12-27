@@ -104,6 +104,14 @@ SOURCE_EXCLUSIONS = {
 GAMBLING_NAME_RE = re.compile(r"^\s*blv\b", re.I)
 GAMBLING_DOMAINS = ("msdht.app", "phaohoa.live", "phaohoa1.live")
 GAMBLING_LOGO_MARKERS = ("colatv_logo", "phaohoa1.live")
+GAMBLING_KEYWORDS = ("vsbet",)
+
+# Headers some IPTV sources embed per-entry to unlock the stream (CDNs that
+# reject default/blank User-Agents). Extracted from #EXTVLCOPT lines and
+# reused during health checking, so a stream isn't marked dead just because
+# the health-check request used a different UA than the player would.
+EXTVLCOPT_UA_RE = re.compile(r'#EXTVLCOPT:\s*http-user-agent\s*=\s*(.+)', re.I)
+EXTVLCOPT_REFERRER_RE = re.compile(r'#EXTVLCOPT:\s*http-referrer\s*=\s*(.+)', re.I)
 
 LOCAL_PROVINCE_SLUGS = (
     "angiang", "bacgiang", "backan", "baclieu", "bacninh",
@@ -139,6 +147,11 @@ def normalize_text(value: str) -> str:
     value = str(value).strip()
     value = re.sub(r"[_\-./@|]", " ", value)
     value = strip_accents(value).lower()
+
+    # Split quality suffixes fused directly onto a name (e.g. "antvhd",
+    # "vtv1hd") so the word-boundary strip below can remove them too.
+    value = re.sub(r"(?i)([a-z0-9])(uhd|fullhd|fhd|hd|sd)\b", r"\1 \2", value)
+
     value = re.sub(
         r"\b(uhd|fhd|fullhd|hd|sd|vn|2k|4k|8k|"
         r"240p|360p|480p|576p|720p|1080p|1440p|2160p)\b",
@@ -167,6 +180,13 @@ def natural_key(value: str):
         int(part) if part.isdigit() else part.lower()
         for part in re.split(r"(\d+)", value)
     ]
+
+
+def display_label(entry: "M3UEntry") -> str:
+    return (
+        entry.canonical_name or entry.tvg_name
+        or entry.original_name or entry.tvg_id or entry.canonical_id
+    )
 
 
 # ---------------------------------------------------------------------
@@ -243,6 +263,20 @@ def parse_m3u(text: str, source: str) -> List[M3UEntry]:
     return entries
 
 
+def extract_extvlcopt_headers(extra_lines: List[str]) -> Dict[str, str]:
+    headers = {}
+    for line in extra_lines:
+        line = line.strip()
+        match = EXTVLCOPT_UA_RE.match(line)
+        if match:
+            headers["User-Agent"] = match.group(1).strip().strip('"')
+            continue
+        match = EXTVLCOPT_REFERRER_RE.match(line)
+        if match:
+            headers["Referer"] = match.group(1).strip().strip('"')
+    return headers
+
+
 # ---------------------------------------------------------------------
 # CANONICAL CHANNEL MAPPING
 # ---------------------------------------------------------------------
@@ -296,6 +330,18 @@ class CanonicalResolver:
                     self.vtvcab_number_index[int(number)] = canonical_id
                 except (TypeError, ValueError):
                     pass
+
+        if self.ambiguous_exact or self.ambiguous_compact:
+            print(
+                f"[canonical] CẢNH BÁO: {len(self.ambiguous_exact)} alias (exact) và "
+                f"{len(self.ambiguous_compact)} alias (compact) trùng giữa nhiều "
+                f"canonical_id, sẽ KHÔNG được dùng để khớp kênh:",
+                file=sys.stderr,
+            )
+            for key in sorted(self.ambiguous_exact):
+                print(f"    exact ambiguous: {key!r}", file=sys.stderr)
+            for key in sorted(self.ambiguous_compact):
+                print(f"    compact ambiguous: {key!r}", file=sys.stderr)
 
     def register_alias(self, alias: str, canonical_id: str) -> None:
         exact = normalize_text(alias)
@@ -391,6 +437,10 @@ def apply_canonical(entry: M3UEntry, resolver: CanonicalResolver) -> None:
     entry.canonical_id = f"local-{digest}"
 
 
+def is_unmapped_canonical(canonical_id: str) -> bool:
+    return canonical_id.startswith("local-") or canonical_id.startswith("local_auto_")
+
+
 # ---------------------------------------------------------------------
 # FILTERING
 # ---------------------------------------------------------------------
@@ -413,12 +463,14 @@ def is_radio(entry: M3UEntry) -> bool:
 
 def is_gambling_brand(entry: M3UEntry) -> bool:
     name = normalize_text(entry.original_name or entry.tvg_name)
+    identity = compact(" ".join((entry.tvg_id, entry.tvg_name, entry.original_name)))
     url = (entry.url or "").lower()
     logo = (entry.tvg_logo or "").lower()
     return (
         bool(GAMBLING_NAME_RE.match(name))
         or any(domain in url for domain in GAMBLING_DOMAINS)
         or any(marker in logo for marker in GAMBLING_LOGO_MARKERS)
+        or any(keyword in identity for keyword in GAMBLING_KEYWORDS)
     )
 
 
@@ -431,7 +483,6 @@ def should_remove(entry: M3UEntry) -> bool:
         or is_radio(entry)
         or group in excluded
         or is_gambling_brand(entry)
-        or "vsbet" in compact(" ".join((entry.tvg_id, entry.tvg_name, entry.original_name)))
     )
 
 
@@ -661,17 +712,28 @@ def stream_url_rejection(url: str) -> Optional[str]:
     return None
 
 
-def check_stream(url: str, quality_hint: str = "") -> StreamHealth:
+def check_stream(
+    url: str,
+    quality_hint: str = "",
+    extra_headers: Optional[Dict[str, str]] = None,
+) -> StreamHealth:
     rejection = stream_url_rejection(url)
     if rejection:
         return StreamHealth(False, 0, rejection)
+
+    headers = {
+        "User-Agent": (extra_headers or {}).get("User-Agent", COMMON_HEADERS["User-Agent"]),
+        "Range": f"bytes=0-{MAX_STREAM_CHECK_BYTES - 1}",
+    }
+    if extra_headers and extra_headers.get("Referer"):
+        headers["Referer"] = extra_headers["Referer"]
 
     current_url = url
     try:
         for redirect_count in range(MAX_STREAM_REDIRECTS + 1):
             response = stream_session().get(
                 current_url,
-                headers={"Range": f"bytes=0-{MAX_STREAM_CHECK_BYTES - 1}"},
+                headers=headers,
                 timeout=STREAM_CHECK_TIMEOUT,
                 allow_redirects=False,
                 stream=True,
@@ -723,7 +785,8 @@ def check_streams(entries: List[M3UEntry], workers: int) -> None:
     if workers < 1:
         raise ValueError("check-workers must be at least 1")
 
-    urls = {}
+    urls: Dict[str, str] = {}
+    url_headers: Dict[str, Dict[str, str]] = {}
     for entry in entries:
         if is_blocked_stream_host(entry.url):
             entry.stream_healthy = False
@@ -731,13 +794,18 @@ def check_streams(entries: List[M3UEntry], workers: int) -> None:
             entry.stream_health_reason = "blocked stream host: freem3u.xyz"
             continue
         key = url_key(entry.url)
-        if key:
-            urls.setdefault(key, entry.url)
+        if not key:
+            continue
+        urls.setdefault(key, entry.url)
+        if key not in url_headers:
+            extracted = extract_extvlcopt_headers(entry.extra_lines)
+            if extracted:
+                url_headers[key] = extracted
 
-    results = {}
+    results: Dict[str, StreamHealth] = {}
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {
-            executor.submit(check_stream, url): key
+            executor.submit(check_stream, url, "", url_headers.get(key)): key
             for key, url in urls.items()
         }
         for future in as_completed(futures):
@@ -766,9 +834,11 @@ def check_streams(entries: List[M3UEntry], workers: int) -> None:
     failed = sum(item.healthy is False for item in results.values())
     unknown = sum(item.healthy is None for item in results.values())
     blocked = sum(is_blocked_stream_host(entry.url) for entry in entries)
+    with_custom_headers = len(url_headers)
     print(
         f"[health] checked={len(results):,} healthy={healthy:,} "
-        f"failed={failed:,} inconclusive={unknown:,} blocked={blocked:,}"
+        f"failed={failed:,} inconclusive={unknown:,} blocked={blocked:,} "
+        f"custom_headers={with_custom_headers:,}"
     )
 
 
@@ -790,19 +860,39 @@ def stream_selection_key(entry: M3UEntry) -> Tuple[int, int]:
     return entry.stream_quality, metadata_bonus(entry)
 
 
-def deduplicate(entries: List[M3UEntry]) -> List[M3UEntry]:
-    grouped = defaultdict(list)
+def health_status_label(entry: M3UEntry) -> str:
+    if entry.stream_healthy is True:
+        return "HEALTHY"
+    if entry.stream_healthy is False:
+        return "FAILED"
+    return "INCONCLUSIVE"
+
+
+def log_channel_selection(canonical_id: str, candidates: List[M3UEntry], winner: Optional[M3UEntry]) -> None:
+    label = (winner and display_label(winner)) or (candidates and display_label(candidates[0])) or canonical_id
+    print(f"[select] {canonical_id} ({label}):")
+    for entry in candidates:
+        marker = "-> CHỌN" if entry is winner else "   bỏ  "
+        print(
+            f"    {marker} [{entry.source}] {display_label(entry)!r} "
+            f"q={entry.stream_quality} status={health_status_label(entry)} "
+            f"url={entry.url} reason={entry.stream_health_reason}"
+        )
+    if winner is None:
+        print(f"    => KHÔNG CÓ stream khả dụng, kênh {canonical_id} bị loại")
+
+
+def deduplicate(entries: List[M3UEntry], verbose: bool = True) -> List[M3UEntry]:
+    grouped: Dict[str, List[M3UEntry]] = defaultdict(list)
     for entry in entries:
-        # Explicit block: None/inconclusive health must never let a blocked host pass.
-        if is_blocked_stream_host(entry.url):
-            continue
         grouped[entry.canonical_id].append(entry)
 
     winners = []
-    for candidates in grouped.values():
-        candidates = [e for e in candidates if e.stream_healthy is not False]
-        unique_by_url = {}
-        for entry in candidates:
+    for canonical_id, candidates in sorted(grouped.items()):
+        healthy_candidates = [e for e in candidates if e.stream_healthy is not False]
+
+        unique_by_url: Dict[str, M3UEntry] = {}
+        for entry in healthy_candidates:
             key = url_key(entry.url)
             if not key:
                 continue
@@ -810,9 +900,14 @@ def deduplicate(entries: List[M3UEntry]) -> List[M3UEntry]:
             if old is None or stream_selection_key(entry) > stream_selection_key(old):
                 unique_by_url[key] = entry
 
-        candidates = list(unique_by_url.values())
-        if candidates:
-            winners.append(max(candidates, key=stream_selection_key))
+        final_candidates = list(unique_by_url.values())
+        winner = max(final_candidates, key=stream_selection_key) if final_candidates else None
+        if winner:
+            winners.append(winner)
+
+        if verbose:
+            log_channel_selection(canonical_id, candidates, winner)
+
     return winners
 
 
@@ -1023,8 +1118,6 @@ def optimize(
             text = fetch_source(session, source, url)
             parsed = parse_m3u(text, source)
             kept = [entry for entry in parsed if not should_remove(entry)]
-            # Apply blocked-host rejection before any network health check.
-            kept = [entry for entry in kept if not is_blocked_stream_host(entry.url)]
             print(f"[{source}] fetched={len(parsed):,} kept={len(kept):,}")
             all_entries.extend(kept)
         except Exception as exc:
@@ -1035,12 +1128,12 @@ def optimize(
 
     print(f"[list] candidates={len(all_entries):,}")
 
-    # Canonicalize before deduplication.
     for entry in all_entries:
         apply_canonical(entry, resolver)
 
     canonical_ids = {entry.canonical_id for entry in all_entries}
-    print(f"[canonical] unique_ids={len(canonical_ids):,}")
+    unmapped = sum(1 for entry in all_entries if is_unmapped_canonical(entry.canonical_id))
+    print(f"[canonical] unique_ids={len(canonical_ids):,} unmapped_fallback={unmapped:,}")
 
     try:
         iptv_org_logos = fetch_iptv_org_logos(session, resolver)
@@ -1052,9 +1145,8 @@ def optimize(
     print(f"[logos] mapped={len(logo_map):,}")
 
     check_streams(all_entries, workers=check_workers)
-    selected = deduplicate(all_entries)
+    selected = deduplicate(all_entries, verbose=True)
 
-    # Only domestic categories survive this stage.
     for entry in selected:
         prepare_output_entry(entry, resolver, logo_map)
     final_entries = [
