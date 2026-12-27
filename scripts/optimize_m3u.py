@@ -97,10 +97,7 @@ RADIO_RE = re.compile(
 )
 
 SOURCE_EXCLUSIONS = {
-    "vietng228": {
-        "update", "du phong", "fpt", "su kien 360",
-        "rap phim", "radio", "socolive",
-    },
+    "vietng228": {"radio"},
     "dltivi": {"vov"},
 }
 
