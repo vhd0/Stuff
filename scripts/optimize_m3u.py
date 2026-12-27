@@ -4,8 +4,9 @@
 """Vietnamese IPTV M3U optimizer.
 
 Pipeline:
-  fetch -> parse -> filter -> canonicalize -> health check
-  -> deduplicate/select stream -> classify domestic group -> render
+  fetch -> parse -> filter -> canonicalize -> health check (optionally via
+  validated Vietnam proxies) -> deduplicate/select stream
+  -> classify domestic group -> render
 """
 
 from __future__ import annotations
@@ -75,7 +76,7 @@ FINAL_GROUPS = {
     "SCTV": "📺 SCTV",
     "VTVCAB": "📡 VTVCab",
     "HTVC": "📡 HTVC",
-    "THIET_YEU": "⭐ Đặc Biệt",
+    "THIET_YEU": "⭐ Thiết yếu",
     "DIA_PHUONG": "🏙️ Địa phương",
 }
 ALLOWED_FINAL_GROUPS = frozenset(FINAL_GROUPS.values())
@@ -129,6 +130,26 @@ LOCAL_PROVINCE_SLUGS = (
 )
 PROVINCE_RE = re.compile("|".join(sorted(LOCAL_PROVINCE_SLUGS, key=len, reverse=True)))
 NUMBER_RE = re.compile(r"\d{1,2}")
+
+# --- Vietnam proxy pool (best-effort geo-block bypass for health checks) ---
+
+PROXY_SOURCES = {
+    "geonode": (
+        "https://proxylist.geonode.com/api/proxy-list"
+        "?country=VN&protocols=http%2Chttps&limit=100&page=1"
+        "&sort_by=lastChecked&sort_type=desc"
+    ),
+    "proxyscrape": (
+        "https://api.proxyscrape.com/v2/?request=getproxies"
+        "&protocol=http&timeout=10000&country=VN"
+        "&ssl=all&anonymity=all"
+    ),
+}
+
+PROXY_GEO_CHECK_URL = "https://ipapi.co/json/"
+PROXY_VALIDATE_TIMEOUT = (4, 6)
+PROXY_VALIDATE_WORKERS = 20
+MAX_PROXY_ATTEMPTS_PER_STREAM = 3
 
 
 # ---------------------------------------------------------------------
@@ -577,6 +598,121 @@ def classify_group(entry: M3UEntry, mapping: dict) -> Optional[str]:
 
 
 # ---------------------------------------------------------------------
+# VIETNAM PROXY POOL
+# ---------------------------------------------------------------------
+#
+# Free public proxy lists are unreliable (short-lived, mislabeled geo,
+# slow). Every proxy is validated against a geo-IP endpoint before use,
+# and every caller falls back to a direct (no-proxy) request if the pool
+# is empty or every attempted proxy fails. This is best-effort only — it
+# raises the chance of reaching a geo-blocked VN stream, it does not
+# guarantee it. Do not reuse this pool for anything beyond small,
+# non-sensitive health-check requests.
+
+def fetch_raw_proxy_candidates(session: requests.Session) -> List[str]:
+    """Return unverified 'ip:port' strings scraped from VN-tagged proxy lists."""
+    candidates: List[str] = []
+
+    try:
+        response = session.get(
+            PROXY_SOURCES["geonode"], headers=COMMON_HEADERS, timeout=(10, 20)
+        )
+        response.raise_for_status()
+        data = response.json()
+        for item in data.get("data", []):
+            ip = str(item.get("ip", "")).strip()
+            port = str(item.get("port", "")).strip()
+            if ip and port:
+                candidates.append(f"{ip}:{port}")
+    except (requests.RequestException, ValueError) as exc:
+        print(f"[proxy] geonode source failed: {exc}", file=sys.stderr)
+
+    try:
+        response = session.get(
+            PROXY_SOURCES["proxyscrape"], headers=COMMON_HEADERS, timeout=(10, 20)
+        )
+        response.raise_for_status()
+        for line in response.text.splitlines():
+            line = line.strip()
+            if re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}:\d{2,5}", line):
+                candidates.append(line)
+    except requests.RequestException as exc:
+        print(f"[proxy] proxyscrape source failed: {exc}", file=sys.stderr)
+
+    return sorted(set(candidates))
+
+
+def validate_proxy(proxy: str) -> Optional[str]:
+    """Return the proxy string if it is alive and reports a VN exit IP."""
+    proxy_url = f"http://{proxy}"
+    try:
+        response = requests.get(
+            PROXY_GEO_CHECK_URL,
+            proxies={"http": proxy_url, "https": proxy_url},
+            timeout=PROXY_VALIDATE_TIMEOUT,
+        )
+        response.raise_for_status()
+        data = response.json()
+        if str(data.get("country_code", "")).upper() == "VN":
+            return proxy
+    except (requests.RequestException, ValueError):
+        pass
+    return None
+
+
+def build_vn_proxy_pool(
+    session: requests.Session, workers: int = PROXY_VALIDATE_WORKERS
+) -> List[str]:
+    raw_candidates = fetch_raw_proxy_candidates(session)
+    print(f"[proxy] candidates_scraped={len(raw_candidates):,}")
+    if not raw_candidates:
+        return []
+
+    validated = []
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = [executor.submit(validate_proxy, proxy) for proxy in raw_candidates]
+        for future in as_completed(futures):
+            result = future.result()
+            if result:
+                validated.append(result)
+
+    print(f"[proxy] validated_vn_proxies={len(validated):,}/{len(raw_candidates):,}")
+    return validated
+
+
+class ProxyPool:
+    """Thread-safe round-robin pool of validated VN proxies.
+
+    get_next() returns None once every proxy has been marked dead —
+    callers must treat that as "fall back to direct connection".
+    """
+
+    def __init__(self, proxies: List[str]):
+        self._proxies = list(proxies)
+        self._index = 0
+        self._lock = threading.Lock()
+        self._dead = set()
+
+    def __len__(self) -> int:
+        return len(self._proxies) - len(self._dead)
+
+    def get_next(self) -> Optional[str]:
+        with self._lock:
+            if len(self._proxies) == len(self._dead):
+                return None
+            for _ in range(len(self._proxies)):
+                proxy = self._proxies[self._index % len(self._proxies)]
+                self._index += 1
+                if proxy not in self._dead:
+                    return proxy
+            return None
+
+    def mark_dead(self, proxy: str) -> None:
+        with self._lock:
+            self._dead.add(proxy)
+
+
+# ---------------------------------------------------------------------
 # URL AND STREAM HEALTH
 # ---------------------------------------------------------------------
 
@@ -712,22 +848,12 @@ def stream_url_rejection(url: str) -> Optional[str]:
     return None
 
 
-def check_stream(
+def _check_stream_once(
     url: str,
-    quality_hint: str = "",
-    extra_headers: Optional[Dict[str, str]] = None,
+    headers: Dict[str, str],
+    proxies: Optional[Dict[str, str]],
 ) -> StreamHealth:
-    rejection = stream_url_rejection(url)
-    if rejection:
-        return StreamHealth(False, 0, rejection)
-
-    headers = {
-        "User-Agent": (extra_headers or {}).get("User-Agent", COMMON_HEADERS["User-Agent"]),
-        "Range": f"bytes=0-{MAX_STREAM_CHECK_BYTES - 1}",
-    }
-    if extra_headers and extra_headers.get("Referer"):
-        headers["Referer"] = extra_headers["Referer"]
-
+    """Single GET attempt, direct or through one proxy. Never raises."""
     current_url = url
     try:
         for redirect_count in range(MAX_STREAM_REDIRECTS + 1):
@@ -737,6 +863,7 @@ def check_stream(
                 timeout=STREAM_CHECK_TIMEOUT,
                 allow_redirects=False,
                 stream=True,
+                proxies=proxies,
             )
             if not response.is_redirect:
                 break
@@ -770,18 +897,86 @@ def check_stream(
 
             return inspect_stream_content(
                 current_url, bytes(body),
-                response.headers.get("Content-Type", ""), quality_hint,
+                response.headers.get("Content-Type", ""), "",
             )
     except requests.HTTPError as exc:
         status = exc.response.status_code if exc.response is not None else None
-        if status in {401, 403, 404, 410}:
+        if status in {404, 410}:
+            # The resource itself is genuinely gone.
             return StreamHealth(False, 0, f"HTTP {status}")
-        return StreamHealth(None, 0, f"health check inconclusive: {exc}")
+        if status in {401, 403}:
+            # Could be a geo-block on the checker's own IP, or a short-lived
+            # auth requirement — not strong enough evidence the channel is dead.
+            return StreamHealth(
+                None, 0,
+                f"health check inconclusive: HTTP {status} "
+                "(possible geo/IP block on the checking host, not necessarily dead)",
+            )
+        return StreamHealth(None, 0, f"health check inconclusive: HTTP {status}")
     except requests.RequestException as exc:
         return StreamHealth(None, 0, f"health check inconclusive: {exc}")
 
 
-def check_streams(entries: List[M3UEntry], workers: int) -> None:
+def check_stream(
+    url: str,
+    extra_headers: Optional[Dict[str, str]] = None,
+    proxy_pool: Optional[ProxyPool] = None,
+    max_proxy_attempts: int = MAX_PROXY_ATTEMPTS_PER_STREAM,
+) -> StreamHealth:
+    """Health-check one stream URL.
+
+    Tries up to `max_proxy_attempts` validated VN proxies first (if a pool
+    is supplied and non-empty), then always falls back to a direct request.
+    A proxy that fails to connect at all is marked dead in the pool; a
+    proxy that connects but gets HTTP 401/403 from the origin is left
+    alone, since that may be the origin geo-blocking that exit IP rather
+    than the proxy itself being broken.
+    """
+    rejection = stream_url_rejection(url)
+    if rejection:
+        return StreamHealth(False, 0, rejection)
+
+    headers = {
+        "User-Agent": (extra_headers or {}).get("User-Agent", COMMON_HEADERS["User-Agent"]),
+        "Range": f"bytes=0-{MAX_STREAM_CHECK_BYTES - 1}",
+    }
+    if extra_headers and extra_headers.get("Referer"):
+        headers["Referer"] = extra_headers["Referer"]
+
+    last_result: Optional[StreamHealth] = None
+    proxy_attempts = max_proxy_attempts if proxy_pool and len(proxy_pool) else 0
+    tried_proxies: set = set()
+
+    for _ in range(proxy_attempts):
+        proxy = proxy_pool.get_next()
+        if proxy is None or proxy in tried_proxies:
+            break
+        tried_proxies.add(proxy)
+
+        try:
+            result = _check_stream_once(
+                url, headers, {"http": f"http://{proxy}", "https": f"http://{proxy}"}
+            )
+        except requests.exceptions.ProxyError:
+            proxy_pool.mark_dead(proxy)
+            continue
+
+        last_result = result
+        if result.healthy is not False:
+            return result
+        # 401/403 through a proxy doesn't condemn the proxy itself; any
+        # other failure through a proxy is ambiguous (could be the proxy),
+        # so just move on to the next proxy without marking it dead.
+
+    direct_result = _check_stream_once(url, headers, None)
+    return direct_result if direct_result.healthy is not False else (last_result or direct_result)
+
+
+def check_streams(
+    entries: List[M3UEntry],
+    workers: int,
+    proxy_pool: Optional[ProxyPool] = None,
+) -> None:
     if workers < 1:
         raise ValueError("check-workers must be at least 1")
 
@@ -805,7 +1000,7 @@ def check_streams(entries: List[M3UEntry], workers: int) -> None:
     results: Dict[str, StreamHealth] = {}
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {
-            executor.submit(check_stream, url, "", url_headers.get(key)): key
+            executor.submit(check_stream, url, url_headers.get(key), proxy_pool): key
             for key, url in urls.items()
         }
         for future in as_completed(futures):
@@ -834,11 +1029,11 @@ def check_streams(entries: List[M3UEntry], workers: int) -> None:
     failed = sum(item.healthy is False for item in results.values())
     unknown = sum(item.healthy is None for item in results.values())
     blocked = sum(is_blocked_stream_host(entry.url) for entry in entries)
-    with_custom_headers = len(url_headers)
     print(
         f"[health] checked={len(results):,} healthy={healthy:,} "
         f"failed={failed:,} inconclusive={unknown:,} blocked={blocked:,} "
-        f"custom_headers={with_custom_headers:,}"
+        f"custom_headers={len(url_headers):,} "
+        f"proxy_pool_size={len(proxy_pool) if proxy_pool else 0}"
     )
 
 
@@ -868,7 +1063,9 @@ def health_status_label(entry: M3UEntry) -> str:
     return "INCONCLUSIVE"
 
 
-def log_channel_selection(canonical_id: str, candidates: List[M3UEntry], winner: Optional[M3UEntry]) -> None:
+def log_channel_selection(
+    canonical_id: str, candidates: List[M3UEntry], winner: Optional[M3UEntry]
+) -> None:
     label = (winner and display_label(winner)) or (candidates and display_label(candidates[0])) or canonical_id
     print(f"[select] {canonical_id} ({label}):")
     for entry in candidates:
@@ -1102,6 +1299,7 @@ def optimize(
     mapping_path: Path,
     output_path: Path,
     check_workers: int = STREAM_CHECK_WORKERS,
+    use_vn_proxy: bool = True,
 ) -> None:
     resolver = CanonicalResolver(mapping_path)
 
@@ -1144,7 +1342,16 @@ def optimize(
     logo_map = build_logo_map(all_entries, iptv_org_logos)
     print(f"[logos] mapped={len(logo_map):,}")
 
-    check_streams(all_entries, workers=check_workers)
+    proxy_pool = None
+    if use_vn_proxy:
+        try:
+            vn_proxies = build_vn_proxy_pool(session)
+            if vn_proxies:
+                proxy_pool = ProxyPool(vn_proxies)
+        except Exception as exc:
+            print(f"[proxy] pool build failed, continuing without proxies: {exc}", file=sys.stderr)
+
+    check_streams(all_entries, workers=check_workers, proxy_pool=proxy_pool)
     selected = deduplicate(all_entries, verbose=True)
 
     for entry in selected:
@@ -1194,6 +1401,10 @@ def parse_args():
         "--check-workers", type=int, default=STREAM_CHECK_WORKERS,
         help=f"Concurrent stream checks (default: {STREAM_CHECK_WORKERS})",
     )
+    parser.add_argument(
+        "--no-vn-proxy", action="store_true",
+        help="Skip scraping/using Vietnam proxies for health checks (default: enabled).",
+    )
     return parser.parse_args()
 
 
@@ -1204,6 +1415,7 @@ def main() -> int:
             mapping_path=Path(args.mapping),
             output_path=Path(args.output),
             check_workers=args.check_workers,
+            use_vn_proxy=not args.no_vn_proxy,
         )
         return 0
     except KeyboardInterrupt:
