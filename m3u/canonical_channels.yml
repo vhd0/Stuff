@@ -36,7 +36,7 @@ channels:
   tv360_su_kien: {name: TV360 Sự kiện, provider: TV360, group: SU_KIEN, aliases: [TV360 Sự kiện, TV360 Su Kien, TV360 Event, TV360 Events]}
   fpt_su_kien: {name: FPT Sự kiện, provider: FPT, group: SU_KIEN, aliases: [FPT Sự kiện, FPT Su Kien, FPT Play Sự kiện, FPT Event, FPT Events]}
   vtvprime: {name: VTVPrime, provider: VTVPrime, group: SU_KIEN, aliases: [VTVPrime, VTV Prime, VTVPrime HD]}
-  vietnam_today: {name: Vietnam Today, provider: VTV, group: VTV, aliases: [Vietnam Today, VietNam Today, VietnamToday.vn@HD, vietnamtoday]}
+  vietnam_today: {name: Vietnam Today, provider: VTV, group: THIET_YEU, aliases: [Vietnam Today, VietNam Today, VietnamToday.vn@HD, vietnamtoday]}
   htv5: {name: HTV5, provider: HTV, group: HTV, aliases: [HTV5, HTV5 - B Channel, HTV5 Bchannel, B Channel, Bchannel.vn]}
   htv_sports: {name: HTV Thể Thao, provider: HTV, group: HTV, aliases: [HTV Thể Thao, HTV Thể Thao HD, HTV Sports, HTVSports.vn@SD, htvthethaohd]}
   htvc_family: {name: HTVC Gia Đình, provider: HTVC, group: HTVC, aliases: [HTVC Gia Đình, HTVC Gia đình HD, HTVC Family, HTVCFamily.vn@SD, htvcgiadinhhd]}
