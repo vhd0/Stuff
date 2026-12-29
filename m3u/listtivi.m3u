@@ -1,31 +1,37 @@
 #EXTM3U url-tvg="https://lichphatsong.io.vn/epg.xml"
-#EXTINF:-1 tvg-id="VTV1.vn@HD" tvg-name="VTV1" group-title="📺 VTV" tvg-logo="https://i.imgur.com/63dG6wi.png",VTV1
-https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8
+#EXTINF:-1 tvg-id="vtv1hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/63dG6wi.png" tvg-name="VTV1",VTV1
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv1/playlist-pre_1080p.m3u8
 #EXTINF:0 tvg-id="vtv2hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/O1lByjT.png" tvg-name="VTV2",VTV2
 https://vmttv.dpdns.org/tv360/?id=vtv2
-#EXTINF:0 tvg-id="vtv3hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/3mXVW13.png" tvg-name="VTV3",VTV3
-https://vmttv.dpdns.org/tv360/?id=vtv3
+#EXTINF:-1 tvg-id="vtv3hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/3mXVW13.png" tvg-name="VTV3",VTV3
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv3/playlist-pre_1080p.m3u8
 #EXTINF:0 tvg-id="vtv4hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/5rgaQhX.png" tvg-name="VTV4",VTV4
 https://vmttv.dpdns.org/tv360/?id=vtv4
 #EXTINF:-1 tvg-id="vtv5hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/0ZGdD4I.png" tvg-name="VTV5",VTV5
 #EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="vtv5hdtnb" group-title="📺 VTV" tvg-logo="https://i.imgur.com/Yf4YMXK.png" tvg-name="VTV5 Tây Nam Bộ",VTV5 Tây Nam Bộ
-https://vmttv.dpdns.org/tv360/?id=vtv5-tay-nam-bo
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="vtv5hdtn" group-title="📺 VTV" tvg-logo="https://i.imgur.com/tKidqX2.png" tvg-name="VTV5 Tây Nguyên",VTV5 Tây Nguyên
-https://vmttv.dpdns.org/tv360/?id=vtv5-tay-nguyen
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/playlist-pre_1080p.m3u8
 #EXTINF:0 tvg-id="vtv6hd" tvg-id="vtv6hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/lNz42Q7.png" tvg-name="VTV6",VTV6
 #EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6tt/playlist-pre_1080p.m3u8
-#EXTINF:-1 tvg-id="vtv7hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/mMSyhyc.png" tvg-name="VTV7",VTV7
+#EXTINF:0 tvg-id="vtv7hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/mMSyhyc.png" tvg-name="VTV7",VTV7
+https://vmttv.dpdns.org/tv360/?id=vtv7
+#EXTINF:-1 tvg-id="vtv8hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/7gPf8KR.png" tvg-name="VTV8",VTV8
 #EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
-https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/playlist-pre_1080p.m3u8
-#EXTINF:0 tvg-id="vtv8hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/7gPf8KR.png" tvg-name="VTV8",VTV8
-https://vmttv.dpdns.org/tv360/?id=vtv8
-#EXTINF:0 tvg-id="vtv9hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/Ux61y3r.png" tvg-name="VTV9",VTV9
-https://vmttv.dpdns.org/tv360/?id=vtv9
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/playlist-pre_1080p.m3u8
+#EXTINF:-1 tvg-id="vtv9hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/Ux61y3r.png" tvg-name="VTV9",VTV9
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="vtv10hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/380qIt5.png" tvg-name="VTV10",VTV10
-https://vmttv.dpdns.org/tv360/?id=vtv10
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="28" tvg-logo="https://img.hplus.com.vn/226x127/poster/2018/07/16/185783-505482-HTV1.png" group-title="📺 HTV" tvg-name="HTV1",HTV1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36
 #EXTVLCOPT:http-referrer=https://hplus.com.vn/
@@ -208,8 +214,10 @@ https://tv.locket.top/tv360.m3u8?id=khanhhoa
 #EXTVLCOPT:http-referrer=https://ktv.org.vn/
 #EXTVLCOPT:http-origin=https://ktv.org.vn/
 https://rd.locket.top/tv360.m3u8?id=khanhhoa1
-#EXTINF:-1 group-title="🏙️ Địa phương" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230609/452199d7-af7a-4b00-b0e7-a0f588b97d83.jpg" tvg-id="" tvg-name="Lai Châu TV",Lai Châu TV
-https://luuchieu.truyenhinhso.vn/media/live/AF157BFA0E9FE004C61AD76E/index.m3u8
+#EXTINF:-1 tvg-id="81" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230609/452199d7-af7a-4b00-b0e7-a0f588b97d83.jpg" group-title="🏙️ Địa phương" tvg-name="Lai Châu TV",Lai Châu TV
+#EXTVLCOPT:http-referrer=https://vtvgo.vn/
+#EXTVLCOPT:http-origin=https://vtvgo.vn
+https://rd.locket.top/tv360.m3u8?id=laichau
 #EXTINF:-1 tvg-id="67" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20231213/1dcdb882-21c3-4cdf-b533-2a40559b383c.jpg" group-title="🏙️ Địa phương" tvg-name="Lào Cai TV",Lào Cai TV
 #EXTVLCOPT:http-referrer=https://vtvgo.vn/
 #EXTVLCOPT:http-origin=https://vtvgo.vn
@@ -236,14 +244,17 @@ https://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/playlist.m3
 #EXTVLCOPT:http-referrer=https://vtvgo.vn/
 #EXTVLCOPT:http-origin=https://vtvgo.vn
 https://tv.locket.top/tv360.m3u8?id=nghean
-#EXTINF:-1 group-title="🏙️ Địa phương" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230610/23ce5d79-1d75-4207-b4eb-5639ecb76cb4.jpg" tvg-id="" tvg-name="Ninh Bình TV",Ninh Bình TV
-https://live-hq.evgcdn.net/live/28597f8fd7ea5064d0f84ab00b3699dfd86/chunklist.m3u8
+#EXTINF:-1 tvg-id="65" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230610/23ce5d79-1d75-4207-b4eb-5639ecb76cb4.jpg" group-title="🏙️ Địa phương" tvg-name="Ninh Bình TV",Ninh Bình TV
+#EXTVLCOPT:http-user-agent=Dalvik/2.1.0 (Linux; U; Android 11; Pixel Build/RQ1A.210105.003)
+https://rd.locket.top/tv360.m3u8?id=ninhbinh
 #EXTINF:-1 tvg-id="107" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230609/121a9fe5-fc3d-4565-bb55-a778c787924a.jpg" group-title="🏙️ Địa phương" tvg-name="Phú Thọ TV",Phú Thọ TV
 #EXTVLCOPT:http-referrer=https://vtvgo.vn/
 #EXTVLCOPT:http-origin=https://vtvgo.vn
 https://liveh34.vtvprime.vn/hls/PHUTHOTV/index.m3u8
-#EXTINF:-1 tvg-id="QuangNgaiTV.vn@SD" tvg-name="Quảng Ngãi TV1" group-title="🏙️ Địa phương" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20260421/2026042113/phPCrNicoD-QN1-THUMBNAIL-KENHVTVgo-500x281.webp",Quảng Ngãi TV1
-https://live.mediatech.vn/live/285aaa79b4b265a457d81bb72bc32e2c114/chunklist.m3u8
+#EXTINF:-1 tvg-id="78" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20260421/2026042113/phPCrNicoD-QN1-THUMBNAIL-KENHVTVgo-500x281.webp" group-title="🏙️ Địa phương" tvg-name="Quảng Ngãi TV1",Quảng Ngãi TV1
+#EXTVLCOPT:http-referrer=https://vtvgo.vn/
+#EXTVLCOPT:http-origin=https://vtvgo.vn
+https://rd.locket.top/tv360.m3u8?id=quangngai
 #EXTINF:-1 group-title="🏙️ Địa phương" tvg-logo="https://vtvgo-assets.vtvdigital.vn/assets/images/v2/channel/20260421/2026042113/izb5kvSgfS-QN2-THUMBNAIL-KENHVTVgo-500x281.webp" tvg-id="" tvg-name="Quảng Ngãi TV2",Quảng Ngãi TV2
 https://ott3.nethubtv.vn/live/bentretv/playlist.m3u8
 #EXTINF:-1 tvg-id="68" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230610/f5a1165b-d981-47e7-8c14-faa56608130e.jpg" group-title="🏙️ Địa phương" tvg-name="Quảng Ninh TV1",Quảng Ninh TV1
