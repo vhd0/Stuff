@@ -2,10 +2,12 @@
 #EXTINF:-1 tvg-id="vtv1hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/63dG6wi.png" tvg-name="VTV1",VTV1
 #EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv1/playlist-pre_1080p.m3u8
-#EXTINF:0 tvg-id="vtv2hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/O1lByjT.png" tvg-name="VTV2",VTV2
-https://vmttv.dpdns.org/tv360/?id=vtv2
-#EXTINF:0 tvg-id="vtv3hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/3mXVW13.png" tvg-name="VTV3",VTV3
-https://vmttv.dpdns.org/tv360/?id=vtv3
+#EXTINF:-1 tvg-id="vtv2hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/O1lByjT.png" tvg-name="VTV2",VTV2
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv2/playlist-pre_1080p.m3u8
+#EXTINF:-1 tvg-id="vtv3hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/3mXVW13.png" tvg-name="VTV3",VTV3
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv3/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="VTV4.vn@HD" tvg-name="VTV4" group-title="📺 VTV" tvg-logo="https://i.imgur.com/5rgaQhX.png",VTV4
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/master.m3u8
 #EXTINF:-1 tvg-id="vtv5hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/0ZGdD4I.png" tvg-name="VTV5",VTV5
@@ -20,12 +22,14 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/playlist-pre_1080p.m3u8
 #EXTINF:0 tvg-id="vtv6hd" tvg-id="vtv6hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/lNz42Q7.png" tvg-name="VTV6",VTV6
 #EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6tt/playlist-pre_1080p.m3u8
-#EXTINF:-1 tvg-id="VTV7.vn@HD" tvg-name="VTV7" group-title="📺 VTV" tvg-logo="https://i.imgur.com/mMSyhyc.png",VTV7
-https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/master.m3u8
+#EXTINF:-1 tvg-id="vtv7hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/mMSyhyc.png" tvg-name="VTV7",VTV7
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="VTV8.vn@HD" tvg-name="VTV8" group-title="📺 VTV" tvg-logo="https://i.imgur.com/7gPf8KR.png",VTV8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/master.m3u8
-#EXTINF:0 tvg-id="vtv9hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/Ux61y3r.png" tvg-name="VTV9",VTV9
-https://vmttv.dpdns.org/tv360/?id=vtv9
+#EXTINF:-1 tvg-id="vtv9hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/Ux61y3r.png" tvg-name="VTV9",VTV9
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="vtv10hd" group-title="📺 VTV" tvg-logo="https://i.imgur.com/380qIt5.png" tvg-name="VTV10",VTV10
 #EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/playlist-pre_1080p.m3u8
@@ -139,8 +143,9 @@ https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd
 https://liveh12.vtvprime.vn/hls/ANNINHTV/index.m3u8
 #EXTINF:-1 tvg-id="QPVN.vn@HD" tvg-name="QPVN" group-title="⭐ Thiết yếu" tvg-logo="https://i.imgur.com/OOopwU1.png",QPVN
 https://qpvn.vn/live/qpvn/master.m3u8
-#EXTINF:-1 tvg-id="VietnamToday.vn@HD" tvg-name="Vietnam Today" group-title="⭐ Thiết yếu" tvg-logo="https://i.imgur.com/GSb80Ej.png",Vietnam Today
-https://amagi-live.ondemandkorea.com/amgplt0456.m3u8
+#EXTINF:-1 tvg-id="vietnamtoday" group-title="⭐ Thiết yếu" tvg-logo="https://i.imgur.com/GSb80Ej.png" tvg-name="Vietnam Today",Vietnam Today
+#EXTVLCOPT:http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36 Edge/12.246"
+https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vietnamtoday/playlist-pre_1080p.m3u8
 #EXTINF:-1 tvg-id="AnGiangTV1.vn@SD" tvg-name="An Giang TV1" group-title="🏙️ Địa phương" tvg-logo="https://vtvgo-images.vtvdigital.vn/images/20230615/52a9c209-cb9e-455a-8e1d-b25a9ac34bb2.jpg",An Giang TV1
 https://luuchieu.truyenhinhso.vn/media/live/EC0F7C1B237EB60327827853/index.m3u8
 #EXTINF:-1 tvg-id="194" tvg-logo="https://images.fptplay53.net/media/channels/OTT/2025/07/29/icon_channel_an-giang_175372455025.jpg" group-title="🏙️ Địa phương" tvg-name="An Giang TV2",An Giang TV2
