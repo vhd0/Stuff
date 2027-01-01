@@ -1,13 +1,3 @@
-# Canonical channel map - logo-enriched
-# Logo policy:
-# - `logo` is a direct image URL; `logo_source` records its provenance.
-# - `logo_status: official` means the channel/image association is supported by an
-#   operator/platform channel catalogue or official channel page.
-# - Missing logo fields are intentional: no sufficiently verified official direct
-#   image URL was found. Do not substitute a platform brand logo or guessed URL.
-# - optimize_m3u.py should prefer mapping.logo over harvested playlist/API logos.
-# Existing channel IDs, groups and aliases are otherwise retained.
-
 channels:
   vtv1:
     name: VTV1
@@ -20,9 +10,9 @@ channels:
     - VTV1.vn
     - VTV1.vn@HD
     - VTV1HD
-    logo: https://htvc.vn/uploads/cache/thumbnail/2022-05-24/9781596-026-vtv1.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV1%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv2:
     name: VTV2
     provider: VTV
@@ -34,6 +24,9 @@ channels:
     - VTV2.vn
     - VTV2.vn@HD
     - VTV2HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV2%20phi%C3%AAn%20b%E1%BA%A3n%20n%C3%B4ng%20nghi%E1%BB%87p.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv3:
     name: VTV3
     provider: VTV
@@ -45,6 +38,9 @@ channels:
     - VTV3.vn
     - VTV3.vn@HD
     - VTV3HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV3%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv4:
     name: VTV4
     provider: VTV
@@ -56,6 +52,9 @@ channels:
     - VTV4.vn
     - VTV4.vn@HD
     - VTV4HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV4%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv5:
     name: VTV5
     provider: VTV
@@ -67,9 +66,9 @@ channels:
     - VTV5.vn
     - VTV5.vn@HD
     - VTV5HD
-    logo: https://htvc.vn/uploads/cache/thumbnail/2022-11-10/8503710-073-vtv5.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV5%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv5tnb:
     name: VTV5 Tây Nam Bộ
     provider: VTV
@@ -81,6 +80,9 @@ channels:
     - VTV5TNB
     - vtv5hdtnb
     - VTV5TayNamBo.vn@HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV5%20T%C3%A2y%20Nam%20B%E1%BB%99%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv5tn:
     name: VTV5 Tây Nguyên
     provider: VTV
@@ -92,6 +94,9 @@ channels:
     - VTV5TN
     - vtv5hdtn
     - VTV5TayNguyen.vn@HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV5%20T%C3%A2y%20Nguy%C3%AAn%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv6:
     name: VTV6
     provider: VTV
@@ -102,6 +107,9 @@ channels:
     - VTV6 HD
     - VTV6.vn
     - VTV6HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/%E2%80%8EVTV6%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv7:
     name: VTV7
     provider: VTV
@@ -112,6 +120,9 @@ channels:
     - VTV7 HD
     - VTV7.vn
     - VTV7HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV7%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv8:
     name: VTV8
     provider: VTV
@@ -122,6 +133,9 @@ channels:
     - VTV8 HD
     - VTV8.vn
     - VTV8HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV8%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv9:
     name: VTV9
     provider: VTV
@@ -132,6 +146,9 @@ channels:
     - VTV9 HD
     - VTV9.vn
     - VTV9HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/%E2%80%8EVTV9%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtv10:
     name: VTV10
     provider: VTV
@@ -142,6 +159,9 @@ channels:
     - VTV10 HD
     - VTV10.vn
     - VTV10HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTV10%20phi%C3%AAn%20b%E1%BA%A3n%20m%E1%BB%9Bi%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htv1:
     name: HTV1
     provider: HTV
@@ -152,9 +172,9 @@ channels:
     - HTV1 HD
     - HTV1.vn
     - HTV1HD
-    logo: https://htvc.vn/uploads/cache/thumbnail/2022-05-24/8884403-002-htv1.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTV1.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htv2:
     name: HTV2
     provider: HTV
@@ -165,6 +185,9 @@ channels:
     - HTV2 HD
     - HTV2.vn
     - HTV2HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTV2%20-%20Vie%20CHANNEL%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htv3:
     name: HTV3
     provider: HTV
@@ -175,6 +198,9 @@ channels:
     - HTV3 HD
     - HTV3.vn
     - HTV3HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTV3.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htv4:
     name: HTV4
     provider: HTV
@@ -185,6 +211,9 @@ channels:
     - HTV4 HD
     - HTV4.vn
     - HTV4HD
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/HTV4.jpg
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   htv7:
     name: HTV7
     provider: HTV
@@ -195,9 +224,9 @@ channels:
     - HTV7 HD
     - HTV7.vn
     - HTV7HD
-    logo: https://htvc.vn/uploads/cache/thumbnail/2015-03-26/8986847-logo-htv7a.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTV7%20HD%20%E2%80%A2%20B%E1%BA%A3n%204.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htv9:
     name: HTV9
     provider: HTV
@@ -208,9 +237,9 @@ channels:
     - HTV9 HD
     - HTV9.vn
     - HTV9HD
-    logo: https://htvc.vn/uploads/cache/thumbnail/2015-03-26/2931478-logo-htv9a.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTV9%20HD%20%E2%80%A2%20B%E1%BA%A3n%204.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   qpvn:
     name: QPVN
     provider: QPVN
@@ -220,9 +249,9 @@ channels:
     - QPVN HD
     - Quốc phòng Việt Nam
     - Quoc phong Viet Nam
-    logo: https://htvc.vn/uploads/cache/thumbnail/2022-05-24/3294196-qpvn.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Truy%E1%BB%81n%20h%C3%ACnh%20Qu%E1%BB%91c%20ph%C3%B2ng%20Vi%E1%BB%87t%20Nam%20HD%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   antv:
     name: ANTV
     provider: ANTV
@@ -232,9 +261,9 @@ channels:
     - ANTV HD
     - An Ninh TV
     - AnNinhTV
-    logo: https://htvc.vn/uploads/cache/thumbnail/2022-05-24/8035151-062-antv.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/ANTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20C%C3%B4ng%20an%20Nh%C3%A2n%20d%C3%A2n%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_sports:
     name: ON Sports
     provider: VTVCAB
@@ -246,9 +275,9 @@ channels:
     - On Sports 50fps
     - VTVcab 3
     - VTVcab3
-    logo: https://htvc.vn/uploads/cache/thumbnail/2024-09-10/8521205-8291851-vtvcab-.png
-    logo_source: HTVC official channel catalogue (ON Sports / VTVCab 3)
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/ON%20Sports%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_sports_plus:
     name: ON Sports+
     provider: VTVCAB
@@ -259,9 +288,9 @@ channels:
     - ON Sports Plus
     - VTVcab 6
     - VTVcab6
-    logo: https://img.vtvprime.vn/lADQ_rO_nABdAkne8asD7n2GYsHChTrAkBvX33cOE1A/rs:fit:76:76/czM6Ly9wcmQtc24taW1hZ2VzL2NoYW5uZWwvNDkxYzkxNDItOWEzZi00MDNmLWExOTMtZDdkZGIzYmM0MzI1LnBuZw==.png
-    logo_source: VTV Prime channel catalogue CDN
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/On%20Sports%2B%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_football:
     name: ON Football
     provider: VTVCAB
@@ -273,6 +302,9 @@ channels:
     - On Football 50fps
     - VTVcab 16
     - VTVcab16
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/ON%20Football%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_sports_news:
     name: ON Sports News
     provider: VTVCAB
@@ -283,6 +315,9 @@ channels:
     - On Sports News 50fps
     - VTVcab 18
     - VTVcab18
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/ON%20Sports%20News%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_golf:
     name: ON Golf
     provider: VTVCAB
@@ -292,6 +327,9 @@ channels:
     - ON Golf
     - VTVcab 23
     - VTVcab23
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/ON%20Golf%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_movies:
     name: ON Movies
     provider: VTVCAB
@@ -301,6 +339,9 @@ channels:
     - ON Movies HD
     - On Movies - You TV
     - VTVcab Movies
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab4%20-%20ON%20Movies%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_kids:
     name: ON Kids
     provider: VTVCAB
@@ -309,6 +350,9 @@ channels:
     - ON Kids
     - ON Kids HD
     - VTVcab Kids
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab21%20-%20ON%20Kids%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_music:
     name: ON Music
     provider: VTVCAB
@@ -316,6 +360,9 @@ channels:
     aliases:
     - ON Music
     - ON Music HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab15%20-%20ON%20Music%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   tv360_su_kien:
     name: TV360 Sự kiện
     provider: TV360
@@ -352,6 +399,9 @@ channels:
     - VietNam Today
     - VietnamToday.vn@HD
     - vietnamtoday
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Vietnam%20Today%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htv5:
     name: HTV5
     provider: HTV
@@ -362,6 +412,9 @@ channels:
     - HTV5 Bchannel
     - B Channel
     - Bchannel.vn
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/HTV5.jpg
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   htv_sports:
     name: HTV Thể Thao
     provider: HTV
@@ -372,6 +425,9 @@ channels:
     - HTV Sports
     - HTVSports.vn@SD
     - htvthethaohd
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTV%20Th%E1%BB%83%20Thao%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htvc_family:
     name: HTVC Gia Đình
     provider: HTVC
@@ -382,9 +438,9 @@ channels:
     - HTVC Family
     - HTVCFamily.vn@SD
     - htvcgiadinhhd
-    logo: https://htvc.vn/uploads/cache/thumbnail/2024-09-10/6337735-2171812-021-gia.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTVC%20Gia%20%C4%90%C3%ACnh%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htvc_movies:
     name: HTVC Phim
     provider: HTVC
@@ -394,9 +450,9 @@ channels:
     - HTVC Movies
     - HTVCMovies.vn@SD
     - htvcphimhd
-    logo: https://htvc.vn/uploads/cache/thumbnail/2017-04-10/7746138-logo-kenh-phim-.png
-    logo_source: HTVC official channel catalogue; direct image endpoint listed, image fetch could not be verified
-    logo_status: review
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTVC%20Phim%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htvc_plus:
     name: HTVC Plus
     provider: HTVC
@@ -406,6 +462,9 @@ channels:
     - HTVC Plus HD
     - HTVCPlus.vn@SD
     - htvcplushd
+    logo: https://vietanhtv.id.vn/logo/htvcplus.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   htvc_pure_vietnamese:
     name: HTVC Thuần Việt
     provider: HTVC
@@ -416,9 +475,9 @@ channels:
     - HTVC Pure Vietnamese
     - HTVCPureVietnamese.vn@SD
     - htvcthuanviet
-    logo: https://htvc.vn/uploads/cache/thumbnail/2023-04-20/4693007-007-thuan-viet.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTVC%20Thu%E1%BA%A7n%20Vi%E1%BB%87t%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htvc_travel_life:
     name: HTVC Du Lịch và Cuộc Sống
     provider: HTVC
@@ -429,9 +488,9 @@ channels:
     - HTVC Travel and Life
     - HTVCTravelandLife.vn@SD
     - htvcdulichhd
-    logo: https://htvc.vn/uploads/cache/thumbnail/2015-03-26/9681507-logo-htvc-dulic.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTVC%20Du%20l%E1%BB%8Bch%20v%C3%A0%20Kh%C3%A1m%20ph%C3%A1%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   htvc_women:
     name: HTVC Phụ Nữ
     provider: HTVC
@@ -442,9 +501,9 @@ channels:
     - HTVC Women
     - HTVCWomen.vn@SD
     - htvcphunuhd
-    logo: https://htvc.vn/uploads/cache/thumbnail/2016-10-20/425058-logo-phunu-fina.png
-    logo_source: HTVC official channel catalogue
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/HTVC%20Ph%E1%BB%A5%20N%E1%BB%AF%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_bibi:
     name: ON BiBi
     provider: VTVCAB
@@ -453,9 +512,9 @@ channels:
     - ON BiBi
     - ON BiBi HD
     - ONBiBi.vn@SD
-    logo: https://img.vtvprime.vn/ipIjSIWWy454hRG4tOZ_9_xmDaW5gBShReUvryUaN5I/rs:fit:76:76/czM6Ly9wcmQtc24taW1hZ2VzL2NoYW5uZWwvYzI3NWExNmEtNTMwOS00ZWE3LWJjMjMtYTMyNGIwZDczNGJlLnBuZw==.png
-    logo_source: VTV Prime channel catalogue CDN
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab8%20-%20ON%20BiBi%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_cine:
     name: ON Cine
     provider: VTVCAB
@@ -464,6 +523,9 @@ channels:
     - ON Cine
     - ON Cine HD
     - ONCine.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab10%20-%20ON%20Cine%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_e_channel:
     name: ON E Channel
     provider: VTVCAB
@@ -473,6 +535,9 @@ channels:
     - ON E-Channel
     - ON E- Channel
     - ONEChannel.vn@HD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab5%20-%20ON%20E%20Channel%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_info:
     name: ON Info TV
     provider: VTVCAB
@@ -481,6 +546,9 @@ channels:
     - ON Info TV
     - ON Info
     - ONInfoTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab9%20-%20ON%20Info%20TV%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_life:
     name: ON Life
     provider: VTVCAB
@@ -489,6 +557,9 @@ channels:
     - ON Life
     - ON Life HD
     - ONLife.vn@SD
+    logo: https://img-ali1.tv360.vn/image1/2023/07/19/09/1689732652862/f124f55c3587_640_360.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   on_o2tv:
     name: ON O2TV
     provider: VTVCAB
@@ -497,6 +568,9 @@ channels:
     - ON O2TV
     - ON O2 TV
     - ONO2TV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab7%20-%20ON%20O2TV%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_phim_viet:
     name: ON Phim Việt
     provider: VTVCAB
@@ -505,6 +579,9 @@ channels:
     - ON Phim Việt
     - ON Phim Viet
     - ONPhimViet.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab2%20-%20ON%20Phim%20Vi%E1%BB%87t%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_style:
     name: ON Style TV
     provider: VTVCAB
@@ -513,6 +590,9 @@ channels:
     - ON Style TV
     - ON Style
     - ONStyleTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab12%20-%20ON%20Style%20TV%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_trending:
     name: ON Trending TV
     provider: VTVCAB
@@ -521,6 +601,9 @@ channels:
     - ON Trending TV
     - ON TRENDING TV
     - ONTrendingTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab17%20-%20ON%20Trending%20TV.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_v_family:
     name: ON V Family
     provider: VTVCAB
@@ -529,6 +612,9 @@ channels:
     - ON V Family
     - ON V-Family
     - ONVFamily.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab20%20-%20ON%20VFamily.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_vie_dramas:
     name: ON Vie Dramas
     provider: VTVCAB
@@ -536,9 +622,9 @@ channels:
     aliases:
     - ON Vie Dramas
     - ONVieDramas.vn@SD
-    logo: https://img.vtvprime.vn/iEsycYg5lMHqSRPWiQk2aJgoFmvhsdtVCy4NP_v1q14/rs:fit:76:76/czM6Ly9wcmQtc24taW1hZ2VzL2NoYW5uZWwvMmExZjgwNGYtNjc0Yi00ZjYzLThjZWMtNjgwN2NkNThhYTRkLnBuZw==.png
-    logo_source: VTV Prime channel catalogue CDN
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab19%20-%20ON%20Vie%20DRAMAS%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   on_vie_giai_tri:
     name: ON Vie Giải Trí
     provider: VTVCAB
@@ -547,9 +633,9 @@ channels:
     - ON Vie Giải Trí
     - ON Vie Giai Tri
     - ONVieGiaiTri.vn@HD
-    logo: https://img.vtvprime.vn/VchyigEZ6-0k6KDnNxI_IDJNHp-LtTL3TkYa1xeHSPo/rs:fit:76:76/czM6Ly9wcmQtc24taW1hZ2VzL2NoYW5uZWwvZjVhZDhkNmItMTQ4NS00YjYxLThhMDEtNTdiYzBiMjU2NGU1LnBuZw==.png
-    logo_source: VTV Prime channel catalogue CDN
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/VTVCab1%20-%20ON%20Vie%20GI%E1%BA%A2I%20TR%C3%8D%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   thvl1:
     name: THVL1
     provider: THVL
@@ -562,6 +648,9 @@ channels:
     - Vinh Long TV 1
     - VinhLongTV1.vn@SD
     - vinhlong1hd
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Truy%E1%BB%81n%20h%C3%ACnh%20V%C4%A9nh%20Long%201%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   thvl2:
     name: THVL2
     provider: THVL
@@ -574,6 +663,9 @@ channels:
     - Vinh Long TV 2
     - VinhLongTV2.vn@SD
     - vinhlong2hd
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Truy%E1%BB%81n%20h%C3%ACnh%20V%C4%A9nh%20Long%202%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   thvl3:
     name: THVL3
     provider: THVL
@@ -586,6 +678,9 @@ channels:
     - Vinh Long TV 3
     - VinhLongTV3.vn@SD
     - vinhlong3hd
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Truy%E1%BB%81n%20h%C3%ACnh%20V%C4%A9nh%20Long%203%20HD%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   thvl4:
     name: THVL4
     provider: THVL
@@ -598,6 +693,9 @@ channels:
     - Vinh Long TV 4
     - VinhLongTV4.vn@SD
     - vinhlong4hd
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Truy%E1%BB%81n%20h%C3%ACnh%20V%C4%A9nh%20Long%204%20HD%20%E2%80%A2%20B%E1%BA%A3n%203.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   thvl5:
     name: THVL5
     provider: THVL
@@ -610,6 +708,9 @@ channels:
     - Vinh Long TV 5
     - VinhLongTV5.vn@SD
     - vinhlong5hd
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Truy%E1%BB%81n%20h%C3%ACnh%20V%C4%A9nh%20Long%205%20HD%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   vtvgophim:
     name: VTVGo Phim
     provider: VTV
@@ -625,6 +726,9 @@ channels:
     aliases:
     - SCTV Phim Tổng Hợp
     - SCTV Phim Tong Hop
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctvpth.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   tvb_vietnam:
     name: TVB Việt Nam
     provider: TVB
@@ -634,6 +738,9 @@ channels:
     - TVB Vietnam
     - TVBVietnam.vn@SD
     - tvbvn
+    logo: https://tvbaw-na.s3.us-west-1.amazonaws.com/hb/TVB%20Vietnam%20Banner_Side.jpg
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   hitv:
     name: HiTV
     provider: HiTV
@@ -642,6 +749,9 @@ channels:
     - HiTV
     - HiTV.vn@SD
     - hitv
+    logo: https://img-zlr1.tv360.vn/image1/2020_09_23/1600823412691/61627b84a612_640_360.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   youtv:
     name: YouTV
     provider: YouTV
@@ -651,6 +761,9 @@ channels:
     - You TV
     - YouTV.vn@SD
     - youtv
+    logo: https://img-ali1.tv360.vn/image1/2020_09_23/1600823396313/7b474bf7bbce_640_360.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv1:
     name: SCTV1
     provider: SCTV
@@ -659,6 +772,9 @@ channels:
     - SCTV1
     - SCTV 1
     - SCTV1.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV1%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv2:
     name: SCTV2
     provider: SCTV
@@ -670,9 +786,9 @@ channels:
     - SCTV2 - TodayTV
     - TodayTV
     - SCTV2.vn@SD
-    logo: https://www.sctv.com.vn/Media/KenhTrai/SCTV2.png
-    logo_source: SCTV official website
-    logo_status: official
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV2%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv3:
     name: SCTV3
     provider: SCTV
@@ -681,6 +797,9 @@ channels:
     - SCTV3
     - SCTV 3
     - SCTV3.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV3%20-%20SeeTV%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv4:
     name: SCTV4
     provider: SCTV
@@ -689,6 +808,9 @@ channels:
     - SCTV4
     - SCTV 4
     - SCTV4.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV4%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv5:
     name: SCTV5
     provider: SCTV
@@ -696,6 +818,9 @@ channels:
     aliases:
     - SCTV5
     - SCTV 5
+    logo: https://raw.githubusercontent.com/vuminhthanh12/Logo/refs/heads/main/SCTV5.jpg
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv6:
     name: SCTV6
     provider: SCTV
@@ -704,6 +829,9 @@ channels:
     - SCTV6
     - SCTV 6
     - SCTV6.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV6%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv7:
     name: SCTV7
     provider: SCTV
@@ -712,6 +840,9 @@ channels:
     - SCTV7
     - SCTV 7
     - SCTV7.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV7%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv8:
     name: SCTV8
     provider: SCTV
@@ -719,6 +850,9 @@ channels:
     aliases:
     - SCTV8
     - SCTV 8
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV8%20-%20ViTV.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv9:
     name: SCTV9
     provider: SCTV
@@ -727,6 +861,9 @@ channels:
     - SCTV9
     - SCTV 9
     - SCTV9.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV9%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv10:
     name: SCTV10
     provider: SCTV
@@ -734,6 +871,9 @@ channels:
     aliases:
     - SCTV10
     - SCTV 10
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV10.jpg
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv11:
     name: SCTV11
     provider: SCTV
@@ -742,6 +882,9 @@ channels:
     - SCTV11
     - SCTV 11
     - SCTV11.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV11%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv12:
     name: SCTV12
     provider: SCTV
@@ -750,6 +893,9 @@ channels:
     - SCTV12
     - SCTV 12
     - SCTV12.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV12%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv13:
     name: SCTV13
     provider: SCTV
@@ -758,6 +904,9 @@ channels:
     - SCTV13
     - SCTV 13
     - SCTV13.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV13%20-%20Lady%20TV%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv14:
     name: SCTV14
     provider: SCTV
@@ -766,6 +915,9 @@ channels:
     - SCTV14
     - SCTV 14
     - SCTV14.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV14%20-%20K%C3%AAnh%20Phim%20Vi%E1%BB%87t%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv15:
     name: SCTV15
     provider: SCTV
@@ -773,6 +925,9 @@ channels:
     aliases:
     - SCTV15
     - SCTV 15
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV15%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv16:
     name: SCTV16
     provider: SCTV
@@ -781,6 +936,9 @@ channels:
     - SCTV16
     - SCTV 16
     - SCTV16.vn@SD
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv16.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv17:
     name: SCTV17
     provider: SCTV
@@ -788,6 +946,9 @@ channels:
     aliases:
     - SCTV17
     - SCTV 17
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/SCTV17%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sctv18:
     name: SCTV18
     provider: SCTV
@@ -796,6 +957,9 @@ channels:
     - SCTV18
     - SCTV 18
     - SCTV18.vn@SD
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv18.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv19:
     name: SCTV19
     provider: SCTV
@@ -804,6 +968,9 @@ channels:
     - SCTV19
     - SCTV 19
     - SCTV19.vn@SD
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/sctv19.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv20:
     name: SCTV20
     provider: SCTV
@@ -812,6 +979,9 @@ channels:
     - SCTV20
     - SCTV 20
     - SCTV20.vn@SD
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV20.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv21:
     name: SCTV21
     provider: SCTV
@@ -820,6 +990,9 @@ channels:
     - SCTV21
     - SCTV 21
     - SCTV21 - Việt Nam Ký Ức
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV21.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   sctv22:
     name: SCTV22
     provider: SCTV
@@ -827,6 +1000,9 @@ channels:
     aliases:
     - SCTV22
     - SCTV 22
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/SCTV22.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   angiang1:
     name: An Giang TV1
     provider: ATV
@@ -838,6 +1014,9 @@ channels:
     - ATV1 - Báo và PTTH An Giang
     - AnGiangTV1.vn@SD
     - angiang1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/ATV1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20An%20Giang%201%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   angiang2:
     name: An Giang TV2
     provider: ATV
@@ -849,6 +1028,9 @@ channels:
     - ATV2 | Báo và PTTH An Giang
     - AnGiangTV2.vn@SD
     - angiang2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/ATV2%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20An%20Giang%202%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   angiang3:
     name: An Giang TV3
     provider: ATV
@@ -860,6 +1042,9 @@ channels:
     - ATV3 - Báo và PTTH An Giang
     - AnGiangTV3.vn@SD
     - angiang3
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/ATV3%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20An%20Giang%203%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   bacninh:
     name: Bắc Ninh TV
     provider: BTV
@@ -871,6 +1056,9 @@ channels:
     - BTV - Báo và PTTH Thành Phố Bắc Ninh
     - bacninh
     - BacNinhTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/BTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%E1%BA%AFc%20Ninh%20HD%20%E2%80%A2%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh%20g%E1%BB%91c.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   caobang:
     name: Cao Bằng TV
     provider: CRTV
@@ -882,6 +1070,9 @@ channels:
     - CRTV HD - Báo Cao Bằng
     - caobang
     - CaoBangTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/CRTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Cao%20B%E1%BA%B1ng%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   camau:
     name: Cà Mau TV
     provider: CTV
@@ -893,6 +1084,9 @@ channels:
     - CTV HD - Báo và PTTH Cà Mau
     - camau
     - CaMauTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/THBCM%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20C%C3%A0%20Mau%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   cantho1:
     name: Cần Thơ TV1
     provider: Cần Thơ
@@ -904,6 +1098,9 @@ channels:
     - Cần Thơ 1 HD - Báo và PTTH Thành Phố Cần Thơ
     - CanThoTV.vn@SD
     - cantho1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/THTPCT%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Th%C3%A0nh%20ph%E1%BB%91%20C%E1%BA%A7n%20Th%C6%A1%20HD/Truy%E1%BB%81n%20h%C3%ACnh%20C%E1%BA%A7n%20Th%C6%A1%201%20(B%E1%BA%A3n%202).png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   cantho2:
     name: Cần Thơ TV2
     provider: Cần Thơ
@@ -915,6 +1112,9 @@ channels:
     - Cần Thơ 2 HD - Báo và PTTH Thành Phố Cần Thơ
     - CanThoTV2.vn@SD
     - cantho2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/HGTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20H%E1%BA%ADu%20Giang%20HD/Truy%E1%BB%81n%20h%C3%ACnh%20C%E1%BA%A7n%20Th%C6%A1%202%20(B%E1%BA%A3n%202).png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   cantho3:
     name: Cần Thơ TV3
     provider: Cần Thơ
@@ -926,6 +1126,9 @@ channels:
     - Cần Thơ 3 HD - Báo và PTTH Thành Phố Cần Thơ
     - CanThoTV3.vn@SD
     - cantho3
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/STV1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20S%C3%B3c%20Tr%C4%83ng%201%20HD/Truy%E1%BB%81n%20h%C3%ACnh%20C%E1%BA%A7n%20Th%C6%A1%203%20(B%E1%BA%A3n%202).png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   daklak:
     name: Đắk Lắk TV
     provider: DRT
@@ -936,6 +1139,9 @@ channels:
     - DRT HD - Báo và PTTH Đắk Lắk
     - daklak
     - DakLakTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/B%C4%90LTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20%C4%90%E1%BA%AFk%20L%E1%BA%AFk%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   dienbien:
     name: Điện Biên TV
     provider: ĐTV
@@ -947,6 +1153,9 @@ channels:
     - ĐTV HD - Báo Điện Biên Phủ
     - dienbien
     - DienBienTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/%C4%90TV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90i%E1%BB%87n%20Bi%C3%AAn%20HD/%C4%90TV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90i%E1%BB%87n%20Bi%C3%AAn%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   danang1:
     name: Đà Nẵng TV1
     provider: ĐNRT
@@ -958,6 +1167,9 @@ channels:
     - ĐNRT1 - Báo và PTTH Đà Nẵng
     - DaNangTV1.vn@SD
     - danang1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/DNRT1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90%C3%A0%20N%E1%BA%B5ng%201.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   danang2:
     name: Đà Nẵng TV2
     provider: ĐNRT
@@ -969,6 +1181,9 @@ channels:
     - ĐNRT2 - Báo và PTTH Đà Nẵng
     - DaNangTV2.vn@SD
     - danang2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/DNRT2%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90%C3%A0%20N%E1%BA%B5ng%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   dongnai1:
     name: Đồng Nai TV1
     provider: ĐNNRTV
@@ -980,6 +1195,9 @@ channels:
     - ĐNNRTV1 - Báo và PTTH Đồng Nai
     - DongNaiTV1.vn@SD
     - dongnai1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/%C4%90N1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90%E1%BB%93ng%20Nai%201%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   dongnai2:
     name: Đồng Nai TV2
     provider: ĐNNRTV
@@ -991,6 +1209,9 @@ channels:
     - ĐNNRTV2 - Báo và PTTH Đồng Nai
     - DongNaiTV2.vn@SD
     - dongnai2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/%C4%90N2%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90%E1%BB%93ng%20Nai%202%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   dongnai3:
     name: Đồng Nai TV3
     provider: ĐNNRTV
@@ -1002,6 +1223,9 @@ channels:
     - ĐNNRTV3 - Báo và PTTH Đồng Nai
     - dongnai3
     - DongNaiTV3.vn@SD
+    logo: https://raw.githubusercontent.com/vuminhthanh12/vuminhthanh12/refs/heads/main/ĐNNRTV3.png
+    logo_source: 'HaNoiIPTV m3u playlist #2 (raw.githubusercontent.com / vendor asset)'
+    logo_status: unverified
   dongthap1:
     name: Đồng Tháp TV1
     provider: THĐT
@@ -1013,6 +1237,9 @@ channels:
     - THĐT1 HD - Báo và PTTH Đồng Tháp
     - DongThapTV.vn@SD
     - dongthap1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/TH%C4%90T1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20%C4%90%E1%BB%93ng%20Th%C3%A1p%201%20HD%20%E2%80%A2%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh%20g%E1%BB%91c.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   dongthap2:
     name: Đồng Tháp TV2
     provider: THĐT
@@ -1024,6 +1251,9 @@ channels:
     - THĐT2 - Báo và PTTH Đồng Tháp
     - TienGiangTV.vn@SD
     - dongthap2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/TH%C4%90T2%20-%20K%C3%AAnh%20mi%E1%BB%81n%20T%C3%A2y%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   gialai:
     name: Gia Lai TV
     provider: GTV
@@ -1034,6 +1264,9 @@ channels:
     - GTV - Báo và PTTH Gia Lai
     - gialai
     - GiaLaiTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/BTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%ACnh%20%C4%90%E1%BB%8Bnh%20HD/GTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Gia%20Lai%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   hanoi1:
     name: Hà Nội 1
     provider: Hanoitv
@@ -1044,6 +1277,9 @@ channels:
     - H1 - Báo và PTTH Hà Nội
     - hanoi1
     - HanoiTV1.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/T%E1%BA%BFt%20H%C3%A0%20N%E1%BB%99i/Truy%E1%BB%81n%20h%C3%ACnh%20H%C3%A0%20N%E1%BB%99i%201%20%E2%80%A2%20B%E1%BA%A3n%20g%E1%BB%91c.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   hanoi2:
     name: Hà Nội 2
     provider: Hanoitv
@@ -1053,6 +1289,9 @@ channels:
     - Hanoi TV2
     - H2 - Báo và PTTH Hà Nội
     - hanoi2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/T%E1%BA%BFt%20H%C3%A0%20N%E1%BB%99i/Truy%E1%BB%81n%20h%C3%ACnh%20H%C3%A0%20N%E1%BB%99i%202%20%E2%80%A2%20B%E1%BA%A3n%20g%E1%BB%91c.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   hatinh:
     name: Hà Tĩnh TV
     provider: BHTTV
@@ -1063,6 +1302,9 @@ channels:
     - BHTTV - Báo và PTTH Hà Tĩnh
     - hatinh
     - HaTinhTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/BHTTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20H%C3%A0%20T%C4%A9nh%20%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   hungyen:
     name: Hưng Yên TV
     provider: HYTV
@@ -1073,6 +1315,9 @@ channels:
     - HY - Báo và PTTH Hưng Yên
     - hungyen
     - HungYenTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/HYTV%20HD%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20H%C6%B0ng%20Y%C3%AAn/HYTV%20HD%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20H%C6%B0ng%20Y%C3%AAn%20%E2%80%A2%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   haiphong:
     name: Hải Phòng TV
     provider: THP
@@ -1083,6 +1328,9 @@ channels:
     - Hai Phong TV
     - THP HD - Báo và PTTH Hải Phòng
     - haiphong
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/THP%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20H%E1%BA%A3i%20Ph%C3%B2ng%20HD%20%E2%80%A2%20B%E1%BA%A3n%20m%E1%BB%9Bi.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   haiphong3:
     name: Hải Phòng TV3
     provider: THP
@@ -1093,6 +1341,9 @@ channels:
     - Hai Phong TV3
     - THP3 - Báo và PTTH Hải Phòng
     - haiphong3
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/THP3%20HD%20%E2%80%A2%20B%E1%BA%A3n%20m%E1%BB%9Bi.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   hue:
     name: Huế TV
     provider: TRT
@@ -1102,6 +1353,9 @@ channels:
     - Hue TV
     - Huế TV - Báo và PTTH Huế
     - hue
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/HueTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20TP.%20Hu%E1%BA%BF/HueTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20TP.%20Hu%E1%BA%BF%20%E2%80%A2%20B%E1%BA%A3n%20v%C3%A9c-t%C6%A1%20g%E1%BB%91c%20th%E1%BB%A9%20hai.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   khanhhoa:
     name: Khánh Hòa TV
     provider: KTV
@@ -1111,6 +1365,9 @@ channels:
     - Khanh Hoa TV
     - KTV HD - Báo và PTTH Khánh Hòa
     - khanhhoa
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/KTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Kh%C3%A1nh%20H%C3%B2a%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   khanhhoa1:
     name: Khánh Hòa TV1
     provider: KTV
@@ -1121,6 +1378,9 @@ channels:
     - Khanh Hoa TV1
     - KTV1 HD - Báo và PTTH Khánh Hòa
     - khanhhoa1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/NTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Ninh%20Thu%E1%BA%ADn%20HD/KTV1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Kh%C3%A1nh%20H%C3%B2a%201%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   laichau:
     name: Lai Châu TV
     provider: LTV
@@ -1130,6 +1390,9 @@ channels:
     - Lai Chau TV
     - LTV - Báo Lai Châu
     - laichau
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/BLCTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20Lai%20Ch%C3%A2u%20HD%20%E2%80%A2%20Phi%C3%AAn%20b%E1%BA%A3n%20VTC%20Digital.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   laocai:
     name: Lào Cai TV
     provider: THLC
@@ -1140,6 +1403,9 @@ channels:
     - THLC HD - Báo và PTTH Lào Cai
     - laocai
     - LaoCaiTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/THBLC%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20L%C3%A0o%20Cai%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   lamdong1:
     name: Lâm Đồng TV1
     provider: LTV
@@ -1149,6 +1415,9 @@ channels:
     - Lam Dong TV1
     - LTV1 HD - Báo và PTTH Lâm Đồng
     - lamdong1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/LTV1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20L%C3%A2m%20%C4%90%E1%BB%93ng%201%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   lamdong2:
     name: Lâm Đồng TV2
     provider: LTV
@@ -1158,6 +1427,9 @@ channels:
     - Lam Dong TV2
     - LTV2 HD - Báo và PTTH Lâm Đồng
     - lamdong2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/LTV2%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20L%C3%A2m%20%C4%90%E1%BB%93ng%202%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   langson:
     name: Lạng Sơn TV
     provider: LSTV
@@ -1168,6 +1440,9 @@ channels:
     - LSTV HD - Báo và PTTH Lạng Sơn
     - langson
     - LangSonTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/BLSTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20L%E1%BA%A1ng%20S%C6%A1n%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   nghean:
     name: Nghệ An TV
     provider: NTV
@@ -1178,6 +1453,9 @@ channels:
     - NTV - Báo và PTTH Nghệ An
     - nghean
     - NgheAnTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/Truy%E1%BB%81n%20h%C3%ACnh%20Ngh%E1%BB%87%20An%20HD/Truy%E1%BB%81n%20h%C3%ACnh%20Ngh%E1%BB%87%20An%20HD%20%E2%80%A2%20B%E1%BA%A3n%20v%C3%A9c-t%C6%A1.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   ninhbinh:
     name: Ninh Bình TV
     provider: NBTV
@@ -1187,6 +1465,9 @@ channels:
     - Ninh Binh TV
     - NBTV - Báo và PTTH Ninh Bình
     - ninhbinh
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/THHN%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20H%C3%A0%20Nam%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   phutho:
     name: Phú Thọ TV
     provider: PTV
@@ -1196,6 +1477,9 @@ channels:
     - Phu Tho TV
     - PTV HD - Báo và PTTH Phú Thọ
     - phutho
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/PTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Ph%C3%BA%20Th%E1%BB%8D%20HD%20%E2%80%A2%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh%20g%E1%BB%91c.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   quangngai1:
     name: Quảng Ngãi TV1
     provider: QNgTV
@@ -1207,6 +1491,9 @@ channels:
     - Quang Ngai TV1
     - QNgTV1 - Báo và PTTH Quảng Ngãi
     - QuangNgaiTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/QNgTV1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Qu%E1%BA%A3ng%20Ng%C3%A3i%201%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   quangngai2:
     name: Quảng Ngãi TV2
     provider: QNgTV
@@ -1217,6 +1504,9 @@ channels:
     - Quang Ngai TV2
     - QNgTV2 - Báo và PTTH Quảng Ngãi
     - quangngai2
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/QNgTV2%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Qu%E1%BA%A3ng%20Ng%C3%A3i%202%20%E2%80%A2%20B%E1%BA%A3n%202.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   quangninh1:
     name: Quảng Ninh TV1
     provider: QTV
@@ -1227,6 +1517,9 @@ channels:
     - Quang Ninh TV1
     - QTV1 HD - Báo và PTTH Thành Phố Quảng Ninh
     - quangninh1
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/QTV1%20HD%20%E2%80%A2%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh%20g%E1%BB%91c%20th%E1%BB%A9%20hai.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   quangninh3:
     name: Quảng Ninh TV3
     provider: QTV
@@ -1237,6 +1530,9 @@ channels:
     - Quang Ninh TV3
     - QTV3 HD - Báo và PTTH Thành Phố Quảng Ninh
     - quangninh3
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/QTV3%20HD%20%E2%80%A2%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh%20g%E1%BB%91c%20th%E1%BB%A9%20ba.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   quangtri:
     name: Quảng Trị TV
     provider: QTTV
@@ -1246,6 +1542,9 @@ channels:
     - Quang Tri TV
     - QTTV - Báo và PTTH Quảng Trị
     - quangtri
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/QTTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Qu%E1%BA%A3ng%20Tr%E1%BB%8B%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   sonla:
     name: Sơn La TV
     provider: STV
@@ -1255,6 +1554,9 @@ channels:
     - Son La TV
     - STV HD - Báo và PTTH Sơn La
     - sonla
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/BSLTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20S%C6%A1n%20La%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   tayninh1:
     name: Tây Ninh TV
     provider: TTV
@@ -1266,6 +1568,9 @@ channels:
     - Tây Ninh TV - Báo và PTTH Tây Ninh
     - tayninh1
     - TayNinhTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/THTN%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20T%C3%A2y%20Ninh.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   binhthuan:
     name: Bình Thuận TV
     provider: Bình Thuận
@@ -1300,6 +1605,9 @@ channels:
     - TN - Báo và PTTH Thái Nguyên
     - thainguyen
     - ThaiNguyenTV.vn@SD
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/Logo%20kh%C3%A1c/TN1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Th%C3%A1i%20Nguy%C3%AAn%20HD/TN1%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Th%C3%A1i%20Nguy%C3%AAn%20HD%20%E2%80%A2%20B%E1%BA%A3n%20v%C3%A9c-t%C6%A1%20th%E1%BB%A9%20hai.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   thanhhoa:
     name: Thanh Hóa TV
     provider: TTV
@@ -1309,6 +1617,9 @@ channels:
     - Thanh Hoa TV
     - TTV Thanh Hóa
     - thanhhoa
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/master/TTV%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20Thanh%20H%C3%B3a%20HD%2C%20B%E1%BA%A3n%20tinh%20ch%E1%BB%89nh%20l%E1%BA%A7n%20hai.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
   tuyenquang:
     name: Tuyên Quang TV
     provider: TTV
@@ -1318,3 +1629,6 @@ channels:
     - Tuyen Quang TV
     - TTV Tuyên Quang
     - tuyenquang
+    logo: https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/THBTQ%20-%20Truy%E1%BB%81n%20h%C3%ACnh%20B%C3%A1o%20Tuy%C3%AAn%20Quang%20HD.png
+    logo_source: HaNoiIPTV m3u playlist (raw.githubusercontent.com asset)
+    logo_status: unverified
